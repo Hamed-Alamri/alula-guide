@@ -3,33 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أماكن العُلا | دليل العُلا</title>
-<meta name="description" content="خريطة تفاعلية لأبرز معالم العُلا مع وصف كل مكان ومدة زيارته وتكلفته التقريبية.">
+<title>الأماكن | رحّال</title>
+<meta name="description" content="خريطة تفاعلية لمعالم سبع مناطق في المملكة مع وصف كل مكان ومدة زيارته وتكلفته.">
 <meta name="theme-color" content="#120d0b">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<script>(function(){try{if(localStorage.getItem("guide-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}})();</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="page-places" data-page="places">
-<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+<body class="page-places" data-page="places" data-title-key="title_places" data-desc-key="desc_places">
+<a class="skip-link" href="#main" data-i18n="skip">انتقل إلى المحتوى</a>
 <header class="site-header" id="top">
   <div class="bar">
     <a class="brand" href="index.html">
       <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="12" r="6"/><path d="M3 37v-6h6v-6h6v-6h10v6h6v6h6v6z"/></svg>
-      <span class="brand-name">دليل العُلا</span>
+      <span class="brand-name" data-i18n="brand">رحّال</span>
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-      <span class="nav-toggle-lines" aria-hidden="true"><i></i><i></i></span>
-      <span class="sr-only">القائمة</span>
-    </button>
-    <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي">
+    <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي" data-i18n-attr="aria-label:nav_main">
       <ul>
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="places.html" aria-current="page">الأماكن</a></li>
-        <li><a href="planner.html">خطّط رحلتك</a></li>
-        <li><a href="tips.html">نصائح</a></li>
-        <li><a href="contact.html">تواصل</a></li>
+        <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+        <li class="has-menu">
+          <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="regions-menu" data-i18n="nav_regions">المناطق</button>
+          <ul class="nav-menu" id="regions-menu">
+        <li><a href="region.html?r=alula" data-rname="alula" style="--c:#e0a85e">العُلا</a></li>
+        <li><a href="region.html?r=riyadh" data-rname="riyadh" style="--c:#d89150">الرياض</a></li>
+        <li><a href="region.html?r=jeddah" data-rname="jeddah" style="--c:#46b8b2">جدة</a></li>
+        <li><a href="region.html?r=asir" data-rname="asir" style="--c:#e2573b">عسير</a></li>
+        <li><a href="region.html?r=ahsa" data-rname="ahsa" style="--c:#9cc46a">الأحساء</a></li>
+        <li><a href="region.html?r=tabuk" data-rname="tabuk" style="--c:#ef9473">تبوك</a></li>
+        <li><a href="region.html?r=hail" data-rname="hail" style="--c:#cfa94f">حائل</a></li>
+          </ul>
+        </li>
+        <li><a href="places.html" aria-current="page" data-i18n="nav_places">الأماكن</a></li>
+        <li><a href="planner.html" data-i18n="nav_planner">خطّط رحلتك</a></li>
+        <li><a href="tips.html" data-i18n="nav_tips">نصائح</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">تواصل</a></li>
       </ul>
     </nav>
+    <div class="bar-tools">
+      <button class="lang-btn" id="lang-toggle" type="button">EN</button>
+      <button class="account-btn" id="account-btn" type="button"><span class="avatar" aria-hidden="true"></span><span class="account-label" data-i18n="login">دخول</span></button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-lines" aria-hidden="true"><i></i><i></i></span>
+        <span class="sr-only" data-i18n="menu">القائمة</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -37,42 +54,37 @@
 <section class="page-hero">
   <img class="page-hero-img" src="media/banner-places.jpg" alt="قصر الفريد في الحِجر وأمامه أزهار برية">
   <div class="wrap page-hero-text">
-    <h1>أماكن العُلا</h1>
-    <p>سبعة معالم بين التاريخ والطبيعة. اختر مكانًا من الخريطة أو من القائمة لتقرأ عنه، واستمع لوصفه، وأضفه إلى رحلتك.</p>
+    <h1 data-i18n="places_h1">أماكن السعودية</h1>
+    <p data-i18n="places_lead">تسعة وعشرون معلمًا في سبع مناطق. اختر من الخريطة أو القائمة، واستمع للوصف، وأضف ما يعجبك إلى رحلتك.</p>
   </div>
 </section>
 
 <section class="band band-ink" aria-labelledby="explorer-title">
   <div class="wrap">
-    <h2 class="sr-only" id="explorer-title">مستكشف الأماكن</h2>
-    <div class="toolbar">
-      <div class="chips" role="group" aria-label="تصفية حسب النوع">
-        <button class="chip" type="button" data-filter="all" aria-pressed="true">الكل</button>
-        <button class="chip" type="button" data-filter="history" aria-pressed="false">تاريخ</button>
-        <button class="chip" type="button" data-filter="nature" aria-pressed="false">طبيعة</button>
-        <button class="chip" type="button" data-filter="experience" aria-pressed="false">تجارب</button>
+    <h2 class="sr-only" id="explorer-title" data-i18n="explorer_title">مستكشف الأماكن</h2>
+    <div class="toolbar-stack">
+      <div class="toolbar">
+        <div class="chips" id="region-chips" role="group" aria-label="تصفية حسب المنطقة" data-i18n-attr="aria-label:filter_region"></div>
       </div>
-      <label class="search">
-        <span class="sr-only">ابحث عن مكان</span>
-        <input type="search" id="place-search" placeholder="ابحث عن مكان" autocomplete="off">
-      </label>
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="تصفية حسب النوع" data-i18n-attr="aria-label:filter_type">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true" data-i18n="cat_all">الكل</button>
+          <button class="chip" type="button" data-filter="history" aria-pressed="false" data-i18n="cat_history">تاريخ</button>
+          <button class="chip" type="button" data-filter="nature" aria-pressed="false" data-i18n="cat_nature">طبيعة</button>
+          <button class="chip" type="button" data-filter="experience" aria-pressed="false" data-i18n="cat_experience">تجارب</button>
+        </div>
+        <label class="search">
+          <span class="sr-only" data-i18n="search_ph">ابحث عن مكان</span>
+          <input type="search" id="place-search" autocomplete="off" placeholder="ابحث عن مكان" data-i18n-attr="placeholder:search_ph">
+        </label>
+      </div>
     </div>
-
     <div class="explorer">
       <figure class="map-card">
-        <svg id="map" viewBox="0 0 600 700" role="group" aria-labelledby="map-title">
-          <title id="map-title">خريطة توضيحية لمواقع معالم العُلا</title>
-        </svg>
-        <figcaption>المواقع تقريبية، والشمال إلى الأعلى.</figcaption>
+        <div class="map" id="map"></div>
+        <figcaption data-i18n="map_note">اضغط على أي دبوس لتقرأ عن المكان.</figcaption>
       </figure>
-      <article class="detail" id="detail" aria-live="polite">
-        <img class="detail-img" src="media/hegra.jpg" alt="صف من المقابر النبطية المنحوتة في واجهة صخرية بالحِجر">
-        <div class="detail-body">
-          <span class="tag">تاريخ</span>
-          <h2>الحِجر</h2>
-          <p>مدينة نبطية تضم أكثر من 110 مقابر منحوتة في الصخر.</p>
-        </div>
-      </article>
+      <article class="detail" id="detail" aria-live="polite"></article>
     </div>
   </div>
 </section>
@@ -80,144 +92,59 @@
 <section class="band band-sand steps-top" aria-labelledby="all-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="all-title">كل الأماكن</h2>
-      <p class="count" id="result-count">7 أماكن</p>
+      <h2 id="all-title" data-i18n="all_title">كل الأماكن</h2>
+      <p class="count" id="result-count"></p>
     </div>
-    <ul class="place-grid" id="place-grid">
-      <li class="place-card" data-id="hegra" data-cat="history">
-        <button type="button" class="place-open" data-id="hegra">
-          <img src="media/hegra.jpg" alt="صف من المقابر النبطية المنحوتة في واجهة صخرية بالحِجر" loading="lazy">
-          <span class="place-info">
-            <span class="tag">تاريخ</span>
-            <span class="place-name">الحِجر</span>
-            <span class="place-short">أول موقع سعودي في قائمة التراث العالمي.</span>
-            <span class="place-meta"><span>3 ساعات</span><span>من 95 ريالًا</span></span>
-          </span>
-        </button>
-      </li>
-      <li class="place-card" data-id="elephant" data-cat="nature">
-        <button type="button" class="place-open" data-id="elephant">
-          <img src="media/elephant-rock.jpg" alt="جبل الفيل في ضوء ذهبي تحت سماء زرقاء" loading="lazy">
-          <span class="place-info">
-            <span class="tag">طبيعة</span>
-            <span class="place-name">جبل الفيل</span>
-            <span class="place-short">صخرة طبيعية بارتفاع 52 مترًا على هيئة فيل.</span>
-            <span class="place-meta"><span>ساعة ونصف</span><span>دون تذكرة</span></span>
-          </span>
-        </button>
-      </li>
-      <li class="place-card" data-id="maraya" data-cat="experience">
-        <button type="button" class="place-open" data-id="maraya">
-          <img src="media/maraya.jpg" alt="واجهة مبنى مرايا تعكس الجبال المحيطة به" loading="lazy">
-          <span class="place-info">
-            <span class="tag">تجارب</span>
-            <span class="place-name">مرايا</span>
-            <span class="place-short">أكبر مبنى مكسو بالمرايا في العالم.</span>
-            <span class="place-meta"><span>ساعة</span><span>حسب الفعالية</span></span>
-          </span>
-        </button>
-      </li>
-      <li class="place-card" data-id="oldtown" data-cat="history">
-        <button type="button" class="place-open" data-id="oldtown">
-          <img src="media/old-town.jpg" alt="بيوت البلدة القديمة الطينية في العُلا كما تبدو من القلعة" loading="lazy">
-          <span class="place-info">
-            <span class="tag">تاريخ</span>
-            <span class="place-name">البلدة القديمة</span>
-            <span class="place-short">قرابة 900 بيت طيني وأزقة عمرها قرون.</span>
-            <span class="place-meta"><span>ساعتان</span><span>مجانًا</span></span>
-          </span>
-        </button>
-      </li>
-      <li class="place-card" data-id="dadan" data-cat="history">
-        <button type="button" class="place-open" data-id="dadan">
-          <img src="media/dadan.jpg" alt="جرف صخري شاهق في موقع دادان الأثري" loading="lazy">
-          <span class="place-info">
-            <span class="tag">تاريخ</span>
-            <span class="place-name">دادان</span>
-            <span class="place-short">عاصمة مملكتي دادان ولحيان ومقابر الأسود.</span>
-            <span class="place-meta"><span>ساعتان</span><span>من 60 ريالًا</span></span>
-          </span>
-        </button>
-      </li>
-      <li class="place-card" data-id="ikmah" data-cat="history">
-        <button type="button" class="place-open" data-id="ikmah">
-          <img src="media/ikmah.jpg" alt="نقوش ورسوم صخرية قديمة على صخور جبل عكمة" loading="lazy">
-          <span class="place-info">
-            <span class="tag">تاريخ</span>
-            <span class="place-name">جبل عكمة</span>
-            <span class="place-short">مكتبة مفتوحة من مئات النقوش القديمة.</span>
-            <span class="place-meta"><span>ساعة</span><span>ضمن جولة دادان</span></span>
-          </span>
-        </button>
-      </li>
-      <li class="place-card" data-id="harrat" data-cat="nature">
-        <button type="button" class="place-open" data-id="harrat">
-          <img src="media/harrat.jpg" alt="إطلالة من مكان مرتفع على واحة العُلا والجبال المحيطة" loading="lazy">
-          <span class="place-info">
-            <span class="tag">طبيعة</span>
-            <span class="place-name">مطل حرة عويرض</span>
-            <span class="place-short">إطلالة على الوادي من قمة بركانية.</span>
-            <span class="place-meta"><span>ساعة ونصف</span><span>دون تذكرة</span></span>
-          </span>
-        </button>
-      </li>
-    </ul>
-    <p class="empty" id="no-results" hidden>لا يوجد مكان بهذا الاسم. جرّب كلمة أخرى أو اختر «الكل».</p>
-    <p class="fine">الأسعار تقريبية ومأخوذة من موقع Experience AlUla، وقد تتغير حسب الموسم.</p>
+    <ul class="place-grid" id="place-grid"></ul>
+    <p class="empty" id="no-results" hidden data-i18n="no_results">لا يوجد مكان بهذا الاسم. جرّب كلمة أخرى أو اختر «الكل».</p>
+    <p class="fine" data-i18n="prices_note">الأسعار تقريبية وقد تتغير حسب الموسم، فتحقق من المصادر الرسمية قبل الزيارة.</p>
   </div>
 </section>
-
 </main>
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="index.html">
         <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="12" r="6"/><path d="M3 37v-6h6v-6h6v-6h10v6h6v6h6v6z"/></svg>
-        <span class="brand-name">دليل العُلا</span>
+        <span class="brand-name" data-i18n="brand">رحّال</span>
       </a>
-      <p>دليل سياحي تفاعلي لمحافظة العُلا، أُعدّ ضمن مشروع مقرر تطوير الويب <span dir="ltr">CS3810</span> في قسم الحوسبة بالليث، جامعة أم القرى.</p>
+      <p data-i18n-html="footer_about">دليل سياحي تفاعلي لمناطق المملكة العربية السعودية، أُعدّ ضمن مشروع مقرر تطوير الويب <span dir="ltr">CS3810</span> في قسم الحوسبة بالليث، جامعة أم القرى.</p>
     </div>
-    <nav class="footer-col" aria-label="صفحات الموقع">
-      <h2>الصفحات</h2>
+    <nav class="footer-col" aria-label="الصفحات" data-i18n-attr="aria-label:footer_pages">
+      <h2 data-i18n="footer_pages">الصفحات</h2>
       <ul>
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="places.html">الأماكن</a></li>
-        <li><a href="planner.html">خطّط رحلتك</a></li>
-        <li><a href="tips.html">نصائح</a></li>
-        <li><a href="contact.html">تواصل</a></li>
+        <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+        <li><a href="places.html" data-i18n="nav_places">الأماكن</a></li>
+        <li><a href="planner.html" data-i18n="nav_planner">خطّط رحلتك</a></li>
+        <li><a href="tips.html" data-i18n="nav_tips">نصائح</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">تواصل</a></li>
+        <li><a href="account.html" data-i18n="nav_account">حسابي</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="المناطق" data-i18n-attr="aria-label:footer_regions">
+      <h2 data-i18n="footer_regions">المناطق</h2>
+      <ul>
+        <li><a href="region.html?r=alula" data-rname="alula">العُلا</a></li>
+        <li><a href="region.html?r=riyadh" data-rname="riyadh">الرياض</a></li>
+        <li><a href="region.html?r=jeddah" data-rname="jeddah">جدة</a></li>
+        <li><a href="region.html?r=asir" data-rname="asir">عسير</a></li>
+        <li><a href="region.html?r=ahsa" data-rname="ahsa">الأحساء</a></li>
+        <li><a href="region.html?r=tabuk" data-rname="tabuk">تبوك</a></li>
+        <li><a href="region.html?r=hail" data-rname="hail">حائل</a></li>
       </ul>
     </nav>
     <div class="footer-col">
-      <h2>مصادر رسمية</h2>
+      <h2 data-i18n="footer_sources">مصادر رسمية</h2>
       <ul>
+        <li><a href="https://www.visitsaudi.com" target="_blank" rel="noopener" data-i18n="src_visitsaudi">روح السعودية</a></li>
         <li><a href="https://www.experiencealula.com" target="_blank" rel="noopener">Experience AlUla</a></li>
-        <li><a href="https://whc.unesco.org/en/list/1293" target="_blank" rel="noopener">الحِجر في قائمة اليونسكو</a></li>
-        <li><a href="https://www.visitsaudi.com" target="_blank" rel="noopener">روح السعودية</a></li>
+        <li><a href="https://whc.unesco.org/en/statesparties/sa" target="_blank" rel="noopener" data-i18n="src_unesco">التراث العالمي في السعودية</a></li>
       </ul>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <details class="credits">
-      <summary>حقوق الصور</summary>
-      <p>جميع الصور من <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">ويكيميديا كومنز</a> برخص حرة، مع حفظ حق كل مصوّر.</p>
-      <ul>
-        <li><a href="https://commons.wikimedia.org/wiki/File:%22Summer_Untold%22_Campaign_Launched%2C_AlUla_%282024%29.jpg" target="_blank" rel="noopener">قصر الفريد في الحِجر</a>، تصوير وكالة الأنباء السعودية (واس)، <span dir="ltr">CC BY-SA 4.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:20141006_143132_resized.jpg" target="_blank" rel="noopener">مقابر الحِجر</a>، تصوير Franksuresh، <span dir="ltr">CC0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Elephant_Rock_Al_Ula.jpg" target="_blank" rel="noopener">جبل الفيل</a>، تصوير Lukas31، <span dir="ltr">CC BY-SA 4.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Maraya_Concert_Hall_20260130_5.jpg" target="_blank" rel="noopener">مرايا</a>، تصوير Z thomas، <span dir="ltr">CC BY 4.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Al-Ula_Old_Town_2021.jpg" target="_blank" rel="noopener">البلدة القديمة</a>، تصوير Richard Mortel، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Ancient_site_of_Dadan_at_al-Ula%2C_1st_millenium_BCE%2C_Saudi_Arabia_1.jpg" target="_blank" rel="noopener">دادان</a>، تصوير Richard Mortel، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Jabal_Ikmah%2C_ancient_Arabian_rock_art_and_inscription_site%3B_1st_millenium_BCE%3B_al-Ula%2C_Saudi_Arabia_%2819%29.jpg" target="_blank" rel="noopener">جبل عكمة</a>، تصوير Richard Mortel، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Al_Ula_%286748577917%29.jpg" target="_blank" rel="noopener">إطلالة على واحة العُلا</a>، تصوير Sammy Six، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:%D9%82%D8%B5%D8%B1_%D8%A7%D9%84%D9%81%D8%B1%D9%8A%D8%AF.jpg" target="_blank" rel="noopener">قصر الفريد والأزهار البرية</a>، تصوير وكالة الأنباء السعودية (واس)، <span dir="ltr">CC BY-SA 4.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Al_Ula_%286749309959%29.jpg" target="_blank" rel="noopener">جبال العُلا</a>، تصوير Sammy Six، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Ancient_site_of_Dadan_at_al-Ula%2C_1st_millenium_BCE%2C_Saudi_Arabia_36.jpg" target="_blank" rel="noopener">واحة العُلا قرب دادان</a>، تصوير Richard Mortel، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Al-Ula_Old_Town_2021_Wikivoyage_banner.jpg" target="_blank" rel="noopener">بانوراما البلدة القديمة</a>، تصوير Richard Mortel، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Madain_Saleh_2017_02.jpg" target="_blank" rel="noopener">الحِجر</a>، تصوير Ahmad AlHasanat، <span dir="ltr">CC BY-SA 4.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Elephant_Rock_%286736020449%29.jpg" target="_blank" rel="noopener">جبل الفيل من بعيد</a>، تصوير Sammy Six، <span dir="ltr">CC BY 2.0</span></li>
-      </ul>
-    </details>
-    <p class="copy">© 2026 دليل العُلا</p>
+    <p class="db-status" id="db-status"></p>
+    <p class="copy">© 2026 <span data-i18n="brand">رحّال</span></p>
   </div>
 </footer>
 

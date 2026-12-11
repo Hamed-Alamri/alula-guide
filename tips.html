@@ -3,33 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>نصائح الرحلة | دليل العُلا</title>
-<meta name="description" content="أفضل وقت لزيارة العُلا، ونصائح عملية، وقائمة تجهيز الحقيبة.">
+<title>نصائح الرحلة | رحّال</title>
+<meta name="description" content="أفضل وقت لزيارة كل منطقة، ونصائح عملية، وقائمة تجهيز الحقيبة.">
 <meta name="theme-color" content="#120d0b">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<script>(function(){try{if(localStorage.getItem("guide-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}})();</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="page-tips" data-page="tips">
-<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+<body class="page-tips" data-page="tips" data-title-key="title_tips" data-desc-key="desc_tips">
+<a class="skip-link" href="#main" data-i18n="skip">انتقل إلى المحتوى</a>
 <header class="site-header" id="top">
   <div class="bar">
     <a class="brand" href="index.html">
       <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="12" r="6"/><path d="M3 37v-6h6v-6h6v-6h10v6h6v6h6v6z"/></svg>
-      <span class="brand-name">دليل العُلا</span>
+      <span class="brand-name" data-i18n="brand">رحّال</span>
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-      <span class="nav-toggle-lines" aria-hidden="true"><i></i><i></i></span>
-      <span class="sr-only">القائمة</span>
-    </button>
-    <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي">
+    <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي" data-i18n-attr="aria-label:nav_main">
       <ul>
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="places.html">الأماكن</a></li>
-        <li><a href="planner.html">خطّط رحلتك</a></li>
-        <li><a href="tips.html" aria-current="page">نصائح</a></li>
-        <li><a href="contact.html">تواصل</a></li>
+        <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+        <li class="has-menu">
+          <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="regions-menu" data-i18n="nav_regions">المناطق</button>
+          <ul class="nav-menu" id="regions-menu">
+        <li><a href="region.html?r=alula" data-rname="alula" style="--c:#e0a85e">العُلا</a></li>
+        <li><a href="region.html?r=riyadh" data-rname="riyadh" style="--c:#d89150">الرياض</a></li>
+        <li><a href="region.html?r=jeddah" data-rname="jeddah" style="--c:#46b8b2">جدة</a></li>
+        <li><a href="region.html?r=asir" data-rname="asir" style="--c:#e2573b">عسير</a></li>
+        <li><a href="region.html?r=ahsa" data-rname="ahsa" style="--c:#9cc46a">الأحساء</a></li>
+        <li><a href="region.html?r=tabuk" data-rname="tabuk" style="--c:#ef9473">تبوك</a></li>
+        <li><a href="region.html?r=hail" data-rname="hail" style="--c:#cfa94f">حائل</a></li>
+          </ul>
+        </li>
+        <li><a href="places.html" data-i18n="nav_places">الأماكن</a></li>
+        <li><a href="planner.html" data-i18n="nav_planner">خطّط رحلتك</a></li>
+        <li><a href="tips.html" aria-current="page" data-i18n="nav_tips">نصائح</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">تواصل</a></li>
       </ul>
     </nav>
+    <div class="bar-tools">
+      <button class="lang-btn" id="lang-toggle" type="button">EN</button>
+      <button class="account-btn" id="account-btn" type="button"><span class="avatar" aria-hidden="true"></span><span class="account-label" data-i18n="login">دخول</span></button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-lines" aria-hidden="true"><i></i><i></i></span>
+        <span class="sr-only" data-i18n="menu">القائمة</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -37,38 +54,29 @@
 <section class="page-hero">
   <img class="page-hero-img" src="media/banner-tips.jpg" alt="واحة نخيل العُلا تحت الجبال قرب دادان">
   <div class="wrap page-hero-text">
-    <h1>نصائح قبل أن تنطلق</h1>
-    <p>متى تزور العُلا، وماذا تحمل في حقيبتك، وكيف تتنقل بين معالمها.</p>
+    <h1 data-i18n="tips_h1">نصائح قبل أن تنطلق</h1>
+    <p data-i18n="tips_lead">متى تزور كل منطقة، وماذا تحمل في حقيبتك، وكيف تتنقل بين معالمها.</p>
   </div>
 </section>
 
 <section class="band band-sand steps-top" aria-labelledby="climate-title">
   <div class="wrap climate-grid">
     <div class="climate-text">
-      <h2 id="climate-title">متى تزور العُلا؟</h2>
-      <p>أفضل الأشهر من <b>أكتوبر إلى مارس</b>؛ النهار معتدل والليل بارد في الشتاء. أما الصيف فحرارته تتجاوز <b>38</b> درجة في معظم أيامه، فإن زرتها فيه فاجعل جولاتك في الصباح الباكر وبعد العصر.</p>
-      <p class="fine">الصف المميز في الجدول هو الشهر الحالي.</p>
+      <h2 id="climate-title" data-i18n="climate_title">متى تزور؟</h2>
+      <p data-i18n-html="climate_text">المملكة واسعة ومناخها متنوع: الشتاء معتدل في أغلب المناطق، والصيف حار جدًا في الوسط والشرق، بينما تبقى مرتفعات <b>عسير</b> لطيفة صيفًا. اختر المنطقة لترى متوسط حرارتها في كل شهر.</p>
+      <div class="climate-pick">
+        <label for="climate-region" data-i18n="climate_pick">اختر المنطقة</label>
+        <select id="climate-region"></select>
+      </div>
+      <p class="fine" data-i18n="climate_now">الصف المميز هو الشهر الحالي.</p>
     </div>
     <div class="table-wrap">
       <table class="climate">
-        <caption>متوسط درجات الحرارة الشهرية في العُلا بالدرجة المئوية (قيم تقريبية)</caption>
+        <caption id="climate-caption"></caption>
         <thead>
-          <tr><th scope="col">الشهر</th><th scope="col">العظمى</th><th scope="col">الصغرى</th><th scope="col">مناسب للزيارة</th></tr>
+          <tr><th scope="col" data-i18n="col_month">الشهر</th><th scope="col" data-i18n="hi">العظمى</th><th scope="col" data-i18n="lo">الصغرى</th><th scope="col" data-i18n="col_rate">مناسب للزيارة</th></tr>
         </thead>
-        <tbody>
-          <tr data-month="1"><th scope="row">يناير</th><td><span class="temp-bar" style="--v:21"></span>21°</td><td>5°</td><td><span class="rate good">ممتاز</span></td></tr>
-          <tr data-month="2"><th scope="row">فبراير</th><td><span class="temp-bar" style="--v:24"></span>24°</td><td>7°</td><td><span class="rate good">ممتاز</span></td></tr>
-          <tr data-month="3"><th scope="row">مارس</th><td><span class="temp-bar" style="--v:28"></span>28°</td><td>11°</td><td><span class="rate good">ممتاز</span></td></tr>
-          <tr data-month="4"><th scope="row">أبريل</th><td><span class="temp-bar" style="--v:32"></span>32°</td><td>15°</td><td><span class="rate ok">جيد</span></td></tr>
-          <tr data-month="5"><th scope="row">مايو</th><td><span class="temp-bar" style="--v:36"></span>36°</td><td>20°</td><td><span class="rate hot">حار</span></td></tr>
-          <tr data-month="6"><th scope="row">يونيو</th><td><span class="temp-bar" style="--v:39"></span>39°</td><td>23°</td><td><span class="rate hot">حار جدًا</span></td></tr>
-          <tr data-month="7"><th scope="row">يوليو</th><td><span class="temp-bar" style="--v:40"></span>40°</td><td>24°</td><td><span class="rate hot">حار جدًا</span></td></tr>
-          <tr data-month="8"><th scope="row">أغسطس</th><td><span class="temp-bar" style="--v:40"></span>40°</td><td>24°</td><td><span class="rate hot">حار جدًا</span></td></tr>
-          <tr data-month="9"><th scope="row">سبتمبر</th><td><span class="temp-bar" style="--v:37"></span>37°</td><td>21°</td><td><span class="rate hot">حار</span></td></tr>
-          <tr data-month="10"><th scope="row">أكتوبر</th><td><span class="temp-bar" style="--v:33"></span>33°</td><td>16°</td><td><span class="rate ok">جيد</span></td></tr>
-          <tr data-month="11"><th scope="row">نوفمبر</th><td><span class="temp-bar" style="--v:27"></span>27°</td><td>11°</td><td><span class="rate good">ممتاز</span></td></tr>
-          <tr data-month="12"><th scope="row">ديسمبر</th><td><span class="temp-bar" style="--v:22"></span>22°</td><td>6°</td><td><span class="rate good">ممتاز</span></td></tr>
-        </tbody>
+        <tbody id="climate-body"></tbody>
       </table>
     </div>
   </div>
@@ -77,55 +85,53 @@
 <section class="band band-ink" aria-labelledby="advice-title">
   <div class="wrap advice-grid">
     <div>
-      <h2 id="advice-title">نصائح عملية</h2>
+      <h2 id="advice-title" data-i18n="advice_title">نصائح عملية</h2>
       <div class="accordion" id="accordion">
         <div class="acc-item">
-          <h3><button type="button" class="acc-btn" aria-expanded="true" aria-controls="acc-1" id="acc-1-btn">اللباس المناسب</button></h3>
-          <div class="acc-panel" id="acc-1" role="region" aria-labelledby="acc-1-btn">
-            <p>البس ملابس خفيفة فاتحة اللون في النهار، واحمل سترة للمساء؛ فليالي الشتاء في العُلا باردة. واختر حذاءً مريحًا للمشي على الرمل والصخور.</p>
+          <h3><button type="button" class="acc-btn" aria-expanded="true" aria-controls="acc-dress" id="acc-dress-btn" data-i18n="acc_dress_t">اللباس المناسب</button></h3>
+          <div class="acc-panel" id="acc-dress" role="region" aria-labelledby="acc-dress-btn">
+            <p data-i18n="acc_dress_p">البس ملابس خفيفة فاتحة اللون في النهار، واحمل سترة للمساء؛ فليالي الشتاء باردة في الشمال والمرتفعات. واختر حذاءً مريحًا للمشي على الرمل والصخور.</p>
           </div>
         </div>
         <div class="acc-item">
-          <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-2" id="acc-2-btn">الحجز المسبق</button></h3>
-          <div class="acc-panel" id="acc-2" role="region" aria-labelledby="acc-2-btn" hidden>
-            <p>زيارة الحِجر ودادان تكون بجولات مع مرشد، فاحجز مقعدك من موقع <a href="https://www.experiencealula.com" target="_blank" rel="noopener">Experience AlUla</a> قبل موعدك بوقت كافٍ، خاصة في الإجازات والمواسم.</p>
+          <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-book" id="acc-book-btn" data-i18n="acc_book_t">الحجز المسبق</button></h3>
+          <div class="acc-panel" id="acc-book" role="region" aria-labelledby="acc-book-btn" hidden>
+            <p data-i18n="acc_book_p">بعض المواقع مثل الحِجر ودادان والطريف تُزار بتذاكر أو جولات بمواعيد، فاحجز من مواقعها الرسمية قبل موعدك بوقت كافٍ، خاصة في الإجازات والمواسم.</p>
           </div>
         </div>
         <div class="acc-item">
-          <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-3" id="acc-3-btn">التنقل بين المعالم</button></h3>
-          <div class="acc-panel" id="acc-3" role="region" aria-labelledby="acc-3-btn" hidden>
-            <p>المسافات بين المعالم طويلة نسبيًا، فالحِجر وحدها تبعد نحو 20 كيلومترًا شمال البلدة القديمة. السيارة أسهل وسيلة، ونقطة انطلاق حافلات جولة الحِجر محددة في تذكرتك.</p>
+          <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-move" id="acc-move-btn" data-i18n="acc_move_t">التنقل بين المعالم</button></h3>
+          <div class="acc-panel" id="acc-move" role="region" aria-labelledby="acc-move-btn" hidden>
+            <p data-i18n="acc_move_p">المسافات بين المناطق كبيرة، فالطيران الداخلي أسرع للتنقل بينها، والسيارة أسهل وسيلة داخل كل منطقة. وبعض المواقع الصحراوية تحتاج سيارة دفع رباعي.</p>
           </div>
         </div>
         <div class="acc-item">
-          <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-4" id="acc-4-btn">التصوير</button></h3>
-          <div class="acc-panel" id="acc-4" role="region" aria-labelledby="acc-4-btn" hidden>
-            <p>أجمل ضوء في العُلا عند الشروق والغروب، حين يتحول لون الصخور إلى الأحمر والذهبي. جبل الفيل ومطل حرة عويرض من أشهر مواقع تصوير الغروب.</p>
+          <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-photo" id="acc-photo-btn" data-i18n="acc_photo_t">التصوير</button></h3>
+          <div class="acc-panel" id="acc-photo" role="region" aria-labelledby="acc-photo-btn" hidden>
+            <p data-i18n="acc_photo_p">أجمل ضوء عند الشروق والغروب، حين تتحول الصخور إلى الأحمر والذهبي. واستأذن قبل تصوير الناس، والتزم بتعليمات التصوير في المتاحف.</p>
           </div>
         </div>
         <div class="acc-item">
-          <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-5" id="acc-5-btn">احترام المواقع الأثرية</button></h3>
-          <div class="acc-panel" id="acc-5" role="region" aria-labelledby="acc-5-btn" hidden>
-            <p>لا تلمس النقوش ولا تتسلق الصخور الأثرية، والتزم بالممرات المحددة للزوار. هذه المواقع صمدت آلاف السنين، وحمايتها مسؤولية كل زائر.</p>
+          <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-respect" id="acc-respect-btn" data-i18n="acc_respect_t">احترام المواقع الأثرية</button></h3>
+          <div class="acc-panel" id="acc-respect" role="region" aria-labelledby="acc-respect-btn" hidden>
+            <p data-i18n="acc_respect_p">لا تلمس النقوش ولا تتسلق الصخور الأثرية، والتزم بالممرات المحددة للزوار. هذه المواقع صمدت آلاف السنين، وحمايتها مسؤولية كل زائر.</p>
           </div>
         </div>
       </div>
     </div>
-
     <div>
-      <h2>قبل أن تغادر منزلك</h2>
+      <h2 data-i18n="steps_title">قبل أن تغادر منزلك</h2>
       <ol class="steps">
-        <li>تحقق من الطقس في العُلا من <a href="index.html">الصفحة الرئيسية</a>.</li>
-        <li>احجز جولتي الحِجر ودادان مسبقًا.</li>
-        <li>رتّب أيامك في <a href="planner.html">مخطط الرحلة</a>.</li>
-        <li>جهّز حقيبتك من القائمة أدناه.</li>
-        <li>نزّل خريطة العُلا على جوالك لتعمل دون إنترنت.</li>
+        <li data-i18n-html="step_1">تحقق من طقس وجهتك من صفحة المنطقة.</li>
+        <li data-i18n-html="step_2">احجز الجولات والتذاكر مسبقًا.</li>
+        <li data-i18n-html="step_3">رتّب أيامك في <a href="planner.html">مخطط الرحلة</a> واحفظها في حسابك.</li>
+        <li data-i18n-html="step_4">جهّز حقيبتك من القائمة أدناه.</li>
+        <li data-i18n-html="step_5">نزّل خرائط وجهتك على جوالك لتعمل دون إنترنت.</li>
       </ol>
-
       <div class="fact-card">
-        <h3>هل تعلم؟</h3>
-        <p id="fact-text">قصر الفريد في الحِجر لم يكتمل نحته، ولهذا يكشف للباحثين مراحل نحت الواجهات النبطية.</p>
-        <button type="button" class="btn btn-ghost btn-sm" id="next-fact">معلومة أخرى</button>
+        <h3 data-i18n="fact_title">هل تعلم؟</h3>
+        <p id="fact-text" data-i18n="fact_1">قصر الفريد في الحِجر لم يكتمل نحته، ولهذا يكشف للباحثين مراحل نحت الواجهات النبطية.</p>
+        <button type="button" class="btn btn-ghost btn-sm" id="next-fact" data-i18n="fact_next">معلومة أخرى</button>
       </div>
     </div>
   </div>
@@ -134,77 +140,70 @@
 <section class="band band-ember steps-top" aria-labelledby="pack-title">
   <div class="wrap pack-grid">
     <div>
-      <h2 id="pack-title">حقيبة الرحلة</h2>
-      <p>أشّر على ما جهّزته، وتبقى اختياراتك محفوظة حين تعود للصفحة.</p>
+      <h2 id="pack-title" data-i18n="pack_title">حقيبة الرحلة</h2>
+      <p data-i18n="pack_text">أشّر على ما جهّزته، وتبقى اختياراتك محفوظة حين تعود للصفحة.</p>
       <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-labelledby="pack-text" id="pack-progress"><span id="pack-bar"></span></div>
-      <p class="pack-text" id="pack-text">جهّزت 0 من 9</p>
-      <button type="button" class="btn btn-ghost btn-sm" id="pack-reset">ابدأ من جديد</button>
+      <p class="pack-text" id="pack-text"></p>
+      <button type="button" class="btn btn-ghost btn-sm" id="pack-reset" data-i18n="pack_reset">ابدأ من جديد</button>
     </div>
     <ul class="checklist" id="checklist">
-      <li><label><input type="checkbox" value="water"><span>ماء يكفي اليوم</span></label></li>
-      <li><label><input type="checkbox" value="sunscreen"><span>واقي شمس</span></label></li>
-      <li><label><input type="checkbox" value="glasses"><span>نظارة شمسية</span></label></li>
-      <li><label><input type="checkbox" value="hat"><span>قبعة أو شماغ</span></label></li>
-      <li><label><input type="checkbox" value="jacket"><span>سترة للمساء</span></label></li>
-      <li><label><input type="checkbox" value="shoes"><span>حذاء مريح للمشي</span></label></li>
-      <li><label><input type="checkbox" value="power"><span>شاحن متنقل</span></label></li>
-      <li><label><input type="checkbox" value="id"><span>الهوية الوطنية</span></label></li>
-      <li><label><input type="checkbox" value="tickets"><span>تذاكر الجولات</span></label></li>
+      <li><label><input type="checkbox" value="water"><span data-i18n="pack_water">ماء يكفي اليوم</span></label></li>
+      <li><label><input type="checkbox" value="sunscreen"><span data-i18n="pack_sunscreen">واقي شمس</span></label></li>
+      <li><label><input type="checkbox" value="glasses"><span data-i18n="pack_glasses">نظارة شمسية</span></label></li>
+      <li><label><input type="checkbox" value="hat"><span data-i18n="pack_hat">قبعة أو شماغ</span></label></li>
+      <li><label><input type="checkbox" value="jacket"><span data-i18n="pack_jacket">سترة للمساء</span></label></li>
+      <li><label><input type="checkbox" value="shoes"><span data-i18n="pack_shoes">حذاء مريح للمشي</span></label></li>
+      <li><label><input type="checkbox" value="power"><span data-i18n="pack_power">شاحن متنقل</span></label></li>
+      <li><label><input type="checkbox" value="id"><span data-i18n="pack_id">الهوية أو الجواز</span></label></li>
+      <li><label><input type="checkbox" value="tickets"><span data-i18n="pack_tickets">تذاكر الجولات</span></label></li>
     </ul>
   </div>
 </section>
-
 </main>
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="index.html">
         <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="12" r="6"/><path d="M3 37v-6h6v-6h6v-6h10v6h6v6h6v6z"/></svg>
-        <span class="brand-name">دليل العُلا</span>
+        <span class="brand-name" data-i18n="brand">رحّال</span>
       </a>
-      <p>دليل سياحي تفاعلي لمحافظة العُلا، أُعدّ ضمن مشروع مقرر تطوير الويب <span dir="ltr">CS3810</span> في قسم الحوسبة بالليث، جامعة أم القرى.</p>
+      <p data-i18n-html="footer_about">دليل سياحي تفاعلي لمناطق المملكة العربية السعودية، أُعدّ ضمن مشروع مقرر تطوير الويب <span dir="ltr">CS3810</span> في قسم الحوسبة بالليث، جامعة أم القرى.</p>
     </div>
-    <nav class="footer-col" aria-label="صفحات الموقع">
-      <h2>الصفحات</h2>
+    <nav class="footer-col" aria-label="الصفحات" data-i18n-attr="aria-label:footer_pages">
+      <h2 data-i18n="footer_pages">الصفحات</h2>
       <ul>
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="places.html">الأماكن</a></li>
-        <li><a href="planner.html">خطّط رحلتك</a></li>
-        <li><a href="tips.html">نصائح</a></li>
-        <li><a href="contact.html">تواصل</a></li>
+        <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+        <li><a href="places.html" data-i18n="nav_places">الأماكن</a></li>
+        <li><a href="planner.html" data-i18n="nav_planner">خطّط رحلتك</a></li>
+        <li><a href="tips.html" data-i18n="nav_tips">نصائح</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">تواصل</a></li>
+        <li><a href="account.html" data-i18n="nav_account">حسابي</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="المناطق" data-i18n-attr="aria-label:footer_regions">
+      <h2 data-i18n="footer_regions">المناطق</h2>
+      <ul>
+        <li><a href="region.html?r=alula" data-rname="alula">العُلا</a></li>
+        <li><a href="region.html?r=riyadh" data-rname="riyadh">الرياض</a></li>
+        <li><a href="region.html?r=jeddah" data-rname="jeddah">جدة</a></li>
+        <li><a href="region.html?r=asir" data-rname="asir">عسير</a></li>
+        <li><a href="region.html?r=ahsa" data-rname="ahsa">الأحساء</a></li>
+        <li><a href="region.html?r=tabuk" data-rname="tabuk">تبوك</a></li>
+        <li><a href="region.html?r=hail" data-rname="hail">حائل</a></li>
       </ul>
     </nav>
     <div class="footer-col">
-      <h2>مصادر رسمية</h2>
+      <h2 data-i18n="footer_sources">مصادر رسمية</h2>
       <ul>
+        <li><a href="https://www.visitsaudi.com" target="_blank" rel="noopener" data-i18n="src_visitsaudi">روح السعودية</a></li>
         <li><a href="https://www.experiencealula.com" target="_blank" rel="noopener">Experience AlUla</a></li>
-        <li><a href="https://whc.unesco.org/en/list/1293" target="_blank" rel="noopener">الحِجر في قائمة اليونسكو</a></li>
-        <li><a href="https://www.visitsaudi.com" target="_blank" rel="noopener">روح السعودية</a></li>
+        <li><a href="https://whc.unesco.org/en/statesparties/sa" target="_blank" rel="noopener" data-i18n="src_unesco">التراث العالمي في السعودية</a></li>
       </ul>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <details class="credits">
-      <summary>حقوق الصور</summary>
-      <p>جميع الصور من <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">ويكيميديا كومنز</a> برخص حرة، مع حفظ حق كل مصوّر.</p>
-      <ul>
-        <li><a href="https://commons.wikimedia.org/wiki/File:%22Summer_Untold%22_Campaign_Launched%2C_AlUla_%282024%29.jpg" target="_blank" rel="noopener">قصر الفريد في الحِجر</a>، تصوير وكالة الأنباء السعودية (واس)، <span dir="ltr">CC BY-SA 4.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:20141006_143132_resized.jpg" target="_blank" rel="noopener">مقابر الحِجر</a>، تصوير Franksuresh، <span dir="ltr">CC0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Elephant_Rock_Al_Ula.jpg" target="_blank" rel="noopener">جبل الفيل</a>، تصوير Lukas31، <span dir="ltr">CC BY-SA 4.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Maraya_Concert_Hall_20260130_5.jpg" target="_blank" rel="noopener">مرايا</a>، تصوير Z thomas، <span dir="ltr">CC BY 4.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Al-Ula_Old_Town_2021.jpg" target="_blank" rel="noopener">البلدة القديمة</a>، تصوير Richard Mortel، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Ancient_site_of_Dadan_at_al-Ula%2C_1st_millenium_BCE%2C_Saudi_Arabia_1.jpg" target="_blank" rel="noopener">دادان</a>، تصوير Richard Mortel، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Jabal_Ikmah%2C_ancient_Arabian_rock_art_and_inscription_site%3B_1st_millenium_BCE%3B_al-Ula%2C_Saudi_Arabia_%2819%29.jpg" target="_blank" rel="noopener">جبل عكمة</a>، تصوير Richard Mortel، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Al_Ula_%286748577917%29.jpg" target="_blank" rel="noopener">إطلالة على واحة العُلا</a>، تصوير Sammy Six، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:%D9%82%D8%B5%D8%B1_%D8%A7%D9%84%D9%81%D8%B1%D9%8A%D8%AF.jpg" target="_blank" rel="noopener">قصر الفريد والأزهار البرية</a>، تصوير وكالة الأنباء السعودية (واس)، <span dir="ltr">CC BY-SA 4.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Al_Ula_%286749309959%29.jpg" target="_blank" rel="noopener">جبال العُلا</a>، تصوير Sammy Six، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Ancient_site_of_Dadan_at_al-Ula%2C_1st_millenium_BCE%2C_Saudi_Arabia_36.jpg" target="_blank" rel="noopener">واحة العُلا قرب دادان</a>، تصوير Richard Mortel، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Al-Ula_Old_Town_2021_Wikivoyage_banner.jpg" target="_blank" rel="noopener">بانوراما البلدة القديمة</a>، تصوير Richard Mortel، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Madain_Saleh_2017_02.jpg" target="_blank" rel="noopener">الحِجر</a>، تصوير Ahmad AlHasanat، <span dir="ltr">CC BY-SA 4.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Elephant_Rock_%286736020449%29.jpg" target="_blank" rel="noopener">جبل الفيل من بعيد</a>، تصوير Sammy Six، <span dir="ltr">CC BY 2.0</span></li>
-      </ul>
-    </details>
-    <p class="copy">© 2026 دليل العُلا</p>
+    <p class="db-status" id="db-status"></p>
+    <p class="copy">© 2026 <span data-i18n="brand">رحّال</span></p>
   </div>
 </footer>
 
