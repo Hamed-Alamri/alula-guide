@@ -3,33 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تواصل معنا | دليل العُلا</title>
-<meta name="description" content="راسل فريق دليل العُلا واحسب المسافة من مدينتك.">
+<title>تواصل معنا | دليل السعودية</title>
+<meta name="description" content="راسل فريق دليل السعودية واحسب المسافة إلى وجهتك.">
 <meta name="theme-color" content="#120d0b">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<script>(function(){try{if(localStorage.getItem("guide-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}})();</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="page-contact" data-page="contact">
-<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+<body class="page-contact" data-page="contact" data-title-key="title_contact" data-desc-key="desc_contact">
+<a class="skip-link" href="#main" data-i18n="skip">انتقل إلى المحتوى</a>
 <header class="site-header" id="top">
   <div class="bar">
     <a class="brand" href="index.html">
       <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="12" r="6"/><path d="M3 37v-6h6v-6h6v-6h10v6h6v6h6v6z"/></svg>
-      <span class="brand-name">دليل العُلا</span>
+      <span class="brand-name" data-i18n="brand">دليل السعودية</span>
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-      <span class="nav-toggle-lines" aria-hidden="true"><i></i><i></i></span>
-      <span class="sr-only">القائمة</span>
-    </button>
-    <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي">
+    <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي" data-i18n-attr="aria-label:nav_main">
       <ul>
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="places.html">الأماكن</a></li>
-        <li><a href="planner.html">خطّط رحلتك</a></li>
-        <li><a href="tips.html">نصائح</a></li>
-        <li><a href="contact.html" aria-current="page">تواصل</a></li>
+        <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+        <li class="has-menu">
+          <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="regions-menu" data-i18n="nav_regions">المناطق</button>
+          <ul class="nav-menu" id="regions-menu">
+        <li><a href="region.html?r=alula" data-rname="alula" style="--c:#e0a85e">العُلا</a></li>
+        <li><a href="region.html?r=riyadh" data-rname="riyadh" style="--c:#d89150">الرياض</a></li>
+        <li><a href="region.html?r=jeddah" data-rname="jeddah" style="--c:#46b8b2">جدة</a></li>
+        <li><a href="region.html?r=asir" data-rname="asir" style="--c:#e2573b">عسير</a></li>
+        <li><a href="region.html?r=ahsa" data-rname="ahsa" style="--c:#9cc46a">الأحساء</a></li>
+        <li><a href="region.html?r=tabuk" data-rname="tabuk" style="--c:#ef9473">تبوك</a></li>
+        <li><a href="region.html?r=hail" data-rname="hail" style="--c:#cfa94f">حائل</a></li>
+          </ul>
+        </li>
+        <li><a href="places.html" data-i18n="nav_places">الأماكن</a></li>
+        <li><a href="planner.html" data-i18n="nav_planner">خطّط رحلتك</a></li>
+        <li><a href="tips.html" data-i18n="nav_tips">نصائح</a></li>
+        <li><a href="contact.html" aria-current="page" data-i18n="nav_contact">تواصل</a></li>
       </ul>
     </nav>
+    <div class="bar-tools">
+      <button class="lang-btn" id="lang-toggle" type="button">EN</button>
+      <button class="account-btn" id="account-btn" type="button"><span class="avatar" aria-hidden="true"></span><span class="account-label" data-i18n="login">دخول</span></button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-lines" aria-hidden="true"><i></i><i></i></span>
+        <span class="sr-only" data-i18n="menu">القائمة</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -37,135 +54,131 @@
 <section class="page-hero page-hero-short">
   <img class="page-hero-img" src="media/banner-contact.jpg" alt="بانوراما لبيوت البلدة القديمة في العُلا">
   <div class="wrap page-hero-text">
-    <h1>تواصل معنا</h1>
-    <p>سؤال عن مكان، أو اقتراح نضيفه إلى الدليل؟ اكتب لنا.</p>
+    <h1 data-i18n="contact_h1">تواصل معنا</h1>
+    <p data-i18n="contact_lead">سؤال عن مكان، أو اقتراح نضيفه إلى الدليل؟ اكتب لنا.</p>
   </div>
 </section>
 
 <section class="band band-ink" aria-labelledby="form-title">
   <div class="wrap contact-grid">
     <div class="panel form-panel">
-      <h2 id="form-title">أرسل رسالة</h2>
+      <h2 id="form-title" data-i18n="form_title">أرسل رسالة</h2>
+      <p class="contact-user" id="c-user"></p>
       <form id="contact-form" novalidate>
         <div class="field">
-          <label for="c-name">الاسم</label>
+          <label for="c-name" data-i18n="f_name">الاسم</label>
           <input id="c-name" name="name" type="text" autocomplete="name" aria-describedby="c-name-error">
           <p class="error" id="c-name-error" aria-live="polite"></p>
         </div>
         <div class="field">
-          <label for="c-email">البريد الإلكتروني</label>
+          <label for="c-email" data-i18n="f_email">البريد الإلكتروني</label>
           <input id="c-email" name="email" type="email" autocomplete="email" dir="ltr" aria-describedby="c-email-error">
           <p class="error" id="c-email-error" aria-live="polite"></p>
         </div>
         <div class="field">
-          <label for="c-topic">الموضوع</label>
+          <label for="c-topic" data-i18n="f_topic">الموضوع</label>
           <select id="c-topic" name="topic">
-            <option>سؤال عن مكان</option>
-            <option>اقتراح مكان جديد</option>
-            <option>ملاحظة على الموقع</option>
+            <option data-i18n="topic_q">سؤال عن مكان</option>
+            <option data-i18n="topic_s">اقتراح مكان جديد</option>
+            <option data-i18n="topic_n">ملاحظة على الموقع</option>
+            <option data-i18n="topic_t">شكر وإشادة</option>
           </select>
         </div>
         <div class="field">
-          <label for="c-message">الرسالة</label>
-          <textarea id="c-message" name="message" rows="5" maxlength="500" aria-describedby="c-message-error c-count"></textarea>
+          <label for="c-message" data-i18n="f_message">الرسالة</label>
+          <textarea id="c-message" name="message" rows="5" maxlength="1000" aria-describedby="c-message-error c-count"></textarea>
           <div class="field-foot">
             <p class="error" id="c-message-error" aria-live="polite"></p>
-            <span class="counter" id="c-count">0 / 500</span>
+            <span class="counter" id="c-count">0 / 1000</span>
           </div>
         </div>
-        <button type="submit" class="btn btn-gold">أرسل الرسالة</button>
-        <p class="fine">هذا الموقع مشروع جامعي دون خادم، لذلك تُحفظ رسائلك في متصفحك فقط.</p>
+        <button type="submit" class="btn btn-gold" data-i18n="f_send">أرسل الرسالة</button>
+        <p class="fine" id="c-db"></p>
       </form>
       <div class="sent" id="sent-box" hidden>
-        <h3>رسائلك المحفوظة</h3>
+        <h3 data-i18n="my_messages">رسائلك</h3>
         <ul class="sent-list" id="sent-list"></ul>
       </div>
     </div>
 
     <div class="side">
       <div class="panel distance-card">
-        <h2>كم تبعد عن العُلا؟</h2>
-        <p>اختر مدينتك، أو استخدم موقعك الحالي.</p>
+        <h2 data-i18n="distance_title">كم تبعد عن وجهتك؟</h2>
+        <p data-i18n="distance_lead">اختر مدينتك ووجهتك، أو استخدم موقعك الحالي.</p>
         <div class="distance-controls">
-          <label class="sr-only" for="city">مدينتك</label>
+          <label><span data-i18n="your_city">مدينتك</span>
           <select id="city">
-            <option value="">اختر مدينة</option>
-            <option value="21.4858,39.1925">جدة</option>
-            <option value="21.3891,39.8579">مكة المكرمة</option>
-            <option value="24.4686,39.6142">المدينة المنورة</option>
-            <option value="20.1497,40.2700">الليث</option>
-            <option value="21.2703,40.4158">الطائف</option>
-            <option value="24.7136,46.6753">الرياض</option>
-            <option value="26.4207,50.0888">الدمام</option>
-            <option value="28.3835,36.5662">تبوك</option>
-            <option value="18.2164,42.5053">أبها</option>
-          </select>
-          <button type="button" class="btn btn-ghost" id="locate">استخدم موقعي</button>
+            <option value="" data-i18n="pick_city">اختر مدينة</option>
+            <option value="21.4858,39.1925" data-i18n="city_jeddah">جدة</option>
+            <option value="21.3891,39.8579" data-i18n="city_makkah">مكة المكرمة</option>
+            <option value="24.4686,39.6142" data-i18n="city_madinah">المدينة المنورة</option>
+            <option value="20.1497,40.2700" data-i18n="city_laith">الليث</option>
+            <option value="21.2703,40.4158" data-i18n="city_taif">الطائف</option>
+            <option value="24.7136,46.6753" data-i18n="city_riyadh">الرياض</option>
+            <option value="26.4207,50.0888" data-i18n="city_dammam">الدمام</option>
+            <option value="28.3835,36.5662" data-i18n="city_tabuk">تبوك</option>
+            <option value="18.2164,42.5053" data-i18n="city_abha">أبها</option>
+          </select></label>
+          <label><span data-i18n="dest">الوجهة</span><select id="dest"></select></label>
+          <button type="button" class="btn btn-ghost" id="locate" data-i18n="use_location">استخدم موقعي</button>
         </div>
         <div class="distance-result" aria-live="polite">
-          <div><b id="d-km">--</b><span>كم بخط مستقيم</span></div>
-          <div><b id="d-drive">--</b><span>ساعات قيادة تقريبًا</span></div>
+          <div><b id="d-km">--</b><span data-i18n="km_straight">كم بخط مستقيم</span></div>
+          <div><b id="d-drive">--</b><span data-i18n="drive_hours">ساعات قيادة تقريبًا</span></div>
         </div>
-        <p class="fine" id="d-note">تقدير القيادة مبني على المسافة المستقيمة وسرعة متوسطة، والطريق الفعلي أطول.</p>
+        <p class="fine" id="d-note" data-i18n="distance_hint">تقدير القيادة مبني على المسافة المستقيمة وسرعة متوسطة، والطريق الفعلي أطول.</p>
       </div>
       <div class="panel map-embed">
-        <iframe src="https://www.google.com/maps?q=AlUla%20Old%20Town&amp;z=12&amp;output=embed" title="خريطة البلدة القديمة في العُلا" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe id="dest-map" src="https://www.google.com/maps?q=26.6086,37.9232&amp;z=11&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="خريطة الوجهة" data-i18n-attr="title:map_embed_title"></iframe>
       </div>
     </div>
   </div>
 </section>
-
 </main>
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="index.html">
         <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="12" r="6"/><path d="M3 37v-6h6v-6h6v-6h10v6h6v6h6v6z"/></svg>
-        <span class="brand-name">دليل العُلا</span>
+        <span class="brand-name" data-i18n="brand">دليل السعودية</span>
       </a>
-      <p>دليل سياحي تفاعلي لمحافظة العُلا، أُعدّ ضمن مشروع مقرر تطوير الويب <span dir="ltr">CS3810</span> في قسم الحوسبة بالليث، جامعة أم القرى.</p>
+      <p data-i18n-html="footer_about">دليل سياحي تفاعلي لمناطق المملكة العربية السعودية، أُعدّ ضمن مشروع مقرر تطوير الويب <span dir="ltr">CS3810</span> في قسم الحوسبة بالليث، جامعة أم القرى.</p>
     </div>
-    <nav class="footer-col" aria-label="صفحات الموقع">
-      <h2>الصفحات</h2>
+    <nav class="footer-col" aria-label="الصفحات" data-i18n-attr="aria-label:footer_pages">
+      <h2 data-i18n="footer_pages">الصفحات</h2>
       <ul>
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="places.html">الأماكن</a></li>
-        <li><a href="planner.html">خطّط رحلتك</a></li>
-        <li><a href="tips.html">نصائح</a></li>
-        <li><a href="contact.html">تواصل</a></li>
+        <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+        <li><a href="places.html" data-i18n="nav_places">الأماكن</a></li>
+        <li><a href="planner.html" data-i18n="nav_planner">خطّط رحلتك</a></li>
+        <li><a href="tips.html" data-i18n="nav_tips">نصائح</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">تواصل</a></li>
+        <li><a href="account.html" data-i18n="nav_account">حسابي</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="المناطق" data-i18n-attr="aria-label:footer_regions">
+      <h2 data-i18n="footer_regions">المناطق</h2>
+      <ul>
+        <li><a href="region.html?r=alula" data-rname="alula">العُلا</a></li>
+        <li><a href="region.html?r=riyadh" data-rname="riyadh">الرياض</a></li>
+        <li><a href="region.html?r=jeddah" data-rname="jeddah">جدة</a></li>
+        <li><a href="region.html?r=asir" data-rname="asir">عسير</a></li>
+        <li><a href="region.html?r=ahsa" data-rname="ahsa">الأحساء</a></li>
+        <li><a href="region.html?r=tabuk" data-rname="tabuk">تبوك</a></li>
+        <li><a href="region.html?r=hail" data-rname="hail">حائل</a></li>
       </ul>
     </nav>
     <div class="footer-col">
-      <h2>مصادر رسمية</h2>
+      <h2 data-i18n="footer_sources">مصادر رسمية</h2>
       <ul>
+        <li><a href="https://www.visitsaudi.com" target="_blank" rel="noopener" data-i18n="src_visitsaudi">روح السعودية</a></li>
         <li><a href="https://www.experiencealula.com" target="_blank" rel="noopener">Experience AlUla</a></li>
-        <li><a href="https://whc.unesco.org/en/list/1293" target="_blank" rel="noopener">الحِجر في قائمة اليونسكو</a></li>
-        <li><a href="https://www.visitsaudi.com" target="_blank" rel="noopener">روح السعودية</a></li>
+        <li><a href="https://whc.unesco.org/en/statesparties/sa" target="_blank" rel="noopener" data-i18n="src_unesco">التراث العالمي في السعودية</a></li>
       </ul>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <details class="credits">
-      <summary>حقوق الصور</summary>
-      <p>جميع الصور من <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">ويكيميديا كومنز</a> برخص حرة، مع حفظ حق كل مصوّر.</p>
-      <ul>
-        <li><a href="https://commons.wikimedia.org/wiki/File:%22Summer_Untold%22_Campaign_Launched%2C_AlUla_%282024%29.jpg" target="_blank" rel="noopener">قصر الفريد في الحِجر</a>، تصوير وكالة الأنباء السعودية (واس)، <span dir="ltr">CC BY-SA 4.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:20141006_143132_resized.jpg" target="_blank" rel="noopener">مقابر الحِجر</a>، تصوير Franksuresh، <span dir="ltr">CC0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Elephant_Rock_Al_Ula.jpg" target="_blank" rel="noopener">جبل الفيل</a>، تصوير Lukas31، <span dir="ltr">CC BY-SA 4.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Maraya_Concert_Hall_20260130_5.jpg" target="_blank" rel="noopener">مرايا</a>، تصوير Z thomas، <span dir="ltr">CC BY 4.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Al-Ula_Old_Town_2021.jpg" target="_blank" rel="noopener">البلدة القديمة</a>، تصوير Richard Mortel، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Ancient_site_of_Dadan_at_al-Ula%2C_1st_millenium_BCE%2C_Saudi_Arabia_1.jpg" target="_blank" rel="noopener">دادان</a>، تصوير Richard Mortel، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Jabal_Ikmah%2C_ancient_Arabian_rock_art_and_inscription_site%3B_1st_millenium_BCE%3B_al-Ula%2C_Saudi_Arabia_%2819%29.jpg" target="_blank" rel="noopener">جبل عكمة</a>، تصوير Richard Mortel، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Al_Ula_%286748577917%29.jpg" target="_blank" rel="noopener">إطلالة على واحة العُلا</a>، تصوير Sammy Six، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:%D9%82%D8%B5%D8%B1_%D8%A7%D9%84%D9%81%D8%B1%D9%8A%D8%AF.jpg" target="_blank" rel="noopener">قصر الفريد والأزهار البرية</a>، تصوير وكالة الأنباء السعودية (واس)، <span dir="ltr">CC BY-SA 4.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Al_Ula_%286749309959%29.jpg" target="_blank" rel="noopener">جبال العُلا</a>، تصوير Sammy Six، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Ancient_site_of_Dadan_at_al-Ula%2C_1st_millenium_BCE%2C_Saudi_Arabia_36.jpg" target="_blank" rel="noopener">واحة العُلا قرب دادان</a>، تصوير Richard Mortel، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Al-Ula_Old_Town_2021_Wikivoyage_banner.jpg" target="_blank" rel="noopener">بانوراما البلدة القديمة</a>، تصوير Richard Mortel، <span dir="ltr">CC BY 2.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Madain_Saleh_2017_02.jpg" target="_blank" rel="noopener">الحِجر</a>، تصوير Ahmad AlHasanat، <span dir="ltr">CC BY-SA 4.0</span></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Elephant_Rock_%286736020449%29.jpg" target="_blank" rel="noopener">جبل الفيل من بعيد</a>، تصوير Sammy Six، <span dir="ltr">CC BY 2.0</span></li>
-      </ul>
-    </details>
-    <p class="copy">© 2026 دليل العُلا</p>
+    <p class="db-status" id="db-status"></p>
+    <p class="copy">© 2026 <span data-i18n="brand">دليل السعودية</span></p>
   </div>
 </footer>
 
