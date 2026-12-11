@@ -610,7 +610,7 @@ def main():
     port = int(os.environ.get("PORT", args[0] if args and args[0].isdigit() else 8000))
     httpd = ThreadingHTTPServer((host, port), Handler)
     httpd.daemon_threads = True
-    print("Saudi Guide is running on http://%s:%d  (SQLite: %s)" % ("localhost" if host in ("127.0.0.1", "0.0.0.0") else host, port, DB_PATH))
+    print("Rahhal is running on http://%s:%d  (SQLite: %s)" % ("localhost" if host in ("127.0.0.1", "0.0.0.0") else host, port, DB_PATH))
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

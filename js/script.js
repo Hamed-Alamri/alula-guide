@@ -881,7 +881,7 @@
   "use strict";
 
   window.GUIDE_I18N = {
-    brand: ["دليل السعودية", "Saudi Guide"],
+    brand: ["رحّال", "Rahhal"],
     skip: ["انتقل إلى المحتوى", "Skip to content"],
     menu: ["القائمة", "Menu"],
     nav_main: ["التنقل الرئيسي", "Main navigation"],
@@ -1055,7 +1055,7 @@
     dir_w: ["غرب", "W"],
     dir_nw: ["شمال غرب", "NW"],
 
-    title_home: ["دليل السعودية | سبع مناطق وسماء حقيقية", "Saudi Guide | Seven regions under a real sky"],
+    title_home: ["رحّال | دليل سياحي لسبع مناطق سعودية", "Rahhal | A travel guide to seven Saudi regions"],
     desc_home: ["دليل سياحي تفاعلي لسبع مناطق في المملكة: معالم، ومخطط رحلات، وطقس وسماء حقيقيان.", "An interactive guide to seven Saudi regions: landmarks, a trip planner, and real weather and skies."],
     home_place: ["المملكة العربية السعودية", "Kingdom of Saudi Arabia"],
     home_h1: ["اكتشف السعودية", "Discover Saudi"],
@@ -1077,7 +1077,7 @@
     home_cta_btn: ["افتح المخطط", "Open the planner"],
     region_open: ["اكتشف {name}", "Discover {name}"],
 
-    title_region: ["{name} | دليل السعودية", "{name} | Saudi Guide"],
+    title_region: ["{name} | رحّال", "{name} | Rahhal"],
     region_explore: ["استكشف الأماكن", "Explore the places"],
     region_plan: ["خطّط رحلة إلى {name}", "Plan a trip to {name}"],
     region_intro_title: ["عن {name}", "About {name}"],
@@ -1122,7 +1122,7 @@
     map_fallback: ["تعذّر تحميل الخريطة التفصيلية، فهذه مواقع تقريبية.", "The detailed map could not load, so positions are approximate."],
     in_region: ["في {name}", "in {name}"],
 
-    title_places: ["الأماكن | دليل السعودية", "Places | Saudi Guide"],
+    title_places: ["الأماكن | رحّال", "Places | Rahhal"],
     desc_places: ["خريطة تفاعلية لمعالم سبع مناطق في المملكة مع وصف كل مكان ومدة زيارته وتكلفته.", "An interactive map of landmarks across seven Saudi regions, with descriptions, visit times and costs."],
     places_h1: ["أماكن السعودية", "Places in Saudi Arabia"],
     places_lead: ["تسعة وعشرون معلمًا في سبع مناطق. اختر من الخريطة أو القائمة، واستمع للوصف، وأضف ما يعجبك إلى رحلتك.", "Twenty-nine landmarks across seven regions. Pick from the map or the list, listen to the description and add favourites to your trip."],
@@ -1134,7 +1134,7 @@
     no_results: ["لا يوجد مكان بهذا الاسم. جرّب كلمة أخرى أو اختر «الكل».", "No place matches. Try another word or choose “All”."],
     prices_note: ["الأسعار تقريبية وقد تتغير حسب الموسم، فتحقق من المصادر الرسمية قبل الزيارة.", "Prices are approximate and change with the season, so check official sources before you go."],
 
-    title_planner: ["خطّط رحلتك | دليل السعودية", "Plan your trip | Saudi Guide"],
+    title_planner: ["خطّط رحلتك | رحّال", "Plan your trip | Rahhal"],
     desc_planner: ["رتّب رحلتك في السعودية يومًا بيوم واحفظها في حسابك.", "Plan your Saudi trip day by day and save it to your account."],
     planner_h1: ["خطّط رحلتك", "Plan your trip"],
     planner_lead: ["اسحب الأماكن إلى أيام رحلتك أو دعنا نقترح خطة. نحسب الوقت والتكلفة والمسافة لكل يوم، وتُحفظ رحلاتك في حسابك.", "Drag places into your days or let us suggest a plan. We work out the time, cost and distance for each day, and your trips are saved to your account."],
@@ -1191,7 +1191,7 @@
     status_done: ["تمت", "Completed"],
     status_upcoming: ["قادمة", "Upcoming"],
 
-    title_tips: ["نصائح الرحلة | دليل السعودية", "Travel tips | Saudi Guide"],
+    title_tips: ["نصائح الرحلة | رحّال", "Travel tips | Rahhal"],
     desc_tips: ["أفضل وقت لزيارة كل منطقة، ونصائح عملية، وقائمة تجهيز الحقيبة.", "The best time to visit each region, practical advice and a packing list."],
     tips_h1: ["نصائح قبل أن تنطلق", "Tips before you set off"],
     tips_lead: ["متى تزور كل منطقة، وماذا تحمل في حقيبتك، وكيف تتنقل بين معالمها.", "When to visit each region, what to pack and how to get around."],
@@ -1249,8 +1249,8 @@
     pack_id: ["الهوية أو الجواز", "ID or passport"],
     pack_tickets: ["تذاكر الجولات", "Tour tickets"],
 
-    title_contact: ["تواصل معنا | دليل السعودية", "Contact | Saudi Guide"],
-    desc_contact: ["راسل فريق دليل السعودية واحسب المسافة إلى وجهتك.", "Message the Saudi Guide team and work out the distance to your destination."],
+    title_contact: ["تواصل معنا | رحّال", "Contact | Rahhal"],
+    desc_contact: ["راسل فريق رحّال واحسب المسافة إلى وجهتك.", "Message the Rahhal team and work out the distance to your destination."],
     contact_h1: ["تواصل معنا", "Contact us"],
     contact_lead: ["سؤال عن مكان، أو اقتراح نضيفه إلى الدليل؟ اكتب لنا.", "A question about a place, or a suggestion for the guide? Write to us."],
     form_title: ["أرسل رسالة", "Send a message"],
@@ -1302,7 +1302,7 @@
     city_abha: ["أبها", "Abha"],
     map_embed_title: ["خريطة الوجهة", "Destination map"],
 
-    title_account: ["حسابي | دليل السعودية", "My account | Saudi Guide"],
+    title_account: ["حسابي | رحّال", "My account | Rahhal"],
     desc_account: ["سجل رحلاتك، والمفضلة، وجواز السفر السياحي، ورسائلك.", "Your trip history, favourites, travel passport and messages."],
     acc_h1_guest: ["حسابك في الدليل", "Your guide account"],
     acc_lead_guest: ["سجّل دخولك أو أنشئ حسابًا في ثوانٍ لتحفظ رحلاتك وتتابعها.", "Sign in or create an account in seconds to save and follow your trips."],
