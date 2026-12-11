@@ -503,17 +503,6 @@ textarea {
 
 .hero-img {
   object-position: 50% 55%;
-  transform-origin: 55% 60%;
-  animation: drift 50s ease-in-out infinite alternate;
-}
-
-@keyframes drift {
-  from {
-    transform: scale(1.04);
-  }
-  to {
-    transform: scale(1.14) translate3d(-1.2%, -1%, 0);
-  }
 }
 
 .live-tint {
@@ -676,6 +665,10 @@ textarea {
   font-weight: 500;
 }
 
+.weather .w-wide {
+  grid-column: 1 / -1;
+}
+
 .phase-switch {
   display: flex;
   flex-wrap: wrap;
@@ -683,7 +676,7 @@ textarea {
 }
 
 .phase-switch button {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-height: 40px;
   padding: 0 12px;
   border: 1px solid var(--line-strong);
@@ -3313,6 +3306,14 @@ textarea:focus {
   color: var(--gold-2) !important;
 }
 
+.leaflet-attribution-flag {
+  display: none !important;
+}
+
+.map-live .leaflet-tile-pane {
+  filter: brightness(0.82) saturate(0.9);
+}
+
 .leaflet-bar a {
   background: var(--ink-3) !important;
   color: var(--dune) !important;
@@ -3350,6 +3351,15 @@ textarea:focus {
   white-space: nowrap;
   text-shadow: 0 0 4px #000, 0 0 8px #000;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.lpin-wrap.is-active .lpin b,
+.lpin-wrap:hover .lpin b,
+.lpin-wrap:focus-visible .lpin b,
+.map-near .lpin b {
+  opacity: 1;
 }
 
 .is-active > .lpin i,
@@ -4045,11 +4055,10 @@ input[type="password"] {
   margin-bottom: 28px;
 }
 
-.obs-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 20px;
-  align-items: stretch;
+.obs-when {
+  margin: 6px 0 0;
+  color: #b9c4e6;
+  font-size: 0.95rem;
 }
 
 .obs-stage {
@@ -4646,7 +4655,6 @@ html[data-region="asir"] .band-r1.r-steps::before {
 
 .rhero-media .live-img {
   object-position: 50% 45%;
-  animation: drift 60s ease-in-out infinite alternate;
 }
 
 .rhero-media .live-shade {
@@ -4989,10 +4997,11 @@ html[data-region="asir"] .band-r1.r-steps::before {
 
   .account-btn:not(.is-in)::before {
     content: "";
-    width: 16px;
-    height: 16px;
-    border: 2px solid currentColor;
-    border-radius: 50% 50% 40% 40%;
+    width: 19px;
+    height: 19px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='7.6' r='4.3'/%3E%3Cpath d='M3.2 21.5c0-4.7 3.9-8 8.8-8s8.8 3.3 8.8 8z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='7.6' r='4.3'/%3E%3Cpath d='M3.2 21.5c0-4.7 3.9-8 8.8-8s8.8 3.3 8.8 8z'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 
   .account-btn.is-in .avatar {
@@ -5095,5 +5104,42 @@ html[data-region="asir"] .band-r1.r-steps::before {
 
   .lpin b {
     font-size: 11px;
+  }
+}
+
+.auth-switch {
+  margin: 4px 0 0;
+  color: var(--mute);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold-2);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.auth-card input::placeholder {
+  color: var(--mute);
+}
+
+@media (max-width: 860px) {
+  .site-header.is-open {
+    background: #120d0b;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .site-nav {
+    inset: var(--header-h) 0 0;
+    max-height: none;
+    background: #120d0b;
   }
 }

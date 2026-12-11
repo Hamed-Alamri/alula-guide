@@ -657,213 +657,7 @@
     }
   ];
 
-  const STARS = [
-    ["ori_a", 5.9195, 7.4071, 0.5, 1.85], ["ori_b", 5.2423, -8.2017, 0.13, -0.03], ["ori_g", 5.4189, 6.3497, 1.64, -0.22], ["ori_d", 5.5334, -0.2991, 2.23, -0.22],
-    ["ori_e", 5.6036, -1.2019, 1.69, -0.18], ["ori_z", 5.6793, -1.9426, 1.77, -0.2], ["ori_k", 5.7959, -9.6697, 2.06, -0.17], ["ori_l", 5.5856, 9.9342, 3.39, -0.18],
-    ["ori_p3", 4.8307, 6.9614, 3.19, 0.45], ["ori_p2", 4.8435, 8.9003, 4.35, 0.01], ["ori_p1", 4.9149, 10.1508, 4.65, 0.08], ["ori_p4", 4.8534, 5.605, 3.69, -0.17],
-    ["ori_p5", 4.9042, 2.4406, 3.72, -0.18], ["ori_h", 5.408, -2.397, 3.36, -0.17], ["ori_i", 5.5906, -5.91, 2.77, -0.24], ["ori_m", 6.0397, 9.6475, 4.12, 0.16],
-    ["ori_x", 6.199, 14.2088, 4.45, -0.18], ["ori_n", 6.1262, 14.7683, 4.42, -0.17], ["ori_c1", 5.9064, 20.2761, 4.39, 0.59], ["ori_c2", 6.0653, 20.1384, 4.63, 0.28],
-    ["tau_a", 4.5987, 16.5093, 0.87, 1.54], ["tau_b", 5.4382, 28.6075, 1.65, -0.13], ["tau_z", 5.6274, 21.1425, 3.0, -0.19], ["tau_g", 4.3299, 15.6275, 3.65, 0.99],
-    ["tau_d", 4.3823, 17.5425, 3.76, 0.98], ["tau_e", 4.4769, 19.1804, 3.53, 1.01], ["tau_t", 4.4777, 15.8709, 3.4, 0.18], ["tau_l", 4.0113, 12.4903, 3.47, -0.12],
-    ["tau_o", 3.4136, 9.0289, 3.6, 0.89], ["tau_xi", 3.4528, 9.7328, 3.74, -0.09], ["tau_eta", 3.7914, 24.1051, 2.87, -0.09], ["pl_atlas", 3.8194, 24.0533, 3.62, -0.08],
-    ["pl_electra", 3.7479, 24.1133, 3.7, -0.11], ["pl_maia", 3.7638, 24.3678, 3.87, -0.07], ["pl_merope", 3.7721, 23.9483, 4.18, -0.06], ["pl_taygeta", 3.7535, 24.4672, 4.3, -0.11],
-    ["pl_pleione", 3.8198, 24.1367, 5.05, -0.08],
-    ["gem_a", 7.5766, 31.8883, 1.58, 0.03], ["gem_b", 7.7553, 28.0262, 1.14, 1.0], ["gem_g", 6.6285, 16.3993, 1.93, 0.0], ["gem_d", 7.3354, 21.9823, 3.53, 0.34],
-    ["gem_e", 6.7322, 25.1311, 2.98, 1.4], ["gem_z", 7.0685, 20.5703, 3.79, 0.8], ["gem_eta", 6.248, 22.5068, 3.28, 1.6], ["gem_m", 6.3827, 22.5136, 2.88, 1.64],
-    ["gem_xi", 6.7548, 12.8956, 3.35, 0.43], ["gem_k", 7.7408, 24.3981, 3.57, 0.93], ["gem_l", 7.3016, 16.5403, 3.58, 0.11], ["gem_i", 7.4288, 27.7981, 3.79, 1.03],
-    ["gem_t", 7.1857, 30.2453, 4.41, 1.26], ["gem_th", 6.8798, 33.9611, 3.6, 0.1], ["gem_u", 7.5986, 26.8957, 4.06, 1.54],
-    ["cma_a", 6.7525, -16.7161, -1.46, 0.0], ["cma_b", 6.3783, -17.9559, 1.98, -0.23], ["cma_d", 7.1399, -26.3932, 1.83, 0.68], ["cma_e", 6.9771, -28.9721, 1.5, -0.21],
-    ["cma_eta", 7.4016, -29.3031, 2.45, -0.08], ["cma_z", 6.3386, -30.0634, 3.02, -0.19], ["cma_o2", 7.0504, -23.8333, 3.02, -0.08], ["cma_o1", 6.9022, -24.1842, 3.87, 1.73],
-    ["cma_s", 7.0286, -27.9347, 3.47, 1.73], ["cma_th", 6.9032, -12.0386, 4.07, 1.43],
-    ["cmi_a", 7.655, 5.225, 0.34, 0.42], ["cmi_b", 7.4525, 8.2894, 2.89, -0.09],
-    ["aur_a", 5.2782, 45.998, 0.08, 0.8], ["aur_b", 5.9921, 44.9474, 1.9, 0.03], ["aur_th", 5.9954, 37.2125, 2.62, -0.08], ["aur_i", 4.9499, 33.1661, 2.69, 1.53],
-    ["aur_e", 5.0328, 43.8233, 2.99, 0.54], ["aur_eta", 5.1086, 41.2344, 3.17, -0.18], ["aur_z", 5.0413, 41.0758, 3.75, 1.22],
-    ["per_a", 3.4054, 49.8612, 1.79, 0.48], ["per_b", 3.1361, 40.9556, 2.09, -0.05], ["per_z", 3.9022, 31.8836, 2.85, 0.12], ["per_e", 3.9642, 40.0102, 2.89, -0.18],
-    ["per_g", 3.0799, 53.5064, 2.93, 0.7], ["per_d", 3.7154, 47.7875, 3.01, -0.13], ["per_r", 3.0863, 38.8403, 3.39, 1.65], ["per_eta", 2.8449, 55.8956, 3.76, 1.68],
-    ["per_n", 3.7532, 42.5786, 3.77, 0.42], ["per_k", 3.1583, 44.8575, 3.8, 0.98], ["per_xi", 3.9828, 35.7911, 4.04, 0.01], ["per_o", 3.7386, 32.2883, 3.83, 0.05],
-    ["cas_a", 0.6751, 56.5373, 2.24, 1.17], ["cas_b", 0.153, 59.1498, 2.28, 0.34], ["cas_g", 0.9451, 60.7167, 2.15, -0.15], ["cas_d", 1.4303, 60.2353, 2.66, 0.13],
-    ["cas_e", 1.9066, 63.67, 3.35, -0.15],
-    ["and_a", 0.1398, 29.0906, 2.06, -0.11], ["and_b", 1.1622, 35.6206, 2.05, 1.58], ["and_g", 2.065, 42.3297, 2.1, 1.37], ["and_d", 0.6555, 30.8611, 3.27, 1.28],
-    ["and_m", 0.9459, 38.4994, 3.87, 0.13], ["and_n", 0.8302, 41.0789, 4.53, -0.15],
-    ["peg_a", 23.0794, 15.2053, 2.49, -0.04], ["peg_b", 23.0629, 28.0828, 2.42, 1.67], ["peg_g", 0.2206, 15.1836, 2.83, -0.23], ["peg_e", 21.7365, 9.875, 2.39, 1.53],
-    ["peg_z", 22.691, 10.8314, 3.4, -0.09], ["peg_eta", 22.7167, 30.2214, 2.94, 0.86], ["peg_th", 22.17, 6.1978, 3.53, 0.08], ["peg_m", 22.8334, 24.6017, 3.48, 0.93],
-    ["peg_l", 22.7755, 23.5656, 3.95, 1.07],
-    ["cyg_a", 20.6905, 45.2803, 1.25, 0.09], ["cyg_b", 19.512, 27.9597, 3.08, 1.13], ["cyg_g", 20.3705, 40.2567, 2.23, 0.67], ["cyg_d", 19.7496, 45.1308, 2.87, -0.03],
-    ["cyg_e", 20.7702, 33.9703, 2.48, 1.03], ["cyg_z", 21.2156, 30.2269, 3.21, 0.99], ["cyg_eta", 19.9384, 35.0834, 3.89, 1.02], ["cyg_i", 19.4951, 51.7297, 3.76, 0.14],
-    ["cyg_k", 19.2851, 53.3686, 3.8, 0.96],
-    ["lyr_a", 18.6156, 38.7836, 0.03, 0.0], ["lyr_b", 18.8347, 33.3627, 3.52, 0.0], ["lyr_g", 18.9824, 32.6896, 3.25, -0.05], ["lyr_d", 18.9084, 36.8986, 4.3, 1.68],
-    ["lyr_z", 18.7462, 37.605, 4.36, 0.19], ["lyr_e", 18.739, 39.67, 4.67, 0.16],
-    ["aql_a", 19.8464, 8.8683, 0.77, 0.22], ["aql_g", 19.771, 10.6133, 2.72, 1.52], ["aql_b", 19.9219, 6.4067, 3.71, 0.86], ["aql_z", 19.0902, 13.8633, 2.99, 0.01],
-    ["aql_d", 19.425, 3.1147, 3.36, 0.32], ["aql_th", 20.1884, -0.8214, 3.23, -0.07], ["aql_l", 19.1041, -4.8825, 3.43, -0.09], ["aql_eta", 19.8746, 1.0056, 3.87, 0.89],
-    ["sgr_e", 18.4029, -34.3847, 1.79, -0.03], ["sgr_s", 18.9211, -26.2967, 2.05, -0.22], ["sgr_z", 19.0435, -29.8801, 2.6, 0.08], ["sgr_d", 18.3499, -29.8281, 2.7, 1.38],
-    ["sgr_l", 18.4662, -25.4217, 2.81, 1.04], ["sgr_g", 18.0968, -30.4242, 2.98, 1.0], ["sgr_ph", 18.7609, -26.9908, 3.17, -0.11], ["sgr_t", 19.1157, -27.6704, 3.32, 1.19],
-    ["sgr_eta", 18.2938, -36.7617, 3.11, 1.56], ["sgr_p", 19.1627, -21.0236, 2.89, 0.35], ["sgr_m", 18.2294, -21.0589, 3.86, 0.23],
-    ["sco_a", 16.4901, -26.432, 1.06, 1.83], ["sco_b", 16.0906, -19.8056, 2.62, -0.07], ["sco_d", 16.0056, -22.6217, 2.32, -0.12], ["sco_p", 15.9809, -26.1142, 2.89, -0.19],
-    ["sco_s", 16.3532, -25.5928, 2.89, 0.13], ["sco_t", 16.598, -28.2161, 2.82, -0.25], ["sco_e", 16.8361, -34.2933, 2.29, 1.15], ["sco_m", 16.8645, -38.0475, 3.08, -0.2],
-    ["sco_z", 16.9097, -42.3614, 3.62, 1.37], ["sco_eta", 17.2026, -43.2392, 3.32, 0.41], ["sco_th", 17.622, -42.9978, 1.86, 0.4], ["sco_i", 17.7931, -40.1269, 2.99, 0.51],
-    ["sco_k", 17.7081, -39.03, 2.39, -0.22], ["sco_l", 17.5601, -37.1038, 1.62, -0.22], ["sco_u", 17.5127, -37.2958, 2.7, -0.22], ["sco_r", 15.9481, -29.2142, 3.87, -0.2],
-    ["lib_a", 14.848, -16.0418, 2.75, 0.15], ["lib_b", 15.2834, -9.383, 2.61, -0.11], ["lib_s", 15.0678, -25.282, 3.29, 1.7], ["lib_g", 15.5921, -14.7895, 3.91, 1.01],
-    ["vir_a", 13.4199, -11.1614, 0.97, -0.23], ["vir_g", 12.6943, -1.4494, 2.74, 0.36], ["vir_e", 13.0363, 10.9592, 2.85, 0.94], ["vir_z", 13.5782, -0.5958, 3.37, 0.11],
-    ["vir_d", 12.9267, 3.3975, 3.38, 1.58], ["vir_b", 11.8449, 1.7647, 3.61, 0.55], ["vir_eta", 12.3318, -0.6667, 3.89, 0.02], ["vir_n", 11.7643, 6.5292, 4.04, 1.51],
-    ["vir_i", 14.2669, -6.0006, 4.08, 0.52], ["vir_m", 14.7177, -5.6583, 3.88, 0.38], ["vir_109", 14.7708, 1.8928, 3.72, -0.01], ["vir_th", 13.1658, -5.5389, 4.38, -0.01],
-    ["leo_a", 10.1395, 11.9672, 1.36, -0.09], ["leo_b", 11.8177, 14.572, 2.14, 0.09], ["leo_g", 10.3329, 19.8415, 2.01, 1.13], ["leo_d", 11.2351, 20.5237, 2.56, 0.12],
-    ["leo_e", 9.7642, 23.7742, 2.98, 0.81], ["leo_th", 11.2373, 15.4295, 3.33, -0.01], ["leo_z", 10.2782, 23.4173, 3.44, 0.31], ["leo_eta", 10.1222, 16.7625, 3.48, -0.03],
-    ["leo_m", 9.8794, 26.0069, 3.88, 1.22],
-    ["uma_a", 11.0621, 61.751, 1.79, 1.07], ["uma_b", 11.0307, 56.3824, 2.37, -0.02], ["uma_g", 11.8972, 53.6948, 2.44, 0.04], ["uma_d", 12.2571, 57.0326, 3.31, 0.08],
-    ["uma_e", 12.9005, 55.9598, 1.77, -0.02], ["uma_z", 13.3988, 54.9254, 2.27, 0.02], ["uma_eta", 13.7923, 49.3133, 1.86, -0.1], ["uma_psi", 11.1611, 44.4985, 3.01, 1.14],
-    ["uma_m", 10.3721, 41.4995, 3.05, 1.59], ["uma_i", 8.9868, 48.0419, 3.14, 0.22], ["uma_th", 9.5476, 51.6773, 3.17, 0.46], ["uma_n", 11.308, 33.0943, 3.48, 1.4],
-    ["uma_o", 8.5044, 60.7181, 3.36, 0.85], ["uma_l", 10.285, 42.9144, 3.45, 0.03], ["uma_k", 9.0604, 47.1567, 3.6, 0.01], ["uma_c", 11.7675, 47.7794, 3.71, 1.18],
-    ["uma_xi", 11.3031, 31.5292, 3.79, 0.59], ["uma_u", 9.8498, 59.0387, 3.8, 0.28], ["uma_h", 9.5255, 63.0619, 3.67, 0.33],
-    ["umi_a", 2.5303, 89.2641, 1.98, 0.6], ["umi_b", 14.8451, 74.1555, 2.08, 1.47], ["umi_g", 15.3455, 71.834, 3.05, 0.05], ["umi_d", 17.5369, 86.5864, 4.35, 0.02],
-    ["umi_e", 16.7662, 82.0373, 4.21, 0.89], ["umi_z", 15.7343, 77.7945, 4.32, 0.04], ["umi_eta", 16.2918, 75.7553, 4.95, 0.37],
-    ["dra_g", 17.9434, 51.4889, 2.24, 1.52], ["dra_b", 17.5072, 52.3014, 2.79, 0.98], ["dra_eta", 16.3999, 61.5142, 2.74, 0.91], ["dra_xi", 17.8921, 56.8728, 3.75, 1.18],
-    ["dra_d", 19.2093, 67.6617, 3.07, 1.0], ["dra_z", 17.1464, 65.7147, 3.17, -0.12], ["dra_i", 15.4155, 58.9661, 3.29, 1.16], ["dra_a", 14.0731, 64.3758, 3.65, -0.05],
-    ["dra_k", 12.5581, 69.7883, 3.87, -0.13], ["dra_l", 11.5234, 69.3311, 3.84, 1.62], ["dra_c", 18.3509, 72.7328, 3.57, 0.49], ["dra_e", 19.8029, 70.2681, 3.83, 0.89],
-    ["boo_a", 14.261, 19.1825, -0.05, 1.23], ["boo_e", 14.7498, 27.0742, 2.37, 0.97], ["boo_eta", 13.9114, 18.3978, 2.68, 0.58], ["boo_g", 14.5346, 38.3083, 3.03, 0.19],
-    ["boo_d", 15.2584, 33.3147, 3.47, 0.95], ["boo_b", 15.0324, 40.3906, 3.49, 0.97], ["boo_z", 14.6858, 13.7283, 3.78, 0.05], ["boo_r", 14.5305, 30.3714, 3.58, 1.3],
-    ["crb_a", 15.5781, 26.7147, 2.23, -0.02], ["crb_b", 15.4638, 29.1058, 3.68, 0.28], ["crb_th", 15.5488, 31.3592, 4.14, -0.13], ["crb_g", 15.7124, 26.2956, 3.81, 0.0],
-    ["crb_d", 15.8266, 26.0683, 4.59, 0.8], ["crb_e", 15.9598, 26.8778, 4.15, 1.23],
-    ["her_b", 16.5037, 21.4896, 2.77, 0.94], ["her_z", 16.6881, 31.6027, 2.81, 0.65], ["her_a", 17.2441, 14.3903, 3.35, 1.44], ["her_d", 17.2505, 24.8392, 3.14, 0.08],
-    ["her_p", 17.2508, 36.8092, 3.16, 1.44], ["her_m", 17.7743, 27.7206, 3.42, 0.75], ["her_eta", 16.7149, 38.9222, 3.53, 0.92], ["her_e", 17.0048, 30.9264, 3.92, -0.01],
-    ["her_g", 16.3653, 19.1531, 3.75, 0.27],
-    ["oph_a", 17.5822, 12.56, 2.07, 0.16], ["oph_eta", 17.173, -15.7248, 2.43, 0.06], ["oph_z", 16.6193, -10.5672, 2.56, 0.02], ["oph_d", 16.2391, -3.6944, 2.74, 1.58],
-    ["oph_b", 17.7246, 4.5672, 2.77, 1.16], ["oph_k", 16.9611, 9.375, 3.2, 1.15], ["oph_e", 16.3054, -4.6925, 3.24, 0.97], ["oph_th", 17.3668, -24.9994, 3.27, -0.19],
-    ["oph_n", 17.9838, -9.7736, 3.32, 0.99],
-    ["ser_a", 15.7378, 6.4256, 2.63, 1.17], ["ser_m", 15.827, -3.4303, 3.53, -0.04], ["ser_e", 15.8469, 4.4778, 3.71, 0.15], ["ser_d", 15.58, 10.5389, 3.8, 0.26],
-    ["ser_b", 15.7698, 15.4219, 3.65, 0.06], ["ser_g", 15.9409, 15.6617, 3.85, 0.48], ["ser_eta", 18.3552, -2.8989, 3.26, 0.94], ["ser_th", 18.937, 4.2036, 4.62, 0.17],
-    ["ser_xi", 17.6265, -15.3986, 3.54, 0.26],
-    ["ari_a", 2.1196, 23.4624, 2.01, 1.15], ["ari_b", 1.9107, 20.808, 2.64, 0.13], ["ari_g", 1.8922, 19.2937, 3.86, -0.04], ["ari_41", 2.8331, 27.2606, 3.61, -0.1],
-    ["cet_a", 3.038, 4.0897, 2.54, 1.64], ["cet_b", 0.7265, -17.9866, 2.04, 1.02], ["cet_o", 2.3224, -2.9776, 3.04, 1.42], ["cet_g", 2.7217, 3.2358, 3.47, 0.09],
-    ["cet_d", 2.658, 0.3286, 4.07, -0.22], ["cet_i", 0.3238, -8.8239, 3.56, 1.22], ["cet_eta", 1.1432, -10.1822, 3.45, 1.16], ["cet_th", 1.4004, -8.1831, 3.6, 1.06],
-    ["cet_t", 1.7345, -15.9375, 3.5, 0.72], ["cet_z", 1.8577, -10.335, 3.73, 1.14],
-    ["psc_eta", 1.5247, 15.3458, 3.62, 0.97], ["psc_g", 23.2861, 3.2822, 3.7, 0.92], ["psc_w", 23.9885, 6.8636, 4.01, 0.42], ["psc_a", 2.0341, 2.7636, 3.82, 0.03],
-    ["psc_e", 1.0491, 7.89, 4.27, 0.96],
-    ["aqr_b", 21.526, -5.5711, 2.9, 0.83], ["aqr_a", 22.0964, -0.3197, 2.95, 0.98], ["aqr_d", 22.9108, -15.8208, 3.27, 0.05], ["aqr_z", 22.4806, -0.0203, 3.65, 0.4],
-    ["aqr_g", 22.3609, -1.3872, 3.84, -0.05], ["aqr_eta", 22.5893, -0.1175, 4.02, -0.09], ["aqr_l", 22.8769, -7.5797, 3.74, 1.64], ["aqr_e", 20.7946, -9.4958, 3.77, 0.0],
-    ["cap_a", 20.3009, -12.5447, 3.57, 0.94], ["cap_b", 20.3502, -14.7814, 3.08, 0.79], ["cap_d", 21.784, -16.1272, 2.81, 0.29], ["cap_g", 21.6682, -16.6622, 3.67, 0.32],
-    ["cap_z", 21.4444, -22.4114, 3.74, 1.0], ["cap_th", 21.0991, -17.2328, 4.07, -0.01], ["cap_w", 20.8637, -26.9192, 4.11, 1.64], ["cap_psi", 20.7682, -25.2708, 4.14, 0.43],
-    ["psa_a", 22.9608, -29.6222, 1.16, 0.09],
-    ["gru_a", 22.1372, -46.9611, 1.74, -0.07], ["gru_b", 22.7111, -46.8847, 2.07, 1.6], ["gru_g", 21.8988, -37.365, 3.01, -0.12], ["gru_e", 22.8093, -51.3169, 3.49, 0.08],
-    ["gru_d", 22.4878, -43.4958, 3.97, 1.03], ["gru_z", 23.0147, -52.7542, 4.12, 0.98],
-    ["phe_a", 0.4381, -42.3061, 2.4, 1.09], ["phe_b", 1.1014, -46.7186, 3.31, 0.89], ["phe_g", 1.4728, -43.3183, 3.41, 1.57],
-    ["eri_a", 1.6286, -57.2367, 0.46, -0.16], ["eri_b", 5.1308, -5.0864, 2.79, 0.13], ["eri_th", 2.971, -40.3047, 2.88, 0.14], ["eri_g", 3.9672, -13.5086, 2.95, 1.59],
-    ["eri_d", 3.7208, -9.7633, 3.52, 0.92], ["eri_e", 3.5488, -9.4583, 3.73, 0.88], ["eri_eta", 2.9405, -8.8981, 3.89, 1.11], ["eri_t4", 3.3253, -21.7578, 3.69, 1.62],
-    ["eri_ph", 2.2752, -51.5122, 3.56, -0.12], ["eri_c", 1.9326, -51.6089, 3.7, 0.85],
-    ["col_a", 5.6608, -34.0742, 2.65, -0.12], ["col_b", 5.8493, -35.7683, 3.12, 1.16],
-    ["lep_a", 5.5455, -17.8222, 2.58, 0.21], ["lep_b", 5.4708, -20.7594, 2.84, 0.82], ["lep_e", 5.091, -22.3711, 3.19, 1.46], ["lep_m", 5.2155, -16.2056, 3.31, -0.11],
-    ["lep_z", 5.7826, -14.8219, 3.55, 0.1], ["lep_g", 5.7411, -22.4483, 3.59, 0.47], ["lep_d", 5.8554, -20.8792, 3.81, 0.99], ["lep_eta", 5.9401, -14.1678, 3.71, 0.33],
-    ["car_a", 6.3992, -52.6958, -0.74, 0.15], ["car_b", 9.22, -69.7172, 1.67, 0.07], ["car_e", 8.3752, -59.5097, 1.86, 1.28], ["car_i", 9.2848, -59.2753, 2.21, 0.18],
-    ["car_th", 10.7159, -64.3944, 2.76, -0.22], ["car_u", 9.785, -65.0719, 2.97, 0.27], ["car_w", 10.229, -70.0381, 3.29, -0.08],
-    ["vel_g", 8.1589, -47.3367, 1.83, -0.22], ["vel_d", 8.745, -54.7083, 1.96, 0.04], ["vel_l", 9.1333, -43.4325, 2.21, 1.66], ["vel_k", 9.3686, -55.0106, 2.47, -0.14],
-    ["vel_m", 10.7795, -49.42, 2.69, 0.9], ["vel_ph", 9.9477, -54.5678, 3.54, -0.08], ["vel_psi", 9.5117, -40.4667, 3.6, 0.36],
-    ["pup_z", 8.0597, -40.0033, 2.21, -0.27], ["pup_p", 7.2857, -37.0975, 2.7, 1.62], ["pup_r", 8.1257, -24.3042, 2.81, 0.43], ["pup_t", 6.8323, -50.6147, 2.94, 1.2],
-    ["pup_n", 6.6294, -43.1961, 3.17, -0.11], ["pup_s", 7.4872, -43.3014, 3.25, 1.51], ["pup_xi", 7.8216, -24.8597, 3.34, 1.24],
-    ["cen_a", 14.6601, -60.834, -0.27, 0.71], ["cen_b", 14.0637, -60.373, 0.61, -0.23], ["cen_th", 14.1114, -36.37, 2.06, 1.01], ["cen_g", 12.6919, -48.9597, 2.17, -0.01],
-    ["cen_e", 13.6648, -53.4664, 2.3, -0.22], ["cen_eta", 14.5918, -42.1578, 2.35, -0.19], ["cen_z", 13.9257, -47.2883, 2.55, -0.18], ["cen_d", 12.1393, -50.7222, 2.52, -0.12],
-    ["cen_i", 13.3433, -36.7122, 2.75, 0.04], ["cen_k", 14.986, -42.1042, 3.13, -0.2],
-    ["cru_a", 12.4433, -63.0991, 0.76, -0.24], ["cru_b", 12.7954, -59.6886, 1.25, -0.23], ["cru_g", 12.5194, -57.1131, 1.64, 1.6], ["cru_d", 12.2524, -58.7489, 2.79, -0.23],
-    ["cru_e", 12.356, -60.4011, 3.59, 1.42],
-    ["lup_a", 14.6988, -47.3883, 2.3, -0.2], ["lup_b", 14.9755, -43.1339, 2.68, -0.22], ["lup_g", 15.5857, -41.1667, 2.78, -0.2], ["lup_d", 15.3562, -40.6475, 3.22, -0.22],
-    ["ara_a", 17.5307, -49.8761, 2.84, -0.17], ["ara_b", 17.4217, -55.53, 2.84, 1.46], ["ara_z", 16.977, -55.99, 3.13, 1.6], ["ara_g", 17.4232, -56.3778, 3.34, -0.13],
-    ["tra_a", 16.8111, -69.0277, 1.91, 1.44], ["tra_b", 15.919, -63.4306, 2.85, 0.32], ["tra_g", 15.3152, -68.6794, 2.89, 0.0],
-    ["pav_a", 20.4275, -56.735, 1.94, -0.12],
-    ["crv_g", 12.2634, -17.5419, 2.59, -0.11], ["crv_b", 12.5731, -23.3967, 2.65, 0.89], ["crv_d", 12.4977, -16.5156, 2.95, -0.05], ["crv_e", 12.1687, -22.6197, 3.0, 1.33],
-    ["crv_a", 12.1402, -24.7289, 4.02, 0.32],
-    ["crt_d", 11.3223, -14.7786, 3.56, 1.12], ["crt_a", 10.9963, -18.2989, 4.07, 1.09], ["crt_g", 11.4147, -17.6839, 4.06, 0.21], ["crt_b", 11.1943, -22.8258, 4.46, 0.03],
-    ["hya_a", 9.4598, -8.6586, 1.98, 1.44], ["hya_g", 13.3154, -23.1714, 3.0, 0.92], ["hya_z", 8.9232, 5.9456, 3.11, 1.0], ["hya_n", 10.8271, -16.1936, 3.11, 1.25],
-    ["hya_p", 14.1062, -26.6822, 3.27, 1.12], ["hya_e", 8.7796, 6.4189, 3.38, 0.68], ["hya_i", 9.6643, -1.1428, 3.91, 1.32], ["hya_d", 8.6276, 5.7039, 4.16, 0.0],
-    ["hya_eta", 8.7204, 3.3986, 4.3, -0.2], ["hya_th", 9.2394, 2.3142, 3.88, -0.06], ["hya_l", 10.1765, -12.3542, 3.61, 1.01], ["hya_m", 10.4348, -16.8364, 3.81, 1.48],
-    ["hya_xi", 11.55, -31.8575, 3.54, 0.94],
-    ["cnc_b", 8.2753, 9.1856, 3.52, 1.48], ["cnc_d", 8.7448, 18.1542, 3.94, 1.08], ["cnc_g", 8.7214, 21.4686, 4.66, 0.02], ["cnc_i", 8.7783, 28.76, 4.02, 1.01],
-    ["cnc_a", 8.9748, 11.8578, 4.26, 0.14],
-    ["cvn_a", 12.9338, 38.3184, 2.9, -0.12], ["cvn_b", 12.5624, 41.3575, 4.26, 0.59],
-    ["com_b", 13.1979, 27.8781, 4.26, 0.57], ["com_a", 13.1665, 17.5294, 4.32, 0.45], ["com_g", 12.449, 28.2683, 4.35, 1.13],
-    ["cep_a", 21.3096, 62.5856, 2.45, 0.22], ["cep_g", 23.6558, 77.6325, 3.21, 1.03], ["cep_b", 21.4777, 70.5608, 3.23, -0.22], ["cep_z", 22.1809, 58.2014, 3.35, 1.57],
-    ["cep_eta", 20.7548, 61.8389, 3.41, 0.92], ["cep_i", 22.828, 66.2006, 3.52, 1.05], ["cep_d", 22.4862, 58.4153, 4.07, 0.6],
-    ["del_b", 20.6258, 14.5953, 3.63, 0.44], ["del_a", 20.6606, 15.9119, 3.77, -0.06], ["del_g", 20.7776, 16.1242, 4.27, 1.04], ["del_d", 20.7243, 15.0747, 4.43, 0.32],
-    ["del_e", 20.5536, 11.3033, 4.03, -0.13],
-    ["sge_g", 19.9793, 19.4922, 3.47, 1.57], ["sge_d", 19.7898, 18.5342, 3.82, 1.41], ["sge_a", 19.6683, 18.0139, 4.37, 0.78], ["sge_b", 19.6829, 17.4758, 4.37, 1.05],
-    ["tri_b", 2.159, 34.9873, 3.0, 0.14], ["tri_a", 1.8847, 29.5789, 3.41, 0.49], ["tri_g", 2.2886, 33.8472, 4.01, 0.02]
-  ];
-
-  const CONSTELLATIONS = [
-    ["ori", ["الجبار", "Orion"], "ori_a-ori_g ori_a-ori_z ori_g-ori_d ori_d-ori_e ori_e-ori_z ori_z-ori_k ori_d-ori_b ori_a-ori_l ori_l-ori_g ori_g-ori_p3 ori_p3-ori_p2 ori_p2-ori_p1 ori_p3-ori_p4 ori_p4-ori_p5 ori_a-ori_m ori_m-ori_x ori_x-ori_c2 ori_c2-ori_c1 ori_x-ori_n"],
-    ["tau", ["الثور", "Taurus"], "tau_g-tau_d tau_d-tau_e tau_e-tau_b tau_g-tau_t tau_t-tau_a tau_a-tau_z tau_g-tau_l tau_l-tau_xi tau_xi-tau_o"],
-    ["gem", ["التوأمان", "Gemini"], "gem_a-gem_t gem_t-gem_th gem_t-gem_e gem_e-gem_m gem_m-gem_eta gem_b-gem_u gem_u-gem_i gem_i-gem_t gem_u-gem_d gem_d-gem_z gem_z-gem_g gem_d-gem_l gem_l-gem_xi gem_b-gem_k"],
-    ["cma", ["الكلب الأكبر", "Canis Major"], "cma_b-cma_a cma_a-cma_th cma_a-cma_o2 cma_o2-cma_d cma_d-cma_eta cma_d-cma_e cma_e-cma_z cma_o1-cma_o2 cma_e-cma_s"],
-    ["cmi", ["الكلب الأصغر", "Canis Minor"], "cmi_a-cmi_b"],
-    ["aur", ["ممسك الأعنة", "Auriga"], "aur_a-aur_b aur_b-aur_th aur_th-tau_b tau_b-aur_i aur_i-aur_a aur_a-aur_e aur_e-aur_z aur_z-aur_eta"],
-    ["per", ["حامل رأس الغول", "Perseus"], "per_eta-per_g per_g-per_a per_a-per_d per_d-per_n per_n-per_e per_e-per_xi per_xi-per_z per_z-per_o per_a-per_k per_k-per_b per_b-per_r"],
-    ["cas", ["ذات الكرسي", "Cassiopeia"], "cas_b-cas_a cas_a-cas_g cas_g-cas_d cas_d-cas_e"],
-    ["and", ["المرأة المسلسلة", "Andromeda"], "and_a-and_d and_d-and_b and_b-and_g and_b-and_m and_m-and_n"],
-    ["peg", ["الفرس الأعظم", "Pegasus"], "peg_a-peg_b peg_b-and_a and_a-peg_g peg_g-peg_a peg_a-peg_z peg_z-peg_th peg_th-peg_e peg_b-peg_m peg_m-peg_l peg_b-peg_eta"],
-    ["cyg", ["الدجاجة", "Cygnus"], "cyg_a-cyg_g cyg_g-cyg_eta cyg_eta-cyg_b cyg_d-cyg_g cyg_g-cyg_e cyg_e-cyg_z cyg_d-cyg_i cyg_i-cyg_k"],
-    ["lyr", ["القيثارة", "Lyra"], "lyr_a-lyr_e lyr_a-lyr_z lyr_z-lyr_b lyr_b-lyr_g lyr_g-lyr_d lyr_d-lyr_z"],
-    ["aql", ["العقاب", "Aquila"], "aql_z-aql_g aql_g-aql_a aql_a-aql_b aql_a-aql_d aql_d-aql_l aql_d-aql_eta aql_eta-aql_th"],
-    ["sgr", ["القوس", "Sagittarius"], "sgr_g-sgr_d sgr_g-sgr_e sgr_d-sgr_e sgr_d-sgr_l sgr_l-sgr_ph sgr_ph-sgr_d sgr_ph-sgr_z sgr_z-sgr_e sgr_ph-sgr_s sgr_s-sgr_t sgr_t-sgr_z sgr_l-sgr_m sgr_s-sgr_p sgr_e-sgr_eta"],
-    ["sco", ["العقرب", "Scorpius"], "sco_b-sco_d sco_d-sco_p sco_p-sco_r sco_d-sco_s sco_s-sco_a sco_a-sco_t sco_t-sco_e sco_e-sco_m sco_m-sco_z sco_z-sco_eta sco_eta-sco_th sco_th-sco_i sco_i-sco_k sco_k-sco_l sco_l-sco_u"],
-    ["lib", ["الميزان", "Libra"], "lib_a-lib_b lib_b-lib_g lib_g-lib_a lib_a-lib_s"],
-    ["vir", ["العذراء", "Virgo"], "vir_n-vir_b vir_b-vir_eta vir_eta-vir_g vir_g-vir_d vir_d-vir_e vir_g-vir_th vir_th-vir_a vir_a-vir_z vir_z-vir_d vir_a-vir_i vir_i-vir_m vir_z-vir_109"],
-    ["leo", ["الأسد", "Leo"], "leo_a-leo_eta leo_eta-leo_g leo_g-leo_z leo_z-leo_m leo_m-leo_e leo_g-leo_d leo_d-leo_b leo_b-leo_th leo_th-leo_d leo_th-leo_a"],
-    ["uma", ["الدب الأكبر", "Ursa Major"], "uma_a-uma_b uma_b-uma_g uma_g-uma_d uma_d-uma_a uma_d-uma_e uma_e-uma_z uma_z-uma_eta uma_g-uma_c uma_c-uma_psi uma_psi-uma_m uma_m-uma_l uma_c-uma_n uma_n-uma_xi uma_b-uma_u uma_u-uma_th uma_th-uma_k uma_k-uma_i uma_a-uma_h uma_h-uma_o uma_o-uma_u"],
-    ["umi", ["الدب الأصغر", "Ursa Minor"], "umi_a-umi_d umi_d-umi_e umi_e-umi_z umi_z-umi_b umi_b-umi_g umi_g-umi_eta umi_eta-umi_z"],
-    ["dra", ["التنين", "Draco"], "dra_g-dra_b dra_b-dra_xi dra_xi-dra_g dra_xi-dra_d dra_d-dra_e dra_e-dra_c dra_c-dra_z dra_z-dra_eta dra_eta-dra_i dra_i-dra_a dra_a-dra_k dra_k-dra_l"],
-    ["boo", ["العواء", "Boötes"], "boo_a-boo_e boo_e-boo_d boo_d-boo_b boo_b-boo_g boo_g-boo_r boo_r-boo_a boo_a-boo_eta boo_a-boo_z"],
-    ["crb", ["الإكليل الشمالي", "Corona Borealis"], "crb_th-crb_b crb_b-crb_a crb_a-crb_g crb_g-crb_d crb_d-crb_e"],
-    ["her", ["الجاثي", "Hercules"], "her_z-her_e her_e-her_p her_p-her_eta her_eta-her_z her_z-her_b her_b-her_g her_e-her_d her_d-her_a her_d-her_m"],
-    ["oph", ["الحواء", "Ophiuchus"], "oph_a-oph_k oph_k-oph_d oph_d-oph_e oph_e-oph_z oph_z-oph_eta oph_eta-oph_n oph_n-oph_b oph_b-oph_a oph_eta-oph_th"],
-    ["ser", ["الحية", "Serpens"], "ser_g-ser_b ser_b-ser_d ser_d-ser_a ser_a-ser_e ser_e-ser_m ser_xi-ser_eta ser_eta-ser_th"],
-    ["ari", ["الحمل", "Aries"], "ari_g-ari_b ari_b-ari_a ari_a-ari_41"],
-    ["cet", ["قيطس", "Cetus"], "cet_a-cet_g cet_g-cet_d cet_d-cet_o cet_o-cet_z cet_z-cet_t cet_t-cet_b cet_b-cet_i cet_i-cet_eta cet_eta-cet_th cet_th-cet_z"],
-    ["psc", ["الحوت", "Pisces"], "psc_g-psc_w psc_w-psc_e psc_e-psc_a psc_a-psc_eta"],
-    ["aqr", ["الدلو", "Aquarius"], "aqr_e-aqr_b aqr_b-aqr_a aqr_a-aqr_g aqr_g-aqr_z aqr_z-aqr_eta aqr_eta-aqr_l aqr_l-aqr_d"],
-    ["cap", ["الجدي", "Capricornus"], "cap_a-cap_b cap_b-cap_psi cap_psi-cap_w cap_w-cap_z cap_z-cap_d cap_d-cap_g cap_g-cap_th cap_th-cap_b"],
-    ["gru", ["الكركي", "Grus"], "gru_g-gru_d gru_d-gru_b gru_b-gru_e gru_e-gru_z gru_a-gru_b gru_a-gru_d"],
-    ["phe", ["العنقاء", "Phoenix"], "phe_a-phe_b phe_b-phe_g"],
-    ["eri", ["النهر", "Eridanus"], "eri_b-eri_g eri_g-eri_d eri_d-eri_e eri_e-eri_eta eri_eta-eri_t4 eri_t4-eri_th eri_th-eri_ph eri_ph-eri_c eri_c-eri_a"],
-    ["col", ["الحمامة", "Columba"], "col_a-col_b"],
-    ["lep", ["الأرنب", "Lepus"], "lep_m-lep_a lep_a-lep_b lep_b-lep_e lep_a-lep_z lep_z-lep_eta lep_b-lep_g lep_g-lep_d"],
-    ["car", ["القاعدة", "Carina"], "car_e-car_i car_i-car_u car_u-car_th car_th-car_w car_w-car_b car_b-car_u"],
-    ["vel", ["الشراع", "Vela"], "vel_g-vel_d vel_d-vel_k vel_k-vel_ph vel_ph-vel_m vel_m-vel_psi vel_psi-vel_l vel_l-vel_g"],
-    ["pup", ["الكوثل", "Puppis"], "pup_r-pup_xi pup_xi-pup_p pup_p-pup_n pup_n-pup_t pup_t-pup_s pup_s-pup_p pup_r-pup_z"],
-    ["cen", ["قنطورس", "Centaurus"], "cen_a-cen_b cen_b-cen_e cen_e-cen_z cen_z-cen_eta cen_eta-cen_k cen_e-cen_g cen_g-cen_d cen_z-cen_i cen_i-cen_th"],
-    ["cru", ["الصليب الجنوبي", "Crux"], "cru_a-cru_g cru_b-cru_d"],
-    ["lup", ["الذئب", "Lupus"], "lup_a-lup_b lup_b-lup_d lup_d-lup_g"],
-    ["ara", ["المجمرة", "Ara"], "ara_a-ara_b ara_b-ara_g ara_b-ara_z"],
-    ["tra", ["المثلث الجنوبي", "Triangulum Australe"], "tra_a-tra_b tra_b-tra_g tra_g-tra_a"],
-    ["crv", ["الغراب", "Corvus"], "crv_g-crv_d crv_d-crv_b crv_b-crv_e crv_e-crv_g crv_e-crv_a"],
-    ["crt", ["الباطية", "Crater"], "crt_a-crt_d crt_d-crt_g crt_g-crt_b crt_b-crt_a"],
-    ["hya", ["الشجاع", "Hydra"], "hya_d-hya_e hya_e-hya_z hya_z-hya_eta hya_eta-hya_d hya_z-hya_th hya_th-hya_i hya_i-hya_a hya_a-hya_l hya_l-hya_m hya_m-hya_n hya_n-hya_xi hya_xi-hya_g hya_g-hya_p"],
-    ["cnc", ["السرطان", "Cancer"], "cnc_b-cnc_d cnc_d-cnc_g cnc_g-cnc_i cnc_d-cnc_a"],
-    ["cvn", ["كلاب الصيد", "Canes Venatici"], "cvn_a-cvn_b"],
-    ["com", ["الهلبة", "Coma Berenices"], "com_a-com_b com_b-com_g"],
-    ["cep", ["قيفاوس", "Cepheus"], "cep_a-cep_b cep_b-cep_g cep_g-cep_i cep_i-cep_z cep_z-cep_a cep_a-cep_eta cep_z-cep_d cep_i-cep_b"],
-    ["del", ["الدلفين", "Delphinus"], "del_e-del_b del_b-del_a del_a-del_g del_g-del_d del_d-del_b"],
-    ["sge", ["السهم", "Sagitta"], "sge_g-sge_d sge_d-sge_a sge_d-sge_b"],
-    ["tri", ["المثلث", "Triangulum"], "tri_a-tri_b tri_b-tri_g tri_g-tri_a"]
-  ];
-
-  const STAR_NAMES = {
-    cma_a: ["الشعرى اليمانية", "Sirius"], car_a: ["سهيل", "Canopus"], cen_a: ["رجل قنطورس", "Rigil Kentaurus"], boo_a: ["السماك الرامح", "Arcturus"],
-    lyr_a: ["النسر الواقع", "Vega"], aur_a: ["العيوق", "Capella"], ori_b: ["رجل الجبار", "Rigel"], cmi_a: ["الشعرى الشامية", "Procyon"],
-    ori_a: ["منكب الجوزاء", "Betelgeuse"], eri_a: ["آخر النهر", "Achernar"], cen_b: ["حضار", "Hadar"], aql_a: ["النسر الطائر", "Altair"],
-    cru_a: ["أكروكس", "Acrux"], tau_a: ["الدبران", "Aldebaran"], vir_a: ["السماك الأعزل", "Spica"], sco_a: ["قلب العقرب", "Antares"],
-    gem_b: ["رأس التوأم المؤخر", "Pollux"], psa_a: ["فم الحوت", "Fomalhaut"], cyg_a: ["ذنب الدجاجة", "Deneb"], cru_b: ["ميموزا", "Mimosa"],
-    leo_a: ["قلب الأسد", "Regulus"], cma_e: ["العذارى", "Adhara"], gem_a: ["رأس التوأم المقدم", "Castor"], sco_l: ["الشولة", "Shaula"],
-    ori_g: ["بيلاتريكس", "Bellatrix"], tau_b: ["النطح", "Elnath"], ori_e: ["النظام", "Alnilam"], ori_z: ["النطاق", "Alnitak"], ori_d: ["المنطقة", "Mintaka"],
-    uma_a: ["الدب", "Dubhe"], uma_e: ["أليوث", "Alioth"], per_a: ["مرفق الثريا", "Mirfak"], per_b: ["رأس الغول", "Algol"], umi_a: ["الجدي (نجم القطب)", "Polaris"],
-    tau_eta: ["الثريا", "Pleiades"], umi_b: ["الكوكب", "Kochab"], hya_a: ["الفرد", "Alphard"], ari_a: ["الحمل", "Hamal"], leo_b: ["ذنب الأسد", "Denebola"],
-    oph_a: ["رأس الحواء", "Rasalhague"], dra_g: ["التنين", "Eltanin"], and_a: ["سرة الفرس", "Alpheratz"], and_b: ["المئزر", "Mirach"],
-    peg_a: ["مركب", "Markab"], peg_b: ["الساق", "Scheat"], peg_e: ["أنف الفرس", "Enif"], uma_eta: ["القائد", "Alkaid"], cyg_b: ["منقار الدجاجة", "Albireo"],
-    cyg_g: ["صدر الدجاجة", "Sadr"], lib_a: ["الزبانى الجنوبي", "Zubenelgenubi"], lib_b: ["الزبانى الشمالي", "Zubeneschamali"], sgr_e: ["القوس الجنوبي", "Kaus Australis"],
-    ori_k: ["سيف الجبار", "Saiph"], aur_b: ["منكب ذي العنان", "Menkalinan"], gru_a: ["النير", "Alnair"], cet_b: ["الضفدع الثاني", "Diphda"],
-    cet_a: ["المنخر", "Menkar"], cet_o: ["ميرا", "Mira"], leo_g: ["الجبهة", "Algieba"], lep_a: ["الأرنب", "Arneb"], cma_d: ["الوزن", "Wezen"],
-    cma_eta: ["العذرة", "Aludra"], cma_b: ["المرزم", "Mirzam"], ser_a: ["عنق الحية", "Unukalhai"], oph_eta: ["السابق", "Sabik"], crb_a: ["الفكة", "Alphecca"],
-    boo_e: ["الإزار", "Izar"], cas_b: ["الكف الخضيب", "Caph"], cas_a: ["الصدر", "Schedar"], phe_a: ["العنقاء", "Ankaa"], pav_a: ["الطاووس", "Peacock"],
-    crv_g: ["الجناح", "Gienah"], crv_d: ["الغراب", "Algorab"], dra_a: ["الثعبان", "Thuban"], cep_a: ["الذراع اليمين", "Alderamin"], cap_d: ["ذنب الجدي", "Deneb Algedi"],
-    aqr_b: ["سعد السعود", "Sadalsuud"], aqr_a: ["سعد الملك", "Sadalmelik"], aql_b: ["الشاهين", "Alshain"], cen_th: ["منكنت", "Menkent"], tra_a: ["أتريا", "Atria"],
-    car_b: ["ميابلاسيدوس", "Miaplacidus"], car_e: ["أفيور", "Avior"], vel_g: ["ريجور", "Regor"]
-  };
+  const BSC = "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";
 
   const DEEP_SKY = [
     ["m31", 0.7122, 41.2692, 3.4, ["مجرة المرأة المسلسلة", "Andromeda Galaxy"]],
@@ -873,7 +667,7 @@
     ["omegacen", 13.4464, -47.4794, 3.9, ["أوميغا قنطورس", "Omega Centauri"]]
   ];
 
-  window.GUIDE_DATA = { IMAGES, REGIONS, PLACES, SKY: { STARS, CONSTELLATIONS, STAR_NAMES, DEEP_SKY } };
+  window.GUIDE_DATA = { IMAGES, REGIONS, PLACES, SKY: { BSC, DEEP_SKY } };
 })();
 
 // #i18n.js
@@ -929,8 +723,12 @@
     saved: ["حُفظ", "Saved"],
     loading: ["جارٍ التحميل", "Loading"],
 
-    auth_title_login: ["سجّل دخولك", "Sign in"],
-    auth_title_register: ["أنشئ حسابك", "Create your account"],
+    auth_title_login: ["تسجيل الدخول", "Sign in"],
+    auth_title_register: ["إنشاء حساب", "Create account"],
+    auth_q_login: ["ما عندك حساب؟", "No account?"],
+    auth_go_register: ["أنشئ حساب", "Create one"],
+    auth_q_register: ["عندك حساب؟", "Have an account?"],
+    auth_go_login: ["سجّل دخولك", "Sign in"],
     auth_tab_login: ["دخول", "Sign in"],
     auth_tab_register: ["حساب جديد", "New account"],
     auth_username: ["اسم المستخدم", "Username"],
@@ -938,7 +736,7 @@
     auth_display: ["اسمك (اختياري)", "Your name (optional)"],
     auth_show: ["إظهار", "Show"],
     auth_hide: ["إخفاء", "Hide"],
-    auth_submit_login: ["ادخل", "Sign in"],
+    auth_submit_login: ["دخول", "Sign in"],
     auth_submit_register: ["أنشئ الحساب", "Create account"],
     auth_hint: ["اسم مستخدم وكلمة مرور فقط، بدون بريد ولا رسائل تحقق.", "Just a username and password. No email, no verification codes."],
     auth_need: ["سجّل دخولك لتستفيد من هذه الخدمة.", "Sign in to use this service."],
@@ -988,6 +786,10 @@
     w_kmh: ["{n} كم/س", "{n} km/h"],
     w_and: ["{a} و {b}", "{a} and {b}"],
     sky_time_in: ["الساعة في {name}", "Time in {name}"],
+    sky_tonight_in: ["الليلة في {name}", "Tonight in {name}"],
+    phase_tonight: ["الليلة", "Tonight"],
+    obs_now_at: ["الآن · {t}", "Now · {t}"],
+    obs_tonight_at: ["الليلة · {t}", "Tonight · {t}"],
     phase_auto: ["الآن", "Now"],
     phase_dawn: ["فجر", "Dawn"],
     phase_day: ["نهار", "Day"],
@@ -1271,7 +1073,7 @@
     err_name: ["اكتب اسمك (حرفان على الأقل)", "Enter your name (at least 2 characters)"],
     err_email_empty: ["اكتب بريدك الإلكتروني", "Enter your email"],
     err_email_bad: ["صيغة البريد غير صحيحة، مثال: name@example.com", "That email doesn't look right, e.g. name@example.com"],
-    err_message: ["اكتب رسالتك (10 أحرف على الأقل)", "Write your message (at least 10 characters)"],
+    err_message: ["اكتب رسالتك", "Write your message"],
     t_check_fields: ["راجع الحقول المظللة قبل الإرسال", "Check the highlighted fields before sending"],
     t_sent: ["شكرًا {name}، وصلت رسالتك", "Thanks {name}, your message has arrived"],
     my_messages: ["رسائلك", "Your messages"],
@@ -1505,14 +1307,23 @@
     }
   };
 
-  const bvColor = (bv) => {
-    if (bv < -0.1) return [170, 196, 255];
-    if (bv < 0.15) return [206, 220, 255];
-    if (bv < 0.45) return [244, 244, 255];
-    if (bv < 0.75) return [255, 244, 226];
-    if (bv < 1.1) return [255, 226, 186];
-    if (bv < 1.45) return [255, 204, 150];
-    return [255, 178, 118];
+  const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+  const kelvinColor = (k) => {
+    const t = k / 100;
+    let r;
+    let g;
+    let b;
+    if (t <= 66) {
+      r = 255;
+      g = 99.47 * Math.log(t) - 161.12;
+      b = t <= 19 ? 0 : 138.52 * Math.log(t - 10) - 305.04;
+    } else {
+      r = 329.7 * (t - 60) ** -0.1332;
+      g = 288.12 * (t - 60) ** -0.0755;
+      b = 255;
+    }
+    return [r, g, b].map((v) => Math.round(lerp(clamp(v, 0, 255), 238, 0.42)));
   };
 
   const mulberry = (seed) => () => {
@@ -1523,81 +1334,182 @@
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 
+  const vhash = (x, y) => {
+    let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263)) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  };
+
+  const vnoise = (x, y) => {
+    const xi = Math.floor(x);
+    const yi = Math.floor(y);
+    const xf = x - xi;
+    const yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf);
+    const v = yf * yf * (3 - 2 * yf);
+    const a = vhash(xi, yi);
+    const b = vhash(xi + 1, yi);
+    const c = vhash(xi, yi + 1);
+    const d = vhash(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  };
+
+  const fbm = (x, y, oct, seed) => {
+    let v = 0;
+    let amp = 0.5;
+    let f = 1;
+    let norm = 0;
+    for (let i = 0; i < oct; i += 1) {
+      v += amp * vnoise(x * f + seed * 17.1 + i * 31.7, y * f - seed * 9.3 + i * 12.9);
+      norm += amp;
+      amp *= 0.5;
+      f *= 2.03;
+    }
+    return v / norm;
+  };
+
+  const wrapNoise = (l, b, scale, oct, seed) => {
+    const n = fbm(l * scale, b * scale, oct, seed);
+    const al = Math.abs(l);
+    if (al < 150) return n;
+    return lerp(n, fbm((l - Math.sign(l) * 360) * scale, b * scale, oct, seed), 0.5 * smooth(150, 180, al));
+  };
+
+  const gauss1 = (x, s) => Math.exp(-0.5 * (x / s) ** 2);
+
+  const galaxyAt = (l, b) => {
+    const n1 = wrapNoise(l, b, 0.42, 4, 1);
+    const n2 = wrapNoise(l, b, 1.25, 3, 2);
+    const n3 = wrapNoise(l, b, 0.8, 3, 3);
+    const n4 = wrapNoise(l, b, 0.3, 3, 4);
+    const width = 2.4 + 4.2 * gauss1(l, 22) + 1.3 * gauss1(l - 76, 16) + 0.8 * gauss1(l + 70, 20);
+    const profile = 0.15 + 0.5 * gauss1(l, 34) + 0.34 * gauss1(l - 78, 12) + 0.2 * gauss1(l - 27, 6) + 0.12 * gauss1(l - 48, 10) + 0.3 * gauss1(l + 73, 11) + 0.2 * gauss1(l + 50, 12) + 0.08 * gauss1(l - 130, 28);
+    const disk = profile * gauss1(b, width) * (0.42 + 0.85 * n1 + 0.45 * (n2 - 0.5));
+    const thick = (0.07 + 0.1 * gauss1(l, 50)) * Math.exp(-Math.abs(b) / 8.5) * (0.8 + 0.4 * n4);
+    const bulge = 0.9 * Math.exp(-0.5 * ((l / 8) ** 2 + ((b + 2.5) / 6.2) ** 2)) * (0.7 + 0.55 * n1);
+    let rift = 0;
+    if (l > -12 && l < 90) {
+      const c = 1.3 + 8.5 * Math.max(0, (22 - l) / 30) ** 1.6;
+      const w = 1.9 + 2.1 * (1 - smooth(16, 32, l)) + 0.6 * n3;
+      rift = gauss1(b - c, w) * smooth(-12, -2, l) * (1 - smooth(78, 90, l)) * (0.55 + 0.9 * n3);
+    }
+    const mid = 0.5 * gauss1(b + 0.2, 0.9) * (0.4 + 0.9 * n3);
+    const oph = 1.1 * Math.exp(-0.5 * (((l - 5) / 9) ** 2 + ((b - 13) / 7) ** 2)) * smooth(0.38, 0.68, n4);
+    const coal = 1.5 * Math.exp(-0.5 * (((l + 59) / 2.4) ** 2 + ((b + 0.8) / 2.2) ** 2));
+    const lupus = 0.6 * Math.exp(-0.5 * (((l + 20) / 6) ** 2 + ((b - 12) / 5) ** 2)) * smooth(0.4, 0.7, n4);
+    const tau = 1.6 * rift + mid + oph + coal + lupus;
+    const I = disk + thick + bulge;
+    const warm = clamp(bulge * 1.3 + 0.3 * gauss1(l, 30), 0, 1);
+    return [I * lerp(0.8, 1, warm) * Math.exp(-tau * 0.85), I * 0.86 * Math.exp(-tau), I * lerp(1, 0.66, warm) * Math.exp(-tau * 1.18)];
+  };
+
+  const GAL = [
+    [-0.0548755604, -0.8734370902, -0.4838350155],
+    [0.4941094279, -0.44482963, 0.7469822445],
+    [-0.867666149, -0.1980763734, 0.4559837762]
+  ];
+
+  let galaxyJob = null;
+  const buildGalaxy = () => {
+    if (galaxyJob) return galaxyJob;
+    galaxyJob = new Promise((resolve) => {
+      const W = 720;
+      const H = 180;
+      const data = new Float32Array(W * H * 3);
+      let row = 0;
+      const step = () => {
+        const end = Math.min(H, row + 10);
+        for (; row < end; row += 1) {
+          const b = 45 - (row + 0.5) * 0.5;
+          for (let col = 0; col < W; col += 1) {
+            const c = galaxyAt(-180 + (col + 0.5) * 0.5, b);
+            const i = (row * W + col) * 3;
+            data[i] = c[0];
+            data[i + 1] = c[1];
+            data[i + 2] = c[2];
+          }
+        }
+        if (row < H) setTimeout(step, 0);
+        else resolve({ W, H, data });
+      };
+      setTimeout(step, 60);
+    });
+    return galaxyJob;
+  };
+
   let catalog = null;
   const buildCatalog = () => {
     if (catalog) return catalog;
     const data = window.GUIDE_DATA.SKY;
     const jd = Astro.jd(Date.now());
-    const byId = {};
-    const stars = data.STARS.map((s) => {
-      const [ra, dec] = Astro.precess(s[1], s[2], jd);
-      const star = { id: s[0], ra, dec, mag: s[3], col: bvColor(s[4]), name: data.STAR_NAMES[s[0]] || null, con: s[0].split("_")[0], tw: Math.random() * 6.28, tf: 1.5 + Math.random() * 2.5 };
-      byId[s[0]] = star;
-      return star;
-    });
-    const constellations = data.CONSTELLATIONS.map((c) => ({
-      id: c[0],
-      name: c[1],
-      pairs: c[2].split(" ").map((p) => p.split("-").map((id) => byId[id]))
-    }));
+    const toVec = (ra, dec) => [Math.cos(dec) * Math.cos(ra), Math.cos(dec) * Math.sin(ra), Math.sin(dec)];
+    const idx = {};
+    for (let i = 0; i < 64; i += 1) idx[B64[i]] = i;
+    const stars = [];
+    const src = data.BSC;
+    const kLo = Math.log(2400);
+    const kHi = Math.log(40000);
+    for (let i = 0; i + 7 <= src.length; i += 7) {
+      let v = 0;
+      for (let j = 0; j < 7; j += 1) v = v * 64 + idx[src[i + j]];
+      const ki = v % 32;
+      v = Math.floor(v / 32);
+      const mg = v % 256;
+      v = Math.floor(v / 256);
+      const dd = v % 16384;
+      const rr = Math.floor(v / 16384);
+      const [ra, dec] = Astro.precess(rr / 750, dd / 50 - 90, jd);
+      stars.push({ v: toVec(ra, dec), mag: mg / 20 - 1.5, col: kelvinColor(Math.exp(kLo + (ki / 31) * (kHi - kLo))), tw: Math.random() * 6.28, tf: 1.5 + Math.random() * 2.5 });
+    }
+    stars.sort((a, b) => a.mag - b.mag);
     const dso = data.DEEP_SKY.map((o) => {
       const [ra, dec] = Astro.precess(o[1], o[2], jd);
-      return { id: o[0], ra, dec, mag: o[3], name: o[4] };
+      return { v: toVec(ra, dec), mag: o[3] };
     });
     const rnd = mulberry(20261211);
     const gauss = () => {
       let u = 0;
-      let v = 0;
+      let w = 0;
       while (u === 0) u = rnd();
-      while (v === 0) v = rnd();
-      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+      while (w === 0) w = rnd();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * w);
     };
     const weightL = (l) => {
       const dl = Math.min(l, 360 - l);
       return 0.22 + 0.6 * Math.exp(-((dl / 48) ** 2)) + 0.32 * Math.exp(-(((l - 78) / 16) ** 2)) + 0.26 * Math.exp(-(((l - 287) / 14) ** 2)) + 0.14 * Math.exp(-(((l - 27) / 8) ** 2)) + 0.08 * Math.exp(-(((l - 135) / 30) ** 2));
     };
-    const rift = (l, b) => {
-      const ll = l > 180 ? l - 360 : l;
-      if (ll > -6 && ll < 82) {
-        const center = 1.4 + 9 * Math.max(0, (24 - ll) / 30) ** 1.6;
-        const width = 1.7 + (ll < 26 ? 2.4 : 0.6);
-        if (Math.abs(b - center) < width) return 0.18;
-      }
-      const cs = Math.hypot(l - 301, (b + 1) * 1.1);
-      if (cs < 3.2) return 0.25;
-      return 1;
-    };
-    const milky = [];
+    const grains = [];
     let guard = 0;
-    while (milky.length < 9000 && guard < 90000) {
+    while (grains.length < 7000 && guard < 90000) {
       guard += 1;
       const l = rnd() * 360;
       if (rnd() > weightL(l) / 1.3) continue;
       const dl = Math.min(l, 360 - l);
-      const sigma = 3.2 + 6.5 * Math.exp(-((dl / 22) ** 2)) + 1.2 * Math.exp(-(((l - 78) / 14) ** 2));
+      const sigma = 2.6 + 5.5 * Math.exp(-((dl / 22) ** 2)) + 1.2 * Math.exp(-(((l - 78) / 14) ** 2));
       const b = gauss() * sigma;
-      if (rnd() > rift(l, b)) continue;
+      const c = galaxyAt(l > 180 ? l - 360 : l, b);
+      if (rnd() > clamp((c[1] + 0.04) * 1.6, 0, 1)) continue;
       const [raH, decD] = Astro.galactic(l, b);
       const [ra, dec] = Astro.precess(raH, decD, jd);
       const core = Math.exp(-((dl / 30) ** 2));
-      milky.push({ ra, dec, w: 0.5 + rnd() * 0.9 + core * 0.4, warm: core * 0.7 + rnd() * 0.15, big: rnd() < 0.14, s: 0.6 + rnd() * 0.8 });
+      grains.push({ v: toVec(ra, dec), a: 0.35 + rnd() * 0.65, warm: core * 0.6 + rnd() * 0.2 });
     }
     const plane = [];
     for (let l = 0; l < 360; l += 3) {
       const [raH, decD] = Astro.galactic(l, 0);
       const [ra, dec] = Astro.precess(raH, decD, jd);
-      plane.push({ l, ra, dec, w: weightL(l) });
+      plane.push({ l, ra, dec, v: toVec(ra, dec), w: weightL(l) });
     }
-    catalog = { stars, constellations, dso, milky, plane };
+    catalog = { stars, bright: stars.filter((s) => s.mag <= 3.4), faint: stars.filter((s) => s.mag > 3.4), dso, grains, plane };
     return catalog;
   };
 
   const PLANET_STYLE = {
     mercury: [232, 224, 208],
     venus: [255, 252, 236],
-    mars: [255, 158, 104],
-    jupiter: [255, 242, 214],
-    saturn: [255, 230, 170]
+    mars: [255, 170, 120],
+    jupiter: [255, 244, 222],
+    saturn: [255, 234, 186]
   };
 
   class Sky {
@@ -1609,25 +1521,22 @@
       this.lon = opts.lon || 37.9;
       this.horizon = opts.horizon || 0.78;
       this.t = opts.t || ((k) => k);
-      this.L = opts.L || ((v) => (Array.isArray(v) ? v[0] : v));
-      this.lines = Boolean(opts.lines);
-      this.labels = Boolean(opts.labels);
       this.forceNight = false;
       this.forceDay = false;
-      this.simNight = false;
-      this.speed = 1;
       this.anchorReal = Date.now();
       this.anchorSim = Date.now();
       this.heading = 180;
       this.fovScale = 1;
-      this.cloudCover = 0;
       this.state = null;
       this.mwCanvas = document.createElement("canvas");
-      this.mwStamp = 0;
       this.mwKey = "";
-      this.points = [];
+      this.gal = null;
       this.onState = opts.onState || null;
       buildCatalog();
+      buildGalaxy().then((gal) => {
+        this.gal = gal;
+        this.mwKey = "";
+      });
       this.resize();
       this.autoHeading();
     }
@@ -1639,22 +1548,33 @@
       this.autoHeading();
     }
 
-    setSpeed(k) {
-      const sim = this.simNow();
-      this.anchorSim = sim;
-      this.anchorReal = Date.now();
-      this.speed = k;
-    }
-
     resetTime() {
-      this.speed = 1;
       this.anchorSim = Date.now();
       this.anchorReal = Date.now();
       this.mwKey = "";
     }
 
     simNow() {
-      return this.anchorSim + (Date.now() - this.anchorReal) * this.speed;
+      return this.anchorSim + (Date.now() - this.anchorReal);
+    }
+
+    nightTime(from = Date.now()) {
+      for (let k = 0; k <= 24 * 6; k += 1) {
+        const ms = from + k * 600000;
+        const jd = Astro.jd(ms);
+        const b = Astro.bodies(jd);
+        const [alt] = Astro.horizontal(b.sun.ra, b.sun.dec, Astro.lst(jd, this.lon), this.lat);
+        if (alt < -19) return ms + 1800000;
+      }
+      return from;
+    }
+
+    showTonight(on) {
+      const now = Date.now();
+      this.anchorReal = now;
+      this.anchorSim = on ? this.nightTime(now) : now;
+      this.mwKey = "";
+      this.autoHeading();
     }
 
     resize() {
@@ -1666,8 +1586,8 @@
       this.dpr = dpr;
       this.canvas.width = Math.round(w * dpr);
       this.canvas.height = Math.round(h * dpr);
-      this.mwCanvas.width = Math.round(w * Math.min(dpr, 1.25));
-      this.mwCanvas.height = Math.round(h * Math.min(dpr, 1.25));
+      this.mwCanvas.width = Math.round(w * dpr);
+      this.mwCanvas.height = Math.round(h * dpr);
       this.mwKey = "";
       this.layout();
     }
@@ -1688,18 +1608,17 @@
       this.f = [Math.cos(h) * Math.sin(A), Math.cos(h) * Math.cos(A), Math.sin(h)];
       this.r = [Math.cos(A), -Math.sin(A), 0];
       this.u = [-Math.sin(A) * Math.sin(h), -Math.cos(A) * Math.sin(h), Math.cos(h)];
+      this.mwKey = "";
     }
 
     setHeading(az) {
       this.heading = norm360(az);
       this.basis();
-      this.mwKey = "";
     }
 
     zoom(k) {
-      this.fovScale = clamp(this.fovScale * k, 0.6, 4);
+      this.fovScale = clamp(this.fovScale * k, 0.7, 3);
       this.layout();
-      this.mwKey = "";
     }
 
     project(alt, az) {
@@ -1711,6 +1630,32 @@
       if (Z < -0.6) return null;
       const k = 2 / (1 + Z);
       return [this.w / 2 + X * k * this.scale, this.h / 2 - Y * k * this.scale];
+    }
+
+    matrices(st) {
+      const th = st.lst * RAD;
+      const ph = this.lat * RAD;
+      const s = Math.sin(th);
+      const c = Math.cos(th);
+      const sp = Math.sin(ph);
+      const cp = Math.cos(ph);
+      const E2H = [[-s, c, 0], [-sp * c, -sp * s, cp], [cp * c, cp * s, sp]];
+      const cam = [this.r, this.u, this.f].map((row) => [0, 1, 2].map((j) => row[0] * E2H[0][j] + row[1] * E2H[1][j] + row[2] * E2H[2][j]));
+      const C = GAL.map((row) => [0, 1, 2].map((j) => row[0] * E2H[j][0] + row[1] * E2H[j][1] + row[2] * E2H[j][2]));
+      return { E2H, cam, C };
+    }
+
+    place(M, v) {
+      const up = M.E2H[2][0] * v[0] + M.E2H[2][1] * v[1] + M.E2H[2][2] * v[2];
+      if (up < -0.008) return null;
+      const c = M.cam;
+      const Z = c[2][0] * v[0] + c[2][1] * v[1] + c[2][2] * v[2];
+      if (Z < -0.6) return null;
+      const k = (2 / (1 + Z)) * this.scale;
+      const x = this.w / 2 + (c[0][0] * v[0] + c[0][1] * v[1] + c[0][2] * v[2]) * k;
+      const y = this.h / 2 - (c[1][0] * v[0] + c[1][1] * v[1] + c[1][2] * v[2]) * k;
+      if (x < -12 || x > this.w + 12 || y < -12 || y > this.h + 12) return null;
+      return [x, y, up];
     }
 
     autoHeading() {
@@ -1738,6 +1683,34 @@
       this.setHeading(best);
     }
 
+    fitHeading(mask) {
+      if (!mask || !mask.length) {
+        this.autoHeading();
+        return;
+      }
+      const cat = buildCatalog();
+      const st = this.compute();
+      let best = this.heading;
+      let bestScore = -1;
+      for (let a = 0; a < 360; a += 10) {
+        this.setHeading(a);
+        const M = this.matrices(st);
+        let score = 0;
+        cat.plane.forEach((p) => {
+          const pt = this.place(M, p.v);
+          if (!pt || pt[2] < 0.08) return;
+          const i = Math.round(clamp(pt[0] / this.w, 0, 1) * (mask.length - 1));
+          if (pt[1] < mask[i] * this.h - 12) score += p.w * (0.4 + pt[2]);
+        });
+        if (score > bestScore) {
+          bestScore = score;
+          best = a;
+        }
+      }
+      this.setHeading(bestScore > 0 ? best : this.heading);
+      if (bestScore <= 0) this.autoHeading();
+    }
+
     compute() {
       const now = this.simNow();
       const jd = Astro.jd(now);
@@ -1749,195 +1722,244 @@
       const planets = Object.keys(b.planets).map((key) => {
         const p = b.planets[key];
         const [alt, az] = Astro.horizontal(p.ra, p.dec, lst, this.lat);
-        return { key, alt: Astro.refract(alt), az, mag: p.mag, ra: p.ra, dec: p.dec };
+        return { key, alt: Astro.refract(alt), az, mag: p.mag };
       });
-      const dark = this.forceNight || this.simNight ? 1 : this.forceDay ? 0 : clamp((-sunAlt - 1.5) / 15, 0, 1) ** 1.3;
+      const dark = this.forceNight ? 1 : this.forceDay ? 0 : clamp((-sunAlt - 1.5) / 15, 0, 1) ** 1.3;
       const moonLight = moonAlt > 0 ? b.moon.illum * Math.sin(Math.min(moonAlt, 50) * RAD) : 0;
-      this.state = { now, jd, lst, sunAlt, sunAz, moon: { ...b.moon, alt: Astro.refract(moonAlt), az: moonAz }, planets, dark, moonLight };
+      const astro = this.forceNight ? 1 : smooth(-10, -18, sunAlt);
+      this.state = { now, jd, lst, sunAlt, sunAz, moon: { ...b.moon, alt: Astro.refract(moonAlt), az: moonAz }, planets, dark, moonLight, astro };
       return this.state;
     }
 
-    milkyWay(st, limit) {
-      const key = `${Math.round(st.lst * 20)}|${this.heading}|${this.w}|${this.h}|${this.fov.toFixed(2)}|${Math.round(st.dark * 20)}|${Math.round(this.cloudCover * 10)}`;
-      if (key === this.mwKey && Date.now() - this.mwStamp < 4000) return;
+    starLook(m, limit, sizeK) {
+      const rel = limit - m;
+      return [clamp(0.5 + rel * 0.3, 0.5, 2.8) * sizeK, clamp((rel + 0.5) / 2.4, 0.2, 1)];
+    }
+
+    layer(st, M, limit, mw) {
+      const key = `${Math.round(st.lst * 30)}|${this.heading.toFixed(2)}|${this.w}|${this.h}|${this.fov.toFixed(2)}|${Math.round(mw * 40)}|${Math.round(limit * 10)}|${Math.round(st.dark * 40)}|${this.gal ? 1 : 0}`;
+      if (key === this.mwKey) return;
       this.mwKey = key;
-      this.mwStamp = Date.now();
-      const c = this.mwCanvas;
-      const g = c.getContext("2d");
-      const k = c.width / this.w;
+      const g = this.mwCanvas.getContext("2d");
+      const kx = this.mwCanvas.width / this.w;
       g.setTransform(1, 0, 0, 1, 0, 0);
-      g.clearRect(0, 0, c.width, c.height);
-      const strength = st.dark * (1 - 0.75 * Math.min(st.moonLight * 1.6, 1)) * clamp((limit - 3.2) / 2.5, 0, 1);
-      if (strength <= 0.02) return;
-      g.globalCompositeOperation = "lighter";
+      g.globalCompositeOperation = "source-over";
+      g.clearRect(0, 0, this.mwCanvas.width, this.mwCanvas.height);
       const cat = buildCatalog();
-      const sz = Math.max(0.7, this.scale / 520);
-      if (!this.sprites) {
-        this.sprites = [0, 1].map((warm) => {
-          const sp = document.createElement("canvas");
-          sp.width = 64;
-          sp.height = 64;
-          const sg = sp.getContext("2d");
-          const grad = sg.createRadialGradient(32, 32, 0, 32, 32, 32);
-          const col = warm ? "255,232,200" : "205,218,255";
-          grad.addColorStop(0, `rgba(${col},1)`);
-          grad.addColorStop(0.35, `rgba(${col},0.45)`);
-          grad.addColorStop(1, `rgba(${col},0)`);
-          sg.fillStyle = grad;
-          sg.fillRect(0, 0, 64, 64);
-          return sp;
+      if (mw > 0.01 && this.gal) {
+        const cell = Math.max(3, Math.round(this.w / 320));
+        const gw = Math.ceil(this.w / cell) + 1;
+        const gh = Math.ceil(this.h / cell) + 1;
+        if (!this.glow || this.glow.width !== gw || this.glow.height !== gh) {
+          this.glow = document.createElement("canvas");
+          this.glow.width = gw;
+          this.glow.height = gh;
+          this.glowData = this.glow.getContext("2d").createImageData(gw, gh);
+        }
+        const D = this.glowData.data;
+        const C = M.C;
+        const { r, u, f } = this;
+        const { W, H, data } = this.gal;
+        const gain = 255 * 0.95 * mw;
+        for (let y = 0; y < gh; y += 1) {
+          const sy = (this.h / 2 - y * cell) / this.scale;
+          for (let x = 0; x < gw; x += 1) {
+            const i = (y * gw + x) * 4;
+            const sx = (x * cell - this.w / 2) / this.scale;
+            const s = (sx * sx + sy * sy) / 4;
+            const inv = 1 / (1 + s);
+            const X = sx * inv;
+            const Y = sy * inv;
+            const Z = (1 - s) * inv;
+            const vz = X * r[2] + Y * u[2] + Z * f[2];
+            if (vz < -0.005) {
+              D[i + 3] = 0;
+              continue;
+            }
+            const vx = X * r[0] + Y * u[0] + Z * f[0];
+            const vy = X * r[1] + Y * u[1] + Z * f[1];
+            const gz = C[2][0] * vx + C[2][1] * vy + C[2][2] * vz;
+            const b = Math.asin(clamp(gz, -1, 1)) * DEG;
+            const fy = (45 - b) * 2 - 0.5;
+            if (fy < 0 || fy > H - 1) {
+              D[i + 3] = 0;
+              continue;
+            }
+            const l = Math.atan2(C[1][0] * vx + C[1][1] * vy + C[1][2] * vz, C[0][0] * vx + C[0][1] * vy + C[0][2] * vz) * DEG;
+            const fx = (l + 180) * 2 - 0.5;
+            const x0 = ((Math.floor(fx) % W) + W) % W;
+            const x1 = (x0 + 1) % W;
+            const y0 = Math.floor(fy);
+            const y1 = Math.min(y0 + 1, H - 1);
+            const tx = fx - Math.floor(fx);
+            const ty = fy - y0;
+            const a00 = (y0 * W + x0) * 3;
+            const a01 = (y0 * W + x1) * 3;
+            const a10 = (y1 * W + x0) * 3;
+            const a11 = (y1 * W + x1) * 3;
+            const alt = Math.max(vz, 0.002);
+            const airmass = 1 / (alt + 0.025 * Math.exp(-11 * alt));
+            const k = gain * Math.exp(-0.3 * (airmass - 1)) * smooth(0, 0.05, vz);
+            let mx = 0;
+            const out = [0, 0, 0];
+            for (let ch = 0; ch < 3; ch += 1) {
+              const top = data[a00 + ch] + (data[a01 + ch] - data[a00 + ch]) * tx;
+              const bot = data[a10 + ch] + (data[a11 + ch] - data[a10 + ch]) * tx;
+              const val = Math.min(255, (top + (bot - top) * ty) * k);
+              out[ch] = val;
+              if (val > mx) mx = val;
+            }
+            if (mx < 0.5) {
+              D[i + 3] = 0;
+              continue;
+            }
+            D[i] = (out[0] / mx) * 255;
+            D[i + 1] = (out[1] / mx) * 255;
+            D[i + 2] = (out[2] / mx) * 255;
+            D[i + 3] = mx;
+          }
+        }
+        this.glow.getContext("2d").putImageData(this.glowData, 0, 0);
+        g.imageSmoothingEnabled = true;
+        g.imageSmoothingQuality = "high";
+        g.drawImage(this.glow, (-cell * kx) / 2, (-cell * kx) / 2, gw * cell * kx, gh * cell * kx);
+      }
+      g.setTransform(kx, 0, 0, kx, 0, 0);
+      g.globalCompositeOperation = "lighter";
+      if (mw > 0.01) {
+        const ga = 0.3 * mw;
+        cat.grains.forEach((p) => {
+          const pt = this.place(M, p.v);
+          if (!pt) return;
+          const ext = smooth(0, 0.2, pt[2]);
+          const cr = Math.round(lerp(205, 255, p.warm));
+          const cb = Math.round(lerp(255, 215, p.warm));
+          g.fillStyle = `rgba(${cr},232,${cb},${(ga * p.a * ext).toFixed(3)})`;
+          g.fillRect(pt[0] - 0.45, pt[1] - 0.45, 0.9, 0.9);
         });
       }
-      cat.milky.forEach((p) => {
-        const [alt, az] = Astro.horizontal(p.ra, p.dec, st.lst, this.lat);
-        if (alt < -1) return;
-        const pt = this.project(alt, az);
+      const sizeK = clamp(this.scale / 600, 0.8, 1.5);
+      cat.faint.forEach((s) => {
+        const pt = this.place(M, s.v);
         if (!pt) return;
-        const ext = clamp(Math.sin(Math.max(alt, 0.5) * RAD) * 2.2, 0.08, 1);
-        if (p.big) {
-          const r = 16 * sz * k * p.s;
-          g.globalAlpha = clamp(strength * ext * 0.085 * p.w, 0, 1);
-          g.drawImage(this.sprites[p.warm > 0.35 ? 1 : 0], pt[0] * k - r, pt[1] * k - r, r * 2, r * 2);
-        } else {
-          const r = 0.9 * sz * k * (0.7 + p.w * 0.4);
-          const cr = Math.round(lerp(200, 255, p.warm));
-          const cg = Math.round(lerp(212, 236, p.warm));
-          const cb = Math.round(lerp(255, 208, p.warm));
-          g.globalAlpha = 1;
-          g.fillStyle = `rgba(${cr},${cg},${cb},${(strength * ext * 0.16 * p.w).toFixed(3)})`;
-          g.fillRect(pt[0] * k - r / 2, pt[1] * k - r / 2, r, r);
+        const sa = Math.max(pt[2], 0.002);
+        const m = s.mag + 0.25 * (1 / (sa + 0.025 * Math.exp(-11 * sa)) - 1);
+        if (m > limit) return;
+        const [rad, a] = this.starLook(m, limit, sizeK);
+        g.fillStyle = `rgba(${s.col[0]},${s.col[1]},${s.col[2]},${(a * st.dark).toFixed(3)})`;
+        if (rad < 0.8) g.fillRect(pt[0] - rad, pt[1] - rad, rad * 2, rad * 2);
+        else {
+          g.beginPath();
+          g.arc(pt[0], pt[1], rad, 0, 6.2832);
+          g.fill();
         }
       });
-      g.globalAlpha = 1;
+      cat.dso.forEach((o) => {
+        const pt = this.place(M, o.v);
+        if (!pt || pt[2] < 0.1 || o.mag > limit - 0.6) return;
+        const rr = 6 * sizeK;
+        const gr = g.createRadialGradient(pt[0], pt[1], 0, pt[0], pt[1], rr);
+        gr.addColorStop(0, `rgba(225,230,250,${(0.2 * st.dark).toFixed(3)})`);
+        gr.addColorStop(1, "rgba(225,230,250,0)");
+        g.fillStyle = gr;
+        g.beginPath();
+        g.arc(pt[0], pt[1], rr, 0, 6.2832);
+        g.fill();
+      });
       g.globalCompositeOperation = "source-over";
+    }
+
+    paintSky(st) {
+      const ctx = this.ctx;
+      const y = this.h * this.horizon;
+      const ml = Math.min(st.moonLight * 1.6, 1);
+      if (this.mode === "observatory") {
+        const day = 1 - st.dark;
+        const sun = clamp((st.sunAlt + 12) / 18, 0, 1);
+        const top = ctx.createLinearGradient(0, 0, 0, y);
+        top.addColorStop(0, `rgb(${Math.round(lerp(lerp(3, 10, ml), 46, day))},${Math.round(lerp(lerp(5, 16, ml), 108, day))},${Math.round(lerp(lerp(12, 34, ml), 178, day))})`);
+        top.addColorStop(1, `rgb(${Math.round(lerp(lerp(10, 22, ml), lerp(180, 150, 1 - sun), day))},${Math.round(lerp(lerp(15, 30, ml), lerp(120, 170, sun), day))},${Math.round(lerp(lerp(28, 54, ml), lerp(110, 205, sun), day))})`);
+        ctx.fillStyle = top;
+        ctx.fillRect(0, 0, this.w, y + 4);
+        return;
+      }
+      const a = smooth(0.12, 0.8, st.dark) * 0.96;
+      if (a < 0.01) return;
+      const gr = ctx.createLinearGradient(0, 0, 0, Math.max(y, 40));
+      gr.addColorStop(0, `rgba(${Math.round(lerp(3, 10, ml))},${Math.round(lerp(5, 16, ml))},${Math.round(lerp(11, 32, ml))},${a.toFixed(3)})`);
+      gr.addColorStop(1, `rgba(${Math.round(lerp(12, 24, ml))},${Math.round(lerp(17, 32, ml))},${Math.round(lerp(30, 56, ml))},${a.toFixed(3)})`);
+      ctx.fillStyle = gr;
+      ctx.fillRect(0, 0, this.w, this.h);
     }
 
     draw(time) {
       const st = this.compute();
       const ctx = this.ctx;
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      ctx.globalCompositeOperation = "source-over";
       ctx.clearRect(0, 0, this.w, this.h);
-      this.points = [];
-      if (this.mode === "observatory") this.drawGround(st);
-      if (st.dark < 0.03) {
-        if (this.mode === "observatory") this.drawCompass();
-        if (this.onState) this.onState(st);
-        return st;
-      }
-      const limit = 1.2 + 5 * st.dark - 1.6 * Math.min(st.moonLight * 1.5, 1);
-      this.milkyWay(st, limit);
-      ctx.globalAlpha = 1;
-      ctx.drawImage(this.mwCanvas, 0, 0, this.w, this.h);
-      const cat = buildCatalog();
-      const lstR = st.lst;
-      const proj = {};
-      const sizeK = clamp(this.scale / 600, 0.75, 1.6);
-      cat.stars.forEach((s) => {
-        const [alt0, az] = Astro.horizontal(s.ra, s.dec, lstR, this.lat);
-        const alt = Astro.refract(alt0);
-        if (alt < -0.5) return;
-        const pt = this.project(alt, az);
-        if (!pt || pt[0] < -20 || pt[0] > this.w + 20 || pt[1] < -20 || pt[1] > this.h + 20) return;
-        proj[s.id] = pt;
-        const airmass = 1 / (Math.sin(Math.max(alt, 0.2) * RAD) + 0.025 * Math.exp(-11 * Math.sin(Math.max(alt, 0.2) * RAD)));
-        const m = s.mag + 0.22 * (airmass - 1);
-        if (m > limit) return;
-        const amp = 0.06 + 0.3 * (1 - Math.sin(Math.max(alt, 1) * RAD)) ** 2;
-        const tw = 1 - amp * (0.5 + 0.5 * Math.sin(time * 0.001 * s.tf + s.tw));
-        const rel = limit - m;
-        const r = clamp(0.55 + rel * 0.36, 0.55, 3.4) * sizeK;
-        const a = clamp((rel + 0.4) / 2.2, 0.18, 1) * tw * st.dark;
-        const [cr, cg, cb] = s.col;
-        if (m < 1.6) {
-          const g = ctx.createRadialGradient(pt[0], pt[1], 0, pt[0], pt[1], r * 5.5);
-          g.addColorStop(0, `rgba(${cr},${cg},${cb},${(a * 0.45).toFixed(3)})`);
-          g.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
-          ctx.fillStyle = g;
+      this.paintSky(st);
+      if (st.dark >= 0.03) {
+        const M = this.matrices(st);
+        const ml = Math.min(st.moonLight * 1.5, 1);
+        const limit = 1.4 + 4.9 * st.dark - 1.5 * ml;
+        const mw = st.astro * (1 - 0.85 * Math.min(st.moonLight * 2.2, 1));
+        this.layer(st, M, limit, mw);
+        ctx.globalCompositeOperation = "lighter";
+        ctx.drawImage(this.mwCanvas, 0, 0, this.w, this.h);
+        const sizeK = clamp(this.scale / 600, 0.8, 1.5);
+        buildCatalog().bright.forEach((s) => {
+          const pt = this.place(M, s.v);
+          if (!pt) return;
+          const sa = Math.max(pt[2], 0.002);
+          const m = s.mag + 0.25 * (1 / (sa + 0.025 * Math.exp(-11 * sa)) - 1);
+          if (m > limit) return;
+          const [rad, a0] = this.starLook(m, limit, sizeK);
+          const amp = 0.05 + 0.28 * (1 - sa) ** 3;
+          const a = a0 * (1 - amp * (0.5 + 0.5 * Math.sin(time * 0.001 * s.tf + s.tw))) * st.dark;
+          const [cr, cg, cb] = s.col;
+          if (m < 1.8) {
+            const gr = ctx.createRadialGradient(pt[0], pt[1], 0, pt[0], pt[1], rad * 5);
+            gr.addColorStop(0, `rgba(${cr},${cg},${cb},${(a * 0.4).toFixed(3)})`);
+            gr.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+            ctx.fillStyle = gr;
+            ctx.beginPath();
+            ctx.arc(pt[0], pt[1], rad * 5, 0, 6.2832);
+            ctx.fill();
+          }
+          ctx.fillStyle = `rgba(${cr},${cg},${cb},${a.toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(pt[0], pt[1], r * 5.5, 0, 6.2832);
+          ctx.arc(pt[0], pt[1], rad, 0, 6.2832);
           ctx.fill();
-        }
-        ctx.fillStyle = `rgba(${cr},${cg},${cb},${a.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(pt[0], pt[1], r, 0, 6.2832);
-        ctx.fill();
-        if (s.name || m < 2.6) this.points.push({ x: pt[0], y: pt[1], type: "star", obj: s, alt, az, mag: m });
-      });
-      if (this.lines) this.drawLines(cat, proj, st);
-      cat.dso.forEach((o) => {
-        const [alt0, az] = Astro.horizontal(o.ra, o.dec, lstR, this.lat);
-        const alt = Astro.refract(alt0);
-        if (alt < 3 || o.mag > limit - 0.4) return;
-        const pt = this.project(alt, az);
-        if (!pt) return;
-        const g = ctx.createRadialGradient(pt[0], pt[1], 0, pt[0], pt[1], 7 * sizeK);
-        g.addColorStop(0, `rgba(225,232,255,${(0.32 * st.dark).toFixed(3)})`);
-        g.addColorStop(1, "rgba(225,232,255,0)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.ellipse(pt[0], pt[1], 7 * sizeK, 4.5 * sizeK, 0.6, 0, 6.2832);
-        ctx.fill();
-        this.points.push({ x: pt[0], y: pt[1], type: "dso", obj: o, alt, az, mag: o.mag });
-      });
-      st.planets.forEach((p) => {
-        if (p.alt < -0.5 || p.mag > limit + 0.5) return;
-        const pt = this.project(p.alt, p.az);
-        if (!pt) return;
-        const [cr, cg, cb] = PLANET_STYLE[p.key];
-        const r = clamp(1.2 + (limit - p.mag) * 0.34, 1.4, 4) * sizeK;
-        const a = clamp(0.5 + st.dark * 0.6, 0.4, 1);
-        const g = ctx.createRadialGradient(pt[0], pt[1], 0, pt[0], pt[1], r * 6);
-        g.addColorStop(0, `rgba(${cr},${cg},${cb},${(a * 0.5).toFixed(3)})`);
-        g.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(pt[0], pt[1], r * 6, 0, 6.2832);
-        ctx.fill();
-        ctx.fillStyle = `rgba(${cr},${cg},${cb},${a.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(pt[0], pt[1], r, 0, 6.2832);
-        ctx.fill();
-        this.points.push({ x: pt[0], y: pt[1], type: "planet", obj: p, alt: p.alt, az: p.az, mag: p.mag });
-      });
-      this.drawMoon(st, sizeK);
-      if (this.labels) this.drawLabels(st);
-      if (this.mode === "observatory") this.drawCompass();
+        });
+        st.planets.forEach((p) => {
+          if (p.alt < -0.5 || p.mag > limit) return;
+          const pt = this.project(p.alt, p.az);
+          if (!pt) return;
+          const [cr, cg, cb] = PLANET_STYLE[p.key];
+          const rad = clamp(1.1 + (limit - p.mag) * 0.3, 1.2, 3.4) * sizeK;
+          const a = clamp(0.45 + st.dark * 0.6, 0.4, 1);
+          const gr = ctx.createRadialGradient(pt[0], pt[1], 0, pt[0], pt[1], rad * 5);
+          gr.addColorStop(0, `rgba(${cr},${cg},${cb},${(a * 0.45).toFixed(3)})`);
+          gr.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+          ctx.fillStyle = gr;
+          ctx.beginPath();
+          ctx.arc(pt[0], pt[1], rad * 5, 0, 6.2832);
+          ctx.fill();
+          ctx.fillStyle = `rgba(${cr},${cg},${cb},${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(pt[0], pt[1], rad, 0, 6.2832);
+          ctx.fill();
+        });
+        ctx.globalCompositeOperation = "source-over";
+        this.drawMoon(st, sizeK);
+      }
+      if (this.mode === "observatory") {
+        this.drawGround(st);
+        this.drawCompass();
+      }
       if (this.onState) this.onState(st);
       return st;
-    }
-
-    drawLines(cat, proj, st) {
-      const ctx = this.ctx;
-      ctx.strokeStyle = `rgba(150,180,255,${(0.26 * st.dark).toFixed(3)})`;
-      ctx.lineWidth = 0.9;
-      ctx.beginPath();
-      const centers = [];
-      cat.constellations.forEach((c) => {
-        let sx = 0;
-        let sy = 0;
-        let n = 0;
-        c.pairs.forEach(([a, b]) => {
-          const pa = proj[a.id];
-          const pb = proj[b.id];
-          if (!pa || !pb) return;
-          if (Math.hypot(pa[0] - pb[0], pa[1] - pb[1]) > this.w * 0.45) return;
-          ctx.moveTo(pa[0], pa[1]);
-          ctx.lineTo(pb[0], pb[1]);
-          sx += pa[0] + pb[0];
-          sy += pa[1] + pb[1];
-          n += 2;
-        });
-        if (n >= 4) centers.push([sx / n, sy / n, c.name]);
-      });
-      ctx.stroke();
-      if (this.labels) {
-        ctx.fillStyle = `rgba(170,195,255,${(0.55 * st.dark).toFixed(3)})`;
-        ctx.font = '500 11px "IBM Plex Sans Arabic", Tahoma, sans-serif';
-        ctx.textAlign = "center";
-        centers.forEach(([x, y, name]) => {
-          if (y < this.h * this.horizon - 6) ctx.fillText(this.L(name), x, y);
-        });
-      }
     }
 
     drawMoon(st, sizeK) {
@@ -1946,7 +1968,7 @@
       const pt = this.project(m.alt, m.az);
       if (!pt) return;
       const ctx = this.ctx;
-      const r = Math.max(0.26 * RAD * (this.scale * 2), 6.5 * sizeK);
+      const r = Math.max(0.26 * RAD * (this.scale * 2), 5.5 * sizeK);
       const sunV = this.vec(st.sunAlt, st.sunAz);
       const mv = this.vec(m.alt, m.az);
       const dot = sunV[0] * mv[0] + sunV[1] * mv[1] + sunV[2] * mv[2];
@@ -1958,7 +1980,7 @@
       const p2 = this.project(offAlt, offAz);
       const ang = p2 ? Math.atan2(p2[1] - pt[1], p2[0] - pt[0]) : 0;
       const glow = ctx.createRadialGradient(pt[0], pt[1], r * 0.8, pt[0], pt[1], r * (4 + m.illum * 6));
-      glow.addColorStop(0, `rgba(240,236,220,${(0.12 + m.illum * 0.22).toFixed(3)})`);
+      glow.addColorStop(0, `rgba(240,236,220,${(0.1 + m.illum * 0.22).toFixed(3)})`);
       glow.addColorStop(1, "rgba(240,236,220,0)");
       ctx.fillStyle = glow;
       ctx.beginPath();
@@ -1967,7 +1989,7 @@
       ctx.save();
       ctx.translate(pt[0], pt[1]);
       ctx.rotate(ang);
-      ctx.fillStyle = `rgba(70,72,82,${(0.35 + 0.4 * st.dark).toFixed(3)})`;
+      ctx.fillStyle = `rgba(40,42,50,${(0.3 + 0.4 * st.dark).toFixed(3)})`;
       ctx.beginPath();
       ctx.arc(0, 0, r, 0, 6.2832);
       ctx.fill();
@@ -1980,7 +2002,6 @@
       else ctx.ellipse(0, 0, rx, r, 0, Math.PI / 2, -Math.PI / 2, true);
       ctx.fill();
       ctx.restore();
-      this.points.push({ x: pt[0], y: pt[1], type: "moon", obj: m, alt: m.alt, az: m.az, mag: -12 });
     }
 
     vec(alt, az) {
@@ -1988,39 +2009,17 @@
       return [ca * Math.sin(az * RAD), ca * Math.cos(az * RAD), Math.sin(alt * RAD)];
     }
 
-    drawLabels(st) {
-      const ctx = this.ctx;
-      ctx.font = '500 12px "IBM Plex Sans Arabic", Tahoma, sans-serif';
-      ctx.textAlign = "center";
-      this.points.forEach((p) => {
-        let text = "";
-        if (p.type === "planet") text = this.t(`planet_${p.obj.key}`);
-        else if (p.type === "moon") text = this.t("moon");
-        else if (p.type === "star" && p.obj.name && p.mag < 1.7) text = this.L(p.obj.name);
-        else if (p.type === "dso" && p.mag < 3.8) text = this.L(p.obj.name);
-        if (!text) return;
-        ctx.fillStyle = p.type === "star" ? `rgba(225,232,255,${(0.75 * st.dark).toFixed(3)})` : "rgba(255,226,170,0.92)";
-        ctx.fillText(text, p.x, p.y - 10);
-      });
-    }
-
     drawGround(st) {
       const ctx = this.ctx;
       const y = this.h * this.horizon;
-      const top = ctx.createLinearGradient(0, 0, 0, y);
       const day = 1 - st.dark;
-      const sun = clamp((st.sunAlt + 12) / 18, 0, 1);
-      top.addColorStop(0, `rgb(${Math.round(lerp(4, 46, day))},${Math.round(lerp(7, 108, day))},${Math.round(lerp(18, 178, day))})`);
-      top.addColorStop(1, `rgb(${Math.round(lerp(10, lerp(180, 150, 1 - sun), day))},${Math.round(lerp(16, lerp(120, 170, sun), day))},${Math.round(lerp(34, lerp(110, 205, sun), day))})`);
-      ctx.fillStyle = top;
-      ctx.fillRect(0, 0, this.w, y);
       const ground = ctx.createLinearGradient(0, y, 0, this.h);
-      ground.addColorStop(0, `rgb(${Math.round(lerp(14, 70, day))},${Math.round(lerp(11, 52, day))},${Math.round(lerp(10, 36, day))})`);
+      ground.addColorStop(0, `rgb(${Math.round(lerp(13, 70, day))},${Math.round(lerp(11, 52, day))},${Math.round(lerp(10, 36, day))})`);
       ground.addColorStop(1, `rgb(${Math.round(lerp(6, 34, day))},${Math.round(lerp(5, 26, day))},${Math.round(lerp(5, 20, day))})`);
       ctx.fillStyle = ground;
       ctx.beginPath();
       ctx.moveTo(0, this.h);
-      for (let x = 0; x <= this.w; x += 8) {
+      for (let x = 0; x <= this.w; x += 6) {
         const az = this.heading + ((x - this.w / 2) / this.scale) * DEG * 0.5;
         const n = Math.sin(az * 0.11) * 3 + Math.sin(az * 0.37 + 1.3) * 2 + Math.sin(az * 1.7) * 0.8;
         ctx.lineTo(x, y - 2 - Math.max(0, n));
@@ -2037,24 +2036,10 @@
       ctx.textAlign = "center";
       keys.forEach((k, i) => {
         const pt = this.project(0, i * 45);
-        if (!pt || pt[0] < 10 || pt[0] > this.w - 10) return;
-        ctx.fillStyle = i % 2 ? "rgba(243,231,214,0.45)" : "rgba(240,201,135,0.9)";
-        ctx.fillText(this.t(k), pt[0], this.h * this.horizon + 20);
-        ctx.fillRect(pt[0] - 0.5, this.h * this.horizon + 2, 1, 6);
+        if (!pt || pt[0] < 14 || pt[0] > this.w - 14) return;
+        ctx.fillStyle = i % 2 ? "rgba(243,231,214,0.4)" : "rgba(240,201,135,0.85)";
+        ctx.fillText(this.t(k), pt[0], this.h * this.horizon + 22);
       });
-    }
-
-    pick(x, y) {
-      let best = null;
-      let bestD = 18;
-      this.points.forEach((p) => {
-        const d = Math.hypot(p.x - x, p.y - y);
-        if (d < bestD) {
-          bestD = d;
-          best = p;
-        }
-      });
-      return best;
     }
   }
 
@@ -2427,8 +2412,8 @@ gl_FragColor=acc;
       img.decoding = "async";
       img.onload = () => {
         try {
-          const W = 96;
-          const H = Math.max(24, Math.round((W * img.naturalHeight) / img.naturalWidth));
+          const W = 192;
+          const H = Math.max(48, Math.round((W * img.naturalHeight) / img.naturalWidth));
           const c = document.createElement("canvas");
           c.width = W;
           c.height = H;
@@ -2474,7 +2459,7 @@ gl_FragColor=acc;
             out.push((last + 1) / H);
           }
           const smoothed = out.map((v, i) => {
-            const win = out.slice(Math.max(0, i - 3), i + 4).sort((a, b) => a - b);
+            const win = out.slice(Math.max(0, i - 1), i + 2).sort((a, b) => a - b);
             return win[Math.floor(win.length / 2)];
           });
           const mean = smoothed.reduce((s, v) => s + v, 0) / smoothed.length;
@@ -2786,9 +2771,10 @@ gl_FragColor=acc;
           return { messages: (await LocalDB.find("messages", "user", user.id)).sort((a, b) => b.date - a.date).map((m) => msgJson(m)) };
         }
         if (method === "POST") {
+          if (!user) throw fail("login_required", 401);
           const text = String(body.message || "").trim().slice(0, 1000);
-          if (text.length < 10) throw fail("bad_message");
-          const msg = { user: user ? user.id : 0, username: user ? user.username : "", name: user ? user.displayName : String(body.name || "").trim().slice(0, 60), email: String(body.email || "").trim().slice(0, 120), topic: String(body.topic || "-").slice(0, 60), message: text, reply: "", replied: false, date: Date.now() };
+          if (text.length < 2) throw fail("bad_message");
+          const msg = { user: user.id, username: user.username, name: user.displayName, email: "", topic: String(body.topic || "-").slice(0, 60), message: text, reply: "", replied: false, date: Date.now() };
           msg.id = await LocalDB.put("messages", msg);
           return { message: msgJson(msg) };
         }
@@ -2907,43 +2893,32 @@ gl_FragColor=acc;
           <button type="button" class="auth-x" data-close aria-label="${esc(t("close"))}">×</button>
           <svg class="brand-mark auth-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="12" r="6"/><path d="M3 37v-6h6v-6h6v-6h10v6h6v6h6v6z"/></svg>
           <h2 id="auth-title"></h2>
-          <p class="auth-need" hidden>${esc(t("auth_need"))}</p>
-          <div class="auth-tabs" role="tablist">
-            <button type="button" role="tab" data-mode="login">${esc(t("auth_tab_login"))}</button>
-            <button type="button" role="tab" data-mode="register">${esc(t("auth_tab_register"))}</button>
-          </div>
-          <label class="field"><span>${esc(t("auth_username"))}</span><input type="text" name="username" autocomplete="username" dir="auto" maxlength="24" required></label>
-          <label class="field auth-display"><span>${esc(t("auth_display"))}</span><input type="text" name="displayName" autocomplete="nickname" maxlength="40"></label>
-          <label class="field"><span>${esc(t("auth_password"))}</span>
-            <span class="pass-wrap"><input name="password" type="password" autocomplete="current-password" maxlength="128" required><button type="button" class="pass-eye" aria-pressed="false">${esc(t("auth_show"))}</button></span>
-          </label>
+          <label class="field"><span class="sr-only">${esc(t("auth_username"))}</span><input type="text" name="username" placeholder="${esc(t("auth_username"))}" autocomplete="username" autocapitalize="none" spellcheck="false" dir="auto" maxlength="24" required></label>
+          <label class="field"><span class="sr-only">${esc(t("auth_password"))}</span><input type="password" name="password" placeholder="${esc(t("auth_password"))}" autocomplete="current-password" maxlength="128" required></label>
           <p class="auth-error" role="alert"></p>
           <button type="submit" class="btn btn-gold auth-submit"></button>
-          <p class="auth-hint">${esc(t("auth_hint"))}</p>
+          <p class="auth-switch"><span data-switch-q></span> <button type="button" class="link-btn" data-switch></button></p>
         </form>`;
       document.body.appendChild(dialog);
       const form = $("form", dialog);
       const setMode = (m) => {
         mode = m;
-        $("#auth-title", dialog).textContent = t(m === "login" ? "auth_title_login" : "auth_title_register");
-        $(".auth-submit", dialog).textContent = t(m === "login" ? "auth_submit_login" : "auth_submit_register");
-        $(".auth-display", dialog).hidden = m === "login";
-        $("[name=password]", dialog).autocomplete = m === "login" ? "current-password" : "new-password";
-        $$(".auth-tabs button", dialog).forEach((b) => b.setAttribute("aria-selected", String(b.dataset.mode === m)));
+        const login = m === "login";
+        $("#auth-title", dialog).textContent = t(login ? "auth_title_login" : "auth_title_register");
+        $(".auth-submit", dialog).textContent = t(login ? "auth_submit_login" : "auth_submit_register");
+        $("[data-switch-q]", dialog).textContent = t(login ? "auth_q_login" : "auth_q_register");
+        $("[data-switch]", dialog).textContent = t(login ? "auth_go_register" : "auth_go_login");
+        $("[name=password]", dialog).autocomplete = login ? "current-password" : "new-password";
         $(".auth-error", dialog).textContent = "";
       };
       dialog.setMode = setMode;
-      $$(".auth-tabs button", dialog).forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
+      $("[data-switch]", dialog).addEventListener("click", () => {
+        setMode(mode === "login" ? "register" : "login");
+        $("[name=username]", dialog).focus();
+      });
       $("[data-close]", dialog).addEventListener("click", () => close());
       dialog.addEventListener("click", (e) => {
         if (e.target === dialog) close();
-      });
-      $(".pass-eye", dialog).addEventListener("click", (e) => {
-        const input = $("[name=password]", dialog);
-        const show = input.type === "password";
-        input.type = show ? "text" : "password";
-        e.currentTarget.textContent = t(show ? "auth_hide" : "auth_show");
-        e.currentTarget.setAttribute("aria-pressed", String(show));
       });
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -2979,7 +2954,6 @@ gl_FragColor=acc;
     const open = (opts = {}) => {
       if (!dialog) build();
       dialog.setMode(opts.mode || "login");
-      $(".auth-need", dialog).hidden = !opts.need;
       after = opts.after || null;
       if (dialog.showModal) dialog.showModal();
       else dialog.setAttribute("open", "");
@@ -3196,6 +3170,7 @@ gl_FragColor=acc;
   })();
 
   const condition = (wx) => KIT.classify(wx);
+  const WEATHER_FX = false;
 
   class LiveScene {
     constructor(root, opts) {
@@ -3225,13 +3200,16 @@ gl_FragColor=acc;
       const add = (el) => (anchor ? root.insertBefore(el, anchor) : root.appendChild(el));
       ["dawn", "sunset", "night"].forEach((p) => add(make("div", `live-tint tint-${p}`)));
       this.skyCanvas = add(make("canvas", "live-sky"));
-      this.cloudCanvas = add(make("canvas", "live-clouds"));
-      this.dust = add(make("div", "live-dust"));
-      this.precipCanvas = add(make("canvas", "live-precip"));
-      if (this.mode === "observatory") this.horizon = 0.82;
+      if (WEATHER_FX) {
+        this.cloudCanvas = add(make("canvas", "live-clouds"));
+        this.dust = add(make("div", "live-dust"));
+        this.precipCanvas = add(make("canvas", "live-precip"));
+      }
+      if (this.mode === "observatory") this.horizon = 0.8;
       this.sky = new KIT.Sky(this.skyCanvas, { mode: this.mode === "observatory" ? "observatory" : "photo", lat: this.lat, lon: this.lon, horizon: this.horizon, t, L });
-      this.clouds = new KIT.Clouds(this.cloudCanvas);
-      this.precip = new KIT.Precip(this.precipCanvas);
+      this.clouds = WEATHER_FX ? new KIT.Clouds(this.cloudCanvas) : null;
+      this.precip = WEATHER_FX ? new KIT.Precip(this.precipCanvas) : null;
+      this.lastFrame = 0;
       if ("ResizeObserver" in window) new ResizeObserver(() => this.resize()).observe(root);
       else window.addEventListener("resize", () => this.resize());
       this.detect();
@@ -3241,8 +3219,8 @@ gl_FragColor=acc;
 
     resize() {
       this.sky.resize();
-      this.clouds.resize();
-      this.precip.resize();
+      if (this.clouds) this.clouds.resize();
+      if (this.precip) this.precip.resize();
       if (this.mode === "observatory") this.applyHorizon();
       else this.mapSkyline();
     }
@@ -3269,7 +3247,7 @@ gl_FragColor=acc;
       }
       const src = this.img.currentSrc || this.img.src;
       if (!src) return;
-      const job = await KIT.detectSkyline(src.replace(/\/(960|1280)px-/, "/330px-"));
+      const job = await KIT.detectSkyline(src.replace(/\/(960|1280)px-/, "/640px-"));
       this.job = job;
       this.mapSkyline();
       this.apply(true);
@@ -3287,7 +3265,7 @@ gl_FragColor=acc;
         const pos = (getComputedStyle(this.img).objectPosition || "50% 50%").split(" ").map((v) => (v.endsWith("%") ? parseFloat(v) / 100 : 0.5));
         const offX = (iw * s - W) * pos[0];
         const offY = (ih * s - Hh) * (pos[1] === undefined ? 0.5 : pos[1]);
-        const n = 64;
+        const n = 160;
         const vals = [];
         for (let i = 0; i < n; i += 1) {
           const ix = ((i / (n - 1)) * W + offX) / (iw * s);
@@ -3300,14 +3278,17 @@ gl_FragColor=acc;
         this.screenSky = vals;
         this.noSky = Math.max(...vals) < 0.05;
         this.horizon = KIT.clamp(Math.max(...vals) + 0.04, 0.2, 0.95);
-        this.clouds.setSkyline(this.noSky ? null : vals);
+        this.sky.horizon = this.horizon;
+        this.sky.layout();
+        if (!this.noSky) this.sky.fitHeading(vals);
+        if (this.clouds) this.clouds.setSkyline(this.noSky ? null : vals);
       } else if (job && job.none) {
         this.noSky = true;
-        this.clouds.setSkyline(null);
+        if (this.clouds) this.clouds.setSkyline(null);
       } else {
         this.noSky = false;
-        this.horizon = this.mode === "observatory" ? 0.82 : this.mode === "hero" ? 0.5 : 0.42;
-        this.clouds.setSkyline(null);
+        this.horizon = this.mode === "observatory" ? 0.8 : this.mode === "hero" ? 0.5 : 0.42;
+        if (this.clouds) this.clouds.setSkyline(null);
       }
       this.applyHorizon();
     }
@@ -3315,26 +3296,39 @@ gl_FragColor=acc;
     maskStars() {
       const sky = this.sky;
       const ctx = sky.ctx;
-      ctx.save();
-      ctx.setTransform(sky.dpr, 0, 0, sky.dpr, 0, 0);
-      ctx.globalCompositeOperation = "destination-in";
-      if (this.screenSky) {
-        const v = this.screenSky;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        v.forEach((y, i) => ctx.lineTo((i / (v.length - 1)) * sky.w, Math.max(0, y * sky.h - 4)));
-        ctx.lineTo(sky.w, 0);
-        ctx.closePath();
-        ctx.fillStyle = "#000";
-        ctx.fill();
-      } else {
-        const g = ctx.createLinearGradient(0, 0, 0, sky.h);
-        g.addColorStop(0, "#000");
-        g.addColorStop(Math.max(0.05, this.horizon - 0.18), "#000");
-        g.addColorStop(this.horizon, "rgba(0,0,0,0)");
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, sky.w, sky.h);
+      const key = `${sky.w}|${sky.h}|${this.horizon}|${this.screenSky ? this.screenSky.join(",") : ""}`;
+      if (key !== this.maskKey) {
+        this.maskKey = key;
+        const m = this.mask || (this.mask = document.createElement("canvas"));
+        const k = 0.5;
+        m.width = Math.max(2, Math.round(sky.w * k));
+        m.height = Math.max(2, Math.round(sky.h * k));
+        const g = m.getContext("2d");
+        g.setTransform(k, 0, 0, k, 0, 0);
+        g.clearRect(0, 0, sky.w, sky.h);
+        if (this.screenSky) {
+          const v = this.screenSky;
+          g.beginPath();
+          g.moveTo(0, 0);
+          v.forEach((y, i) => g.lineTo((i / (v.length - 1)) * sky.w, Math.max(0, y * sky.h - 1)));
+          g.lineTo(sky.w, 0);
+          g.closePath();
+          g.fillStyle = "#000";
+          g.fill();
+        } else {
+          const gr = g.createLinearGradient(0, 0, 0, sky.h);
+          gr.addColorStop(0, "#000");
+          gr.addColorStop(Math.max(0.05, this.horizon - 0.18), "#000");
+          gr.addColorStop(this.horizon, "rgba(0,0,0,0)");
+          g.fillStyle = gr;
+          g.fillRect(0, 0, sky.w, sky.h);
+        }
       }
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalCompositeOperation = "destination-in";
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(this.mask, 0, 0, sky.canvas.width, sky.canvas.height);
       ctx.restore();
     }
 
@@ -3361,7 +3355,9 @@ gl_FragColor=acc;
     }
 
     setPhase(phase) {
-      this.override = phase && phase !== "auto" ? phase : null;
+      this.override = phase === "night" ? "night" : null;
+      this.sky.showTonight(Boolean(this.override));
+      if (this.mode !== "observatory") this.sky.fitHeading(this.screenSky);
       this.apply(true);
       Loop.kick();
     }
@@ -3385,13 +3381,16 @@ gl_FragColor=acc;
         this.root.dataset.phase = phase;
         if (this.onPhase) this.onPhase(phase);
       }
-      this.sky.forceNight = this.override === "night";
-      this.sky.forceDay = Boolean(this.override && this.override !== "night");
       const wx = this.conditions();
       const kind = condition(wx);
       this.root.dataset.wx = kind;
-      const sunAlt = this.override ? { night: -24, dawn: 2, sunset: 2, day: 48 }[this.override] : st.sunAlt;
-      const sunAz = this.override ? { night: 0, dawn: 105, sunset: 255, day: 180 }[this.override] : st.sunAz;
+      if (!this.clouds) {
+        this.lastApply = performance.now();
+        if (force) Loop.kick();
+        return;
+      }
+      const sunAlt = st.sunAlt;
+      const sunAz = st.sunAz;
       const dayK = KIT.clamp((sunAlt + 5) / 17, 0, 1);
       const gold = KIT.clamp(1 - Math.abs(sunAlt - 3) / 9, 0, 1);
       const moon = st.moonLight || 0;
@@ -3442,14 +3441,16 @@ gl_FragColor=acc;
     }
 
     frame(time) {
+      if (time - this.lastFrame < 33) return;
+      this.lastFrame = time;
       if (time - this.lastApply > 1500) this.apply();
       if (!this.noSky) {
         const st = this.sky.draw(time);
-        if (this.mode !== "observatory" && st && st.dark >= 0.03) this.maskStars();
-        this.sky.cloudCover = this.clouds.params.cover[0];
+        if (this.mode !== "observatory" && st && st.dark >= 0.01) this.maskStars();
       } else if (this.sky.state) {
         this.sky.ctx.clearRect(0, 0, this.sky.canvas.width, this.sky.canvas.height);
       }
+      if (!this.clouds) return;
       this.clouds.params.flash = this.precip.flash * 0.6;
       if (this.clouds.active() || this.clouds.wasActive) {
         this.clouds.render(time);
@@ -3524,7 +3525,10 @@ gl_FragColor=acc;
       .then((Lf) => {
         el.classList.add("map-live");
         const map = Lf.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
-        Lf.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 18, attribution: "&copy; OpenStreetMap &copy; CARTO" }).addTo(map);
+        map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+        Lf.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Tiles &copy; Esri" }).addTo(map);
+        const near = () => el.classList.toggle("map-near", map.getZoom() >= 14);
+        map.on("zoomend", near);
         const markers = {};
         places.forEach((p) => {
           const icon = Lf.divIcon({ className: "lpin-wrap", html: `<span class="lpin" style="--c:${COLORS[p.region]}"><i></i><b>${esc(L(p.name))}</b></span>`, iconSize: [16, 16], iconAnchor: [8, 8] });
@@ -3555,6 +3559,7 @@ gl_FragColor=acc;
             const node = m.getElement();
             if (node) node.classList.toggle("is-dim", !ids.has(pid));
           });
+        near();
         if (api.pending) api.select(api.pending);
         setTimeout(() => map.invalidateSize(), 300);
       })
@@ -3733,61 +3738,42 @@ gl_FragColor=acc;
     const phaseEl = $("[data-sky-phase]", panel);
     const names = { dawn: t("phase_dawn"), day: t("phase_day"), sunset: t("phase_sunset"), night: t("phase_night") };
     const tick = () => {
-      if (timeEl) timeEl.textContent = clockFmt.format(new Date());
-      if (labelEl) labelEl.textContent = t("sky_time_in", { name: getName() });
+      if (timeEl) timeEl.textContent = clockFmt.format(new Date(scene.sky.simNow()));
+      if (labelEl) labelEl.textContent = t(scene.override ? "sky_tonight_in" : "sky_time_in", { name: getName() });
     };
     tick();
     setInterval(tick, 15000);
-    const phaseButtons = $$("[data-phase-btn]", panel);
-    let mode = "auto";
     const showPhase = (phase) => {
-      if (!phaseEl) return;
-      phaseEl.textContent = mode === "auto" ? names[phase] : t("phase_preview", { p: names[phase] });
+      if (phaseEl) phaseEl.textContent = names[phase] || "";
     };
     scene.onPhase = showPhase;
+    const phaseButtons = $$("[data-phase-btn]", panel);
     phaseButtons.forEach((b) =>
       b.addEventListener("click", () => {
-        mode = b.dataset.phaseBtn;
         phaseButtons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-        scene.setPhase(mode);
+        scene.setPhase(b.dataset.phaseBtn);
+        tick();
         showPhase(scene.root.dataset.phase);
       })
     );
-    const wxButtons = $$("[data-wx-btn]", panel);
-    wxButtons.forEach((b) =>
-      b.addEventListener("click", () => {
-        wxButtons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-        scene.setPreset(b.dataset.wxBtn);
-      })
-    );
-    const tryBtn = $("[data-wx-toggle]", panel);
-    if (tryBtn)
-      tryBtn.addEventListener("click", () => {
-        const box = $(".wx-try", panel);
-        const open = box.hidden;
-        box.hidden = !open;
-        tryBtn.setAttribute("aria-expanded", String(open));
-      });
-    scene.onWeather = (wx, cond) => {
+    scene.onWeather = (wx) => {
       const set = (sel, v) => {
         const el = $(sel, panel);
         if (el) el.textContent = v;
       };
-      if (!wx && !cond) {
+      if (!wx) {
         set("[data-w-desc]", t("wx_failed"));
-        ["[data-w-temp]", "[data-w-wind]", "[data-w-sun]"].forEach((s) => set(s, "—"));
+        ["[data-w-temp]", "[data-w-sun]"].forEach((x) => set(x, "—"));
         return;
       }
-      const c = cond || wx;
-      set("[data-w-temp]", wx ? `${Math.round(wx.temp)}°` : "—");
-      set("[data-w-desc]", wxLabel(c));
-      set("[data-w-wind]", wx ? t("w_kmh", { n: Math.round(wx.wind) }) : "—");
-      if (wx && wx.daily) set("[data-w-sun]", t("w_and", { a: shortTime(wx.daily.sunrise[0]), b: shortTime(wx.daily.sunset[0]) }));
+      set("[data-w-temp]", `${Math.round(wx.temp)}°`);
+      set("[data-w-desc]", wxLabel(wx));
+      if (wx.daily) set("[data-w-sun]", t("w_and", { a: shortTime(wx.daily.sunrise[0]), b: shortTime(wx.daily.sunset[0]) }));
     };
     showPhase(scene.root.dataset.phase || "day");
   }
 
-  const skyPanelHTML = (opts = {}) => `
+  const skyPanelHTML = () => `
     <div class="sky-head">
       <div><span class="sky-label" data-sky-label></span><strong class="sky-time" data-sky-time>--:--</strong></div>
       <span class="sky-phase" data-sky-phase></span>
@@ -3795,16 +3781,9 @@ gl_FragColor=acc;
     <dl class="weather">
       <div><dt>${esc(t("w_temp"))}</dt><dd data-w-temp>--</dd></div>
       <div><dt>${esc(t("w_desc"))}</dt><dd data-w-desc>${esc(t("loading"))}</dd></div>
-      <div><dt>${esc(t("w_wind"))}</dt><dd data-w-wind>--</dd></div>
-      <div><dt>${esc(t("w_sun"))}</dt><dd data-w-sun>--</dd></div>
+      <div class="w-wide"><dt>${esc(t("w_sun"))}</dt><dd data-w-sun>--</dd></div>
     </dl>
-    ${opts.phases === false ? "" : `<div class="phase-switch" role="group" aria-label="${esc(t("phase_group"))}">${["auto", "dawn", "day", "sunset", "night"].map((p) => `<button type="button" data-phase-btn="${p}" aria-pressed="${p === "auto"}">${esc(t(`phase_${p}`))}</button>`).join("")}</div>`}
-    <button type="button" class="wx-toggle" data-wx-toggle aria-expanded="false">${esc(t("wx_try"))}</button>
-    <div class="wx-try" hidden>
-      <p>${esc(t("wx_try_hint"))}</p>
-      <div class="wx-chips">${["live", "few", "scattered", "overcast", "rain", "storm", "fog", "dust", "snow"].map((k) => `<button type="button" data-wx-btn="${k}" aria-pressed="${k === "live"}">${esc(k === "live" ? t("wx_real") : t(`wx_${k}`))}</button>`).join("")}</div>
-    </div>
-    <p class="sky-note" data-sky-note></p>`;
+    <div class="phase-switch" role="group" aria-label="${esc(t("phase_group"))}">${["auto", "night"].map((p) => `<button type="button" data-phase-btn="${p}" aria-pressed="${p === "auto"}">${esc(t(p === "auto" ? "phase_auto" : "phase_tonight"))}</button>`).join("")}</div>`;
 
   // #home.js
   function initHome() {
@@ -3823,7 +3802,6 @@ gl_FragColor=acc;
       if (img.getAttribute("src") !== imgUrl(key, 1280)) img.src = imgUrl(key, 1280);
       const p = byId[HERO_PLACE[r.id]];
       if (caption) caption.innerHTML = `<span class="cap-dot" style="--c:${COLORS[r.id]}"></span>${esc(p ? `${L(p.name)}، ${L(r.name)}`.replace("، ", isEn ? ", " : "، ") : L(r.name))}`;
-      $(".sky-note", panel).textContent = t("sky_note", { name: L(r.name) });
     };
     setImage(region);
     const scene = new LiveScene(media, { lat: region.lat, lon: region.lon, region: region.id, mode: "hero" });
@@ -3850,22 +3828,6 @@ gl_FragColor=acc;
         }, reduceMotion ? 0 : 380);
       })
     );
-    if (!reduceMotion) {
-      let ticking = false;
-      window.addEventListener(
-        "scroll",
-        () => {
-          if (ticking) return;
-          ticking = true;
-          requestAnimationFrame(() => {
-            media.style.transform = `translate3d(0, ${Math.min(window.scrollY, window.innerHeight) * 0.3}px, 0)`;
-            ticking = false;
-          });
-        },
-        { passive: true }
-      );
-    }
-
     const grid = $("#regions-grid");
     if (grid) {
       grid.innerHTML = REGIONS.map((r, i) => {
@@ -3975,40 +3937,14 @@ gl_FragColor=acc;
         <div class="wrap">
           <div class="obs-head">
             <h2 id="obs-title">${esc(t("obs_title", { name }))}</h2>
-            <p class="section-lead">${esc(t("obs_lead", { name }))}</p>
+            <p class="obs-when" data-obs-when></p>
           </div>
-          <div class="obs-grid">
-            <div class="obs-stage" id="obs-stage">
-              <div class="obs-tip" hidden></div>
-              <div class="obs-day" hidden>${esc(t("obs_daytime"))}</div>
-              <div class="obs-tools">
-                <button type="button" class="obs-btn" data-obs="left" aria-label="${esc(t("obs_turn_left"))}">‹</button>
-                <span class="obs-facing" data-obs-facing></span>
-                <button type="button" class="obs-btn" data-obs="right" aria-label="${esc(t("obs_turn_right"))}">›</button>
-                <button type="button" class="obs-btn" data-obs="zin" aria-label="${esc(t("obs_zoom_in"))}">+</button>
-                <button type="button" class="obs-btn" data-obs="zout" aria-label="${esc(t("obs_zoom_out"))}">−</button>
-              </div>
+          <div class="obs-stage" id="obs-stage">
+            <div class="obs-tools">
+              <button type="button" class="obs-btn" data-obs="left" aria-label="${esc(t("obs_turn_left"))}">‹</button>
+              <span class="obs-facing" data-obs-facing></span>
+              <button type="button" class="obs-btn" data-obs="right" aria-label="${esc(t("obs_turn_right"))}">›</button>
             </div>
-            <aside class="obs-panel">
-              <dl class="obs-info">
-                <div><dt>${esc(t("obs_sun"))}</dt><dd data-obs-sun>--</dd></div>
-                <div><dt>${esc(t("obs_moon"))}</dt><dd data-obs-moon>--</dd></div>
-                <div><dt>${esc(t("obs_planets"))}</dt><dd data-obs-planets>--</dd></div>
-                <div><dt>${esc(t("obs_mw"))}</dt><dd data-obs-mw>--</dd></div>
-                <div><dt>${esc(t("obs_clouds"))}</dt><dd data-obs-clouds>--</dd></div>
-              </dl>
-              <p class="obs-time" data-obs-time></p>
-              <div class="obs-controls">
-                <span class="obs-label">${esc(t("obs_speed"))}</span>
-                <div class="chips obs-speed" role="group" aria-label="${esc(t("obs_speed"))}">
-                  ${[[1, t("obs_now")], [60, "×60"], [600, "×600"], [3600, "×3600"]].map(([k, label]) => `<button type="button" class="chip" data-speed="${k}" aria-pressed="${k === 1}">${esc(label)}</button>`).join("")}
-                </div>
-                <label class="switch"><input type="checkbox" data-obs-lines checked><span>${esc(t("obs_lines"))}</span></label>
-                <label class="switch"><input type="checkbox" data-obs-labels checked><span>${esc(t("obs_labels"))}</span></label>
-                <label class="switch"><input type="checkbox" data-obs-night><span>${esc(t("obs_night"))}</span></label>
-                <button type="button" class="btn btn-ghost btn-sm" data-obs="center">${esc(t("obs_center"))}</button>
-              </div>
-            </aside>
           </div>
         </div>
       </section>
@@ -4054,7 +3990,6 @@ gl_FragColor=acc;
     const heroMedia = $(".rhero-media", root);
     const heroImg = $("img", heroMedia);
     const panel = $(".sky-panel", root);
-    $("[data-sky-note]", panel).textContent = t("sky_note", { name });
     const startScene = () => {
       const scene = new LiveScene(heroMedia, { lat: r.lat, lon: r.lon, region: r.id, mode: "hero" });
       skyPanel(panel, scene, () => name);
@@ -4077,126 +4012,55 @@ gl_FragColor=acc;
     if (!stage) return;
     const scene = new LiveScene(stage, { lat: r.lat, lon: r.lon, region: r.id, mode: "observatory" });
     const sky = scene.sky;
-    const panel = $(".obs-panel");
-    const tip = $(".obs-tip", stage);
-    const dayNote = $(".obs-day", stage);
-    const gc = KIT.Astro.precess(17.761, -29.0078, KIT.Astro.jd(Date.now()));
-    const set = (sel, v) => {
-      const el = $(sel, panel) || $(sel, stage);
-      if (el) el.textContent = v;
+    const when = $("[data-obs-when]");
+    const facing = $("[data-obs-facing]", stage);
+    const fmt = new Intl.DateTimeFormat(locale, { timeZone: "Asia/Riyadh", hour: "numeric", minute: "2-digit", hour12: true });
+    let tonight = null;
+    const sync = () => {
+      const A = KIT.Astro;
+      const jd = A.jd(Date.now());
+      const b = A.bodies(jd);
+      const [alt] = A.horizontal(b.sun.ra, b.sun.dec, A.lst(jd, r.lon), r.lat);
+      const want = alt > -12;
+      if (want !== tonight) {
+        tonight = want;
+        sky.showTonight(want);
+        Loop.kick();
+      }
     };
-    const moonPhase = (m) => {
-      if (m.illum < 0.03) return t("moon_new");
-      if (m.illum > 0.97) return t("moon_full");
-      if (m.illum > 0.45 && m.illum < 0.55) return t(m.waxing ? "moon_first" : "moon_last");
-      if (m.illum <= 0.45) return t(m.waxing ? "moon_wax_cres" : "moon_wan_cres");
-      return t(m.waxing ? "moon_wax_gib" : "moon_wan_gib");
-    };
-    const simFmt = new Intl.DateTimeFormat(locale, { timeZone: "Asia/Riyadh", weekday: "short", hour: "numeric", minute: "2-digit", hour12: true });
+    sync();
+    setInterval(sync, 60000);
     let last = 0;
     sky.onState = (st) => {
       const now = performance.now();
-      if (now - last < 500) return;
+      if (now - last < 1000) return;
       last = now;
-      const sa = Math.round(st.sunAlt);
-      set("[data-obs-sun]", sa < 0 ? t("obs_sun_below", { d: Math.abs(sa) }) : t("obs_sun_above", { d: sa }));
-      set("[data-obs-moon]", `${moonPhase(st.moon)} · ${t("obs_moon_lit", { p: Math.round(st.moon.illum * 100) })}${st.moon.alt > 0 ? ` · ${bearing(st.moon.az)}` : ` · ${t("obs_moon_below")}`}`);
-      const vis = st.planets.filter((p) => p.alt > 1).map((p) => `${t(`planet_${p.key}`)} (${bearing(p.az)})`);
-      set("[data-obs-planets]", vis.length ? vis.join(isEn ? ", " : "، ") : t("obs_none"));
-      const [ga] = KIT.Astro.horizontal(gc[0], gc[1], st.lst, r.lat);
-      set("[data-obs-mw]", t(ga > 0 ? "obs_mw_up" : "obs_mw_down"));
-      const c = scene.conditions();
-      set("[data-obs-clouds]", c ? `${wxLabel(c)} · ${Math.round((c.cover || 0) * 100)}%` : "—");
-      set("[data-obs-time]", t("obs_sim_time", { t: simFmt.format(new Date(st.now)) }));
-      set("[data-obs-facing]", t("obs_dir", { d: bearing(sky.heading) }));
-      dayNote.hidden = st.dark > 0.05;
+      if (when) when.textContent = t(tonight ? "obs_tonight_at" : "obs_now_at", { t: fmt.format(new Date(st.now)) });
+      if (facing) facing.textContent = t("obs_dir", { d: bearing(sky.heading) });
     };
-    sky.lines = true;
-    sky.labels = true;
-    const speedBtns = $$("[data-speed]", panel);
-    speedBtns.forEach((b) =>
-      b.addEventListener("click", () => {
-        const k = Number(b.dataset.speed);
-        speedBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-        if (k === 1) sky.resetTime();
-        else sky.setSpeed(k);
-        Loop.kick();
-      })
-    );
-    $("[data-obs-lines]", panel).addEventListener("change", (e) => (sky.lines = e.target.checked));
-    $("[data-obs-labels]", panel).addEventListener("change", (e) => (sky.labels = e.target.checked));
-    $("[data-obs-night]", panel).addEventListener("change", (e) => {
-      sky.simNight = e.target.checked;
-      sky.mwKey = "";
-    });
-    document.addEventListener("click", (e) => {
+    stage.addEventListener("click", (e) => {
       const b = e.target.closest("[data-obs]");
       if (!b) return;
-      const a = b.dataset.obs;
-      if (a === "left") sky.setHeading(sky.heading - 30);
-      if (a === "right") sky.setHeading(sky.heading + 30);
-      if (a === "zin") sky.zoom(1.25);
-      if (a === "zout") sky.zoom(0.8);
-      if (a === "center") sky.autoHeading();
+      sky.setHeading(sky.heading + (b.dataset.obs === "left" ? -30 : 30));
+      last = 0;
       Loop.kick();
     });
     let drag = null;
     stage.addEventListener("pointerdown", (e) => {
       if (e.target.closest(".obs-tools")) return;
-      drag = { x: e.clientX, h: sky.heading, moved: false };
+      drag = { x: e.clientX, h: sky.heading };
     });
     window.addEventListener("pointermove", (e) => {
-      if (drag) {
-        const dx = e.clientX - drag.x;
-        if (Math.abs(dx) > 4) drag.moved = true;
-        if (drag.moved) {
-          sky.setHeading(drag.h - (dx / sky.scale) * (180 / Math.PI));
-          tip.hidden = true;
-        }
-      }
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (Math.abs(dx) < 3) return;
+      sky.setHeading(drag.h - (dx / sky.scale) * (180 / Math.PI));
+      last = 0;
+      Loop.kick();
     });
-    window.addEventListener("pointerup", (e) => {
-      if (drag && !drag.moved) showTip(e);
-      drag = null;
-    });
-    stage.addEventListener("pointermove", (e) => {
-      if (!drag && e.pointerType === "mouse") showTip(e);
-    });
-    stage.addEventListener("pointerleave", () => (tip.hidden = true));
-    const showTip = (e) => {
-      const rect = stage.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const hit = sky.pick(x, y);
-      if (!hit) {
-        tip.hidden = true;
-        return;
-      }
-      let title = "";
-      let type = "";
-      let extra = "";
-      if (hit.type === "star") {
-        const s = hit.obj;
-        title = s.name ? L(s.name) : "";
-        type = t("obs_type_star");
-        const con = KIT.buildCatalog().constellations.find((c) => c.id === s.con);
-        if (con) extra = t("obs_in", { c: L(con.name) });
-        if (!title) title = con ? L(con.name) : type;
-      } else if (hit.type === "planet") {
-        title = t(`planet_${hit.obj.key}`);
-        type = t("obs_type_planet");
-      } else if (hit.type === "moon") {
-        title = t("moon");
-        type = `${moonPhase(hit.obj)} · ${t("obs_moon_lit", { p: Math.round(hit.obj.illum * 100) })}`;
-      } else {
-        title = L(hit.obj.name);
-        type = t("obs_type_dso");
-      }
-      tip.innerHTML = `<b>${esc(title)}</b><span>${esc(type)}${extra ? ` · ${esc(extra)}` : ""}</span><span>${esc(t("obs_pos", { a: Math.round(hit.alt), z: bearing(hit.az) }))}${hit.type !== "moon" ? ` · ${esc(t("obs_mag", { m: num(hit.mag, 1) }))}` : ""}</span>`;
-      tip.hidden = false;
-      tip.style.left = `${Math.min(Math.max(hit.x, 90), rect.width - 90)}px`;
-      tip.style.top = `${Math.max(hit.y - 14, 60)}px`;
-    };
+    const end = () => (drag = null);
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
   }
 
   function initMedia() {
@@ -4844,34 +4708,20 @@ gl_FragColor=acc;
   function initContact() {
     const form = $("#contact-form");
     if (form) {
-      const fields = { name: $("#c-name"), email: $("#c-email"), message: $("#c-message") };
-      const count = $("#c-count");
-      const userBox = $("#c-user");
+      const field = $("#c-message");
+      const errEl = $("#c-message-error");
       const sentBox = $("#sent-box");
       const sentList = $("#sent-list");
-      const rules = {
-        name: (v) => (Auth.user ? "" : v.trim().length < 2 ? t("err_name") : ""),
-        email: (v) => {
-          if (!v.trim()) return Auth.user ? "" : t("err_email_empty");
-          return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : t("err_email_bad");
-        },
-        message: (v) => (v.trim().length < 10 ? t("err_message") : "")
-      };
-      const check = (key) => {
-        const input = fields[key];
-        const msg = rules[key](input.value);
-        $(`#${input.id}-error`).textContent = msg;
-        input.closest(".field").classList.toggle("is-invalid", Boolean(msg));
-        input.setAttribute("aria-invalid", String(Boolean(msg)));
+      const check = () => {
+        const msg = field.value.trim().length < 2 ? t("err_message") : "";
+        errEl.textContent = msg;
+        field.closest(".field").classList.toggle("is-invalid", Boolean(msg));
+        field.setAttribute("aria-invalid", String(Boolean(msg)));
         return !msg;
       };
-      Object.keys(fields).forEach((key) => {
-        fields[key].addEventListener("blur", () => fields[key].value && check(key));
-        fields[key].addEventListener("input", () => {
-          if (fields[key].closest(".field").classList.contains("is-invalid")) check(key);
-        });
+      field.addEventListener("input", () => {
+        if (field.closest(".field").classList.contains("is-invalid")) check();
       });
-      fields.message.addEventListener("input", () => (count.textContent = `${fields.message.value.length} / 1000`));
       const renderSent = async () => {
         if (!Auth.user) {
           sentBox.hidden = true;
@@ -4884,37 +4734,28 @@ gl_FragColor=acc;
         sentBox.hidden = !msgs.length;
         sentList.innerHTML = msgs.map((m) => messageItem(m)).join("");
       };
-      Auth.on((u) => {
-        const nameField = fields.name.closest(".field");
-        nameField.hidden = Boolean(u);
-        $("label[for=c-email]").textContent = t(u ? "f_email_opt" : "f_email");
-        userBox.innerHTML = u ? t("f_as_user", { u: esc(u.username) }) : t("f_guest");
-        renderSent();
-      });
-      API.mode().then((m) => ($("#c-db").textContent = t(m === "server" ? "f_db_server" : "f_db_local")));
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const keys = Object.keys(fields);
-        const results = keys.map(check);
-        if (results.includes(false)) {
-          fields[keys[results.indexOf(false)]].focus();
-          toast(t("t_check_fields"));
-          return;
-        }
+      Auth.on(() => renderSent());
+      const send = async () => {
         const btn = $("button[type=submit]", form);
         btn.disabled = true;
         try {
-          const sender = Auth.user ? Auth.user.displayName : fields.name.value.trim();
-          await API.call("POST", "messages", { name: fields.name.value.trim(), email: fields.email.value.trim(), topic: $("#c-topic").selectedOptions[0].textContent, message: fields.message.value.trim() });
+          await API.call("POST", "messages", { topic: $("#c-topic").selectedOptions[0].textContent, message: field.value.trim() });
           form.reset();
-          count.textContent = "0 / 1000";
-          toast(t("t_sent", { name: sender }));
+          toast(t("t_sent", { name: Auth.user.displayName }));
           renderSent();
         } catch (ex) {
           toast(errorText(ex));
         } finally {
           btn.disabled = false;
         }
+      };
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!check()) {
+          field.focus();
+          return;
+        }
+        requireLogin(() => send());
       });
     }
     const city = $("#city");

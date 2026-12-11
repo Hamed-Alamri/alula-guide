@@ -38,7 +38,6 @@ STATIC_TYPES = {
     ".webmanifest": "application/manifest+json",
 }
 USERNAME_RE = re.compile(r"^[A-Za-z0-9_.\-؀-ۿ]{3,24}$")
-EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]{2,}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 PLACE_RE = re.compile(r"^[a-z0-9_-]{2,32}$")
 
@@ -443,10 +442,13 @@ class Handler(BaseHTTPRequestHandler):
             raise ApiError(HTTPStatus.CONFLICT, "username_taken")
         digest, salt = hash_password(password)
         first = db.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0
-        cur = db.execute(
-            "INSERT INTO users (username, display_name, pass_hash, salt, is_admin, created) VALUES (?, ?, ?, ?, ?, ?)",
-            (username, display, digest, salt, 1 if first else 0, now_ms()),
-        )
+        try:
+            cur = db.execute(
+                "INSERT INTO users (username, display_name, pass_hash, salt, is_admin, created) VALUES (?, ?, ?, ?, ?, ?)",
+                (username, display, digest, salt, 1 if first else 0, now_ms()),
+            )
+        except sqlite3.IntegrityError:
+            raise ApiError(HTTPStatus.CONFLICT, "username_taken")
         user = db.execute("SELECT * FROM users WHERE id = ?", (cur.lastrowid,)).fetchone()
         cookie = self.start_session(db, user["id"])
         return HTTPStatus.CREATED, {"user": user_json(user)}, [cookie]
@@ -540,29 +542,17 @@ class Handler(BaseHTTPRequestHandler):
             rows = db.execute("SELECT * FROM messages WHERE user_id = ? ORDER BY created DESC", (user["id"],)).fetchall()
             return HTTPStatus.OK, {"messages": [message_json(r) for r in rows]}, None
         if method == "POST":
+            if not user:
+                raise ApiError(HTTPStatus.UNAUTHORIZED, "login_required")
             if not message_limiter.allow(self.client_ip()):
                 raise ApiError(HTTPStatus.TOO_MANY_REQUESTS, "slow_down")
             text = clean_text(body.get("message"), 1000)
             topic = clean_text(body.get("topic"), 60) or "-"
-            if len(text) < 10:
+            if len(text) < 2:
                 raise ApiError(HTTPStatus.BAD_REQUEST, "bad_message")
-            if user:
-                name = user["display_name"]
-                email = clean_text(body.get("email"), 120)
-                username = user["username"]
-            else:
-                name = clean_text(body.get("name"), 60)
-                email = clean_text(body.get("email"), 120)
-                username = ""
-                if len(name) < 2:
-                    raise ApiError(HTTPStatus.BAD_REQUEST, "bad_name")
-                if not EMAIL_RE.match(email):
-                    raise ApiError(HTTPStatus.BAD_REQUEST, "bad_email")
-            if email and not EMAIL_RE.match(email):
-                raise ApiError(HTTPStatus.BAD_REQUEST, "bad_email")
             cur = db.execute(
                 "INSERT INTO messages (user_id, username, name, email, topic, message, created) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                (user["id"] if user else None, username, name, email, topic, text, now_ms()),
+                (user["id"], user["username"], user["display_name"], "", topic, text, now_ms()),
             )
             row = db.execute("SELECT * FROM messages WHERE id = ?", (cur.lastrowid,)).fetchone()
             return HTTPStatus.CREATED, {"message": message_json(row)}, None
