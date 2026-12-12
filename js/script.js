@@ -42,7 +42,13 @@
     hailHero: { file: "View_from_A'arif_Fort_(51207881939).jpg", h: "7d", by: "Chad Nagle" },
     jubbah: { file: "Petroglyphs,_Jubbah_rock_art_site,_Saudi_Arabia_(1).jpg", h: "49", by: "Wikimedia Commons" },
     nayif: { file: "Example_of_ancient_Arabian_rock_art,_al-Nayif_Old_Palace_Museum,_Jubbah_(1).jpg", h: "f8", by: "Wikimedia Commons" },
-    aarif: { file: "قلعة_عيرف.jpg", h: "d4", by: "هيئة التراث" }
+    aarif: { file: "قلعة_عيرف.jpg", h: "d4", by: "هيئة التراث" },
+    fawSite: { file: "موقع_الفاو_الأثري.jpg", h: "0f", by: "هيئة التراث" },
+    najranHero: { file: "1قصر_الامارة_نجران.jpg", h: "3c", by: "هيئة التراث" },
+    emara: { file: "Najran_Fort,_Saudi_Arabia.jpg", h: "1e", by: "Irshadpp" },
+    ukhdood: { file: "Ancient_site_of_al-Ukhdud,_Najran,_Saudi_Arabia_(63).jpg", h: "c5", by: "Richard Mortel" },
+    hima: { file: "Ancient_petroglyphs_at_Hima_Cultural_Area,_near_Najran,_Saudi_Arabia_(41).jpg", h: "77", by: "Richard Mortel" },
+    uruq: { file: "Rub_al_khali_sunset_Nov_2007.jpg", h: "5c", by: "Javierblas" }
   };
 
   const REGIONS = [
@@ -325,12 +331,57 @@
       climate: { hi: [17, 20, 25, 30, 35, 39, 40, 41, 38, 32, 24, 19], lo: [4, 6, 10, 15, 20, 23, 24, 24, 21, 16, 9, 5] },
       facts: [
         { v: 2015, year: true, label: ["إدراج الفن الصخري في حائل في قائمة اليونسكو", "Hail rock art joins the UNESCO list"] },
-        { v: 90, prefix: "~", label: ["كم تقريبًا من حائل إلى جبة", "km, roughly, from Ha'il to Jubbah"] }
+        { v: 100, prefix: "~", label: ["كم تقريبًا من حائل إلى جبة", "km, roughly, from Ha'il to Jubbah"] }
       ],
       tips: [
         ["خصص نصف يوم لجبة، فالطريق إليها طويل.", "Set aside half a day for Jubbah, as the drive is long."],
         ["لا تلمس النقوش الصخرية؛ فالزيوت تتلفها مع الوقت.", "Do not touch the rock art; skin oils damage it over time."],
         ["أعلى قلعة أعيرف إطلالة جميلة على المدينة عند الغروب.", "The top of A'arif Fort gives a fine view over the city at sunset."]
+      ]
+    },
+    {
+      id: "najran", film: { id: "sHHiBgc8pQU", poster: "ukhdood", title: ["قرية الأخدود الأثرية", "Al-Ukhdood archaeological village"], text: ["تقرير من هيئة الإذاعة والتلفزيون عن موقع الأخدود وتاريخه الممتد لأكثر من ألفي عام.", "A Saudi Broadcasting Authority report on Al-Ukhdood and its history of more than two thousand years."] },
+      theme: "najran",
+      name: ["نجران", "Najran"],
+      province: ["منطقة نجران", "Najran Province"],
+      lat: 17.4917,
+      lon: 44.1322,
+      zoom: 9,
+      hero: "najranHero",
+      card: "ukhdood",
+      tagline: ["قصور الطين ونقوش سبعة آلاف عام", "Mud palaces and 7,000 years of rock art"],
+      lead: [
+        "واحة على وادي نجران تحرسها قصور الطين متعددة الطوابق، وحولها أطلال الأخدود ونقوش حمى، وإلى الشمال الشرقي رمال الربع الخالي.",
+        "An oasis on Wadi Najran guarded by multi-storey mud palaces, with the ruins of Al-Ukhdood and the rock art of Hima around it, and the sands of the Empty Quarter to the north-east."
+      ],
+      intro: [
+        [
+          "كانت نجران محطة رئيسة على طريق البخور بين جنوب الجزيرة العربية وشمالها، وفي موقع الأخدود تقوم أطلال مدينتها القديمة التي يرتبط اسمها بقصة أصحاب الأخدود في سورة البروج.",
+          "Najran was a major stop on the Incense Road between southern and northern Arabia. At Al-Ukhdood stand the ruins of its ancient city, whose name is tied to the story of the People of the Ditch in Surat Al-Buruj."
+        ],
+        [
+          "وإلى الشمال تمتد منطقة حمى الثقافية بآبارها التي يزيد عمرها على 3,000 عام، وعلى صخورها رسوم ونقوش تركتها القوافل عبر آلاف السنين، وأدرجتها اليونسكو في قائمة التراث العالمي عام 2021.",
+          "To the north lies the Hima Cultural Area, whose wells are more than 3,000 years old and whose rocks carry art and inscriptions left by caravans over thousands of years. UNESCO inscribed it on the World Heritage List in 2021."
+        ]
+      ],
+      season: ["من أكتوبر إلى أبريل", "October to April"],
+      climate: { hi: [26, 29, 32, 34, 36, 37, 38, 37, 37, 33, 29, 26], lo: [9, 12, 16, 19, 21, 24, 26, 25, 22, 16, 13, 9] },
+      facts: [
+        { v: 2021, year: true, label: ["إدراج حمى الثقافية في قائمة اليونسكو", "Hima Cultural Area joins the UNESCO list"] },
+        { v: 7000, label: ["عام من الرسوم الصخرية في حمى", "years of rock art at Hima"] },
+        { v: 2023, year: true, label: ["عروق بني معارض أول موقع طبيعي سعودي في التراث العالمي", "'Uruq Bani Ma'arid becomes Saudi Arabia's first natural World Heritage Site"] }
+      ],
+      timeline: [
+        [["منتصف القرن الأول ق.م", "Mid-1st century BCE"], ["مدينة على طريق البخور", "A city on the Incense Road"], ["تزدهر المدينة القائمة في موقع الأخدود محطةً تجارية على طريق البخور.", "The city at Al-Ukhdood flourishes as a trading stop on the Incense Road."]],
+        [["أوائل القرن السادس", "Early 6th century"], ["نقش ذي نواس", "The Dhu Nuwas inscription"], ["يترك الملك الحميري ذو نواس نقشًا على صخور حمى يوثّق فيه حملاته.", "The Himyarite king Dhu Nuwas leaves an inscription on the rocks of Hima recording his campaigns."]],
+        [["1944", "1944"], ["قصر الإمارة", "The Emara Palace"], ["يكتمل بناء قصر الإمارة في حي أبا السعود مقرًا لإمارة نجران.", "The Emara Palace is completed in Aba Al-Saud as the seat of the Najran emirate."]],
+        [["2021", "2021"], ["حمى في اليونسكو", "Hima and UNESCO"], ["تُدرج منطقة حمى الثقافية في قائمة التراث العالمي.", "The Hima Cultural Area is inscribed on the World Heritage List."]],
+        [["2023", "2023"], ["عروق بني معارض", "'Uruq Bani Ma'arid"], ["تصبح المحمية أول موقع طبيعي سعودي في قائمة التراث العالمي.", "The reserve becomes Saudi Arabia's first natural World Heritage Site."]]
+      ],
+      tips: [
+        ["حمى بعيدة عن الخدمات، فاملأ خزان الوقود واحمل الماء قبل أن تنطلق.", "Hima is far from services, so fill up and carry water before you set off."],
+        ["لا تلمس النقوش ولا تبلّلها للتصوير؛ فذلك يتلفها.", "Don't touch the rock art or wet it for photos; it damages it."],
+        ["زر الأخدود صباحًا، ثم انتقل إلى قصر الإمارة والأسواق الشعبية حوله.", "See Al-Ukhdood in the morning, then move on to the Emara Palace and the traditional markets around it."]
       ]
     }
   ];
@@ -345,7 +396,7 @@
       alt: ["صف من المقابر النبطية المنحوتة في واجهة صخرية بالحِجر", "A row of Nabataean tombs carved into a rock face at Hegra"],
       short: ["أول موقع سعودي في قائمة التراث العالمي.", "Saudi Arabia's first World Heritage Site."],
       text: ["مدينة نبطية تضم أكثر من 110 مقابر منحوتة في الحجر الرملي، يعود أغلبها إلى الفترة بين القرن الأول قبل الميلاد والقرن الأول الميلادي. أشهرها قصر الفريد، مقبرة تقف وحدها وسط الرمال ولم يكتمل نحتها. أُدرجت في قائمة التراث العالمي لليونسكو عام 2008، فكانت أول موقع سعودي يدخل القائمة.", "A Nabataean city with more than 110 tombs carved into sandstone, most dating from the 1st century BCE to the 1st century CE. The best known is Qasr al-Farid, a lone tomb standing in the sand that was never finished. In 2008 it became Saudi Arabia's first UNESCO World Heritage Site."],
-      note: ["الدخول بجولة مع مرشد فقط، والحجز مسبقًا من موقع Experience AlUla.", "Entry is by guided tour only; book ahead on Experience AlUla."]
+      note: ["الدخول بتذكرة تُحجز مسبقًا من موقع Experience AlUla: جولة بالحافلة مع مرشد، أو جولة ذاتية تبدأ من مركز زوار الحِجر.", "Entry needs a ticket booked ahead on Experience AlUla: a guided bus tour, or a self-guided visit starting from the Hegra Visitor Centre."]
     },
     {
       id: "elephant", region: "alula", link: "https://www.experiencealula.com/en/places-to-go/elephant-rock", cat: "nature", lat: 26.6892, lon: 37.9816, hours: 1.5, cost: 0, img: "elephant",
@@ -392,7 +443,7 @@
       note: ["الجولة تشمل جبل عكمة وتستغرق نحو ساعتين، ولا يُسمح بالقيادة الذاتية داخل الموقع.", "The tour includes Jabal Ikmah and lasts about two hours; self-driving inside the site is not allowed."]
     },
     {
-      id: "ikmah", region: "alula", link: "https://www.experiencealula.com/en/things-to-do/experiences/dadan-and-jabal-ikmah-tour", cat: "history", lat: 26.6595, lon: 37.917, hours: 1, cost: 0, img: "ikmah",
+      id: "ikmah", region: "alula", part: "dadan", link: "https://www.experiencealula.com/en/things-to-do/experiences/dadan-and-jabal-ikmah-tour", cat: "history", lat: 26.6595, lon: 37.917, hours: 1, cost: 0, img: "ikmah",
       name: ["جبل عكمة", "Jabal Ikmah"],
       where: ["بجوار دادان", "Next to Dadan"],
       costLabel: ["ضمن جولة دادان", "Included in the Dadan tour"],
@@ -417,7 +468,7 @@
       id: "turaif", region: "riyadh", link: "https://www.diriyah.sa/en/at-turaif", cat: "history", lat: 24.7336, lon: 46.5753, hours: 3, cost: null, img: "turaif",
       name: ["حي الطريف في الدرعية", "At-Turaif, Diriyah"],
       where: ["الدرعية، شمال غرب الرياض", "Diriyah, northwest of Riyadh"],
-      costLabel: ["تذكرة دخول، تحقق من الموقع الرسمي", "Ticketed; check the official site"],
+      costLabel: ["تذكرة الدرعية (Diriyah Pass)، ويختلف سعرها بحسب الموسم والوقت", "Diriyah Pass required; the price varies by season and time"],
       best: ["العصر والمساء", "Late afternoon and evening"],
       alt: ["مبانٍ طينية نجدية في حي الطريف بالدرعية", "Najdi mud-brick buildings in At-Turaif, Diriyah"],
       short: ["عاصمة الدولة السعودية الأولى وموقع تراث عالمي.", "Capital of the First Saudi State and a World Heritage Site."],
@@ -447,26 +498,37 @@
       note: ["الطريق الأخير ترابي، فيُفضّل سيارة دفع رباعي أو جولة منظمة، وابتعد عن الحافة في الأجواء العاصفة.", "The last stretch is unpaved, so a 4x4 or an organised tour is best; keep away from the edge in windy weather."]
     },
     {
-      id: "museum", region: "riyadh", link: "https://www.visitsaudi.com/en/riyadh/attractions/the-national-museum-of-saudi-arabia", cat: "history", lat: 24.6477, lon: 46.7107, hours: 2, cost: null, img: "museum",
+      id: "museum", region: "riyadh", link: "https://www.visitsaudi.com/en/riyadh/attractions/the-national-museum-of-saudi-arabia", cat: "history", lat: 24.6477, lon: 46.7107, hours: 2, cost: 0, img: "museum",
       name: ["المتحف الوطني", "National Museum"],
       where: ["مركز الملك عبدالعزيز التاريخي", "King Abdulaziz Historical Center"],
-      costLabel: ["تحقق من الموقع الرسمي", "Check the official site"],
+      costLabel: ["دخول مجاني، ويغلق يوم الأحد", "Free entry; closed on Sundays"],
       best: ["الصباح", "Morning"],
       alt: ["مبنى المتحف الوطني في الرياض", "The National Museum building in Riyadh"],
       short: ["رحلة من ممالك الجزيرة القديمة إلى قيام الدولة.", "From Arabia's ancient kingdoms to the founding of the state."],
       text: ["افتُتح عام 1999 ضمن مركز الملك عبدالعزيز التاريخي، ويأخذك عبر قاعات متتابعة من نشأة الجزيرة العربية وممالكها القديمة إلى قيام الدولة السعودية وتوحيد المملكة، بمقتنيات أصلية ونماذج كاملة.", "Opened in 1999 within the King Abdulaziz Historical Center, it takes you through a sequence of halls from the formation of Arabia and its ancient kingdoms to the rise of the Saudi state and the unification of the Kingdom, with original artefacts and full-scale models."],
-      note: ["حول المتحف حدائق واسعة تصلح للمشي بعد الزيارة.", "Wide gardens surround the museum, good for a walk afterwards."]
+      note: ["يستقبل الزوار من السبت إلى الخميس صباحًا، والجمعة بعد الظهر، ويتوقف الدخول قبل الإغلاق بساعة. حوله حدائق واسعة تصلح للمشي بعد الزيارة.", "Open Saturday to Thursday from the morning and Friday from the afternoon; entry stops an hour before closing. Wide gardens surround it for a walk afterwards."]
     },
     {
       id: "kingdom", region: "riyadh", link: "https://www.visitsaudi.com/en/riyadh/attractions/kingdom-centre", cat: "experience", lat: 24.7113, lon: 46.6744, hours: 1.5, cost: null, img: "skyline",
       name: ["برج المملكة", "Kingdom Centre"],
       where: ["طريق الملك فهد، العليا", "King Fahd Road, Al-Olaya"],
-      costLabel: ["تذكرة للجسر المعلّق", "Ticket for the Sky Bridge"],
+      costLabel: ["تذكرة للجسر المعلّق، وسعرها تغيّر أكثر من مرة في 2026", "Sky Bridge ticket; its price changed more than once in 2026"],
       best: ["الغروب", "Sunset"],
       alt: ["أفق مدينة الرياض وأبراجها", "The Riyadh skyline and its towers"],
       short: ["جسر زجاجي على ارتفاع 300 متر فوق الرياض.", "A glass bridge 300 metres above Riyadh."],
       text: ["برج بارتفاع 302 متر من 99 طابقًا افتُتح عام 2003، تعلوه فتحة مقوّسة يعبرها جسر معلّق على ارتفاع 300 متر تقريبًا، ومنه ترى الرياض تمتد إلى الأفق في كل اتجاه.", "A 302-metre, 99-floor tower opened in 2003, topped by an arched opening spanned by a sky bridge about 300 metres up, from which Riyadh stretches to the horizon in every direction."],
       note: ["أجمل وقت للصعود قبيل الغروب لترى المدينة نهارًا ثم مضاءة.", "Go up just before sunset to see the city by day and then lit up."]
+    },
+    {
+      id: "faw", region: "riyadh", far: true, link: "https://whc.unesco.org/en/list/1712", cat: "history", lat: 19.7826, lon: 45.1479, hours: 3, cost: null, img: "fawSite",
+      name: ["قرية الفاو الأثرية", "Al-Faw Archaeological Area"],
+      where: ["نحو 700 كم جنوب غرب الرياض، في محافظة وادي الدواسر", "About 700 km south-west of Riyadh, in Wadi ad-Dawasir Governorate"],
+      costLabel: ["تحقق من إمكانية الزيارة قبل الذهاب", "Check whether visits are allowed before you go"],
+      best: ["الشتاء", "Winter"],
+      alt: ["منظر لموقع الفاو الأثري على حافة الربع الخالي", "A view of the Al-Faw archaeological site on the edge of the Empty Quarter"],
+      short: ["عاصمة مملكة كندة الأولى، وثامن موقع سعودي في التراث العالمي.", "Capital of the first Kingdom of Kindah, and Saudi Arabia's eighth World Heritage Site."],
+      text: ["عاصمة مملكة كندة الأولى، قامت عند ثغرة في جبال طويق على طريق القوافل بين جنوب الجزيرة العربية وشرقها، وازدهرت قرونًا قبل أن تُهجر. كشفت التنقيبات التي بدأتها جامعة الملك سعود عام 1972 عن بيوت وسوق ومعابد ومقابر ونقوش، وفي المنطقة آثار استيطان بشري يمتد أكثر من 6,000 عام. أُدرجت في قائمة التراث العالمي عام 2024، وتجاورها محمية عروق بني معارض.", "The capital of the first Kingdom of Kindah grew at a gap in the Tuwaiq mountains on the caravan road between southern and eastern Arabia, and flourished for centuries before it was abandoned. Excavations begun by King Saud University in 1972 uncovered houses, a market, temples, tombs and inscriptions, and the area holds traces of human settlement going back more than 6,000 years. It was inscribed on the World Heritage List in 2024 and borders the 'Uruq Bani Ma'arid reserve."],
+      note: ["لم يكن الموقع مفتوحًا للزيارة العامة عند إدراجه في 2024، فتحقق من هيئة التراث قبل الرحلة، ولا تدخل الأسوار دون إذن.", "The site was not open to general visitors when it was inscribed in 2024, so check with the Heritage Commission before you travel and never enter the fenced area without permission."]
     },
     {
       id: "balad", region: "jeddah", link: "https://www.visitsaudi.com/en/jeddah/attractions/summer-night-adventures-in-al-balad", cat: "history", lat: 21.4858, lon: 39.1867, hours: 3, cost: 0, img: "balad",
@@ -538,7 +600,7 @@
       id: "soudah", region: "asir", link: "https://www.visitsaudi.com/en/destinations/aseer", cat: "nature", lat: 18.27, lon: 42.37, hours: 3, cost: 0, img: "soudah",
       name: ["السودة", "Al-Soudah"],
       where: ["نحو 20 كم شمال غرب أبها", "About 20 km northwest of Abha"],
-      costLabel: ["دون تذكرة، والتلفريك برسوم", "No ticket; the cable car is paid"],
+      costLabel: ["دون تذكرة", "No ticket"],
       best: ["الصباح الباكر والصيف", "Early morning, and in summer"],
       alt: ["قمة السودة وغاباتها في منطقة عسير", "The peak of Al-Soudah and its forests in Asir"],
       short: ["أعلى قمة رسميًا في المملكة، بين الغابات والضباب.", "Officially the Kingdom's highest peak, in forest and mist."],
@@ -654,6 +716,50 @@
       short: ["قلعة طينية على تلة تطل على المدينة.", "A mud fort on a hill above the city."],
       text: ["قلعة طينية تعتلي تلة صخرية في وسط مدينة حائل، كانت مرصدًا لمراقبة المدينة والطرق المؤدية إليها، ومن أعلاها إطلالة واسعة على المدينة والجبال المحيطة.", "A mud-brick fort crowning a rocky hill in central Ha'il, once a lookout over the city and the roads leading to it, with a wide view of the city and surrounding mountains from the top."],
       note: ["الصعود عبر درج، فارتدِ حذاءً مريحًا.", "The climb is by stairs, so wear comfortable shoes."]
+    },
+    {
+      id: "hima", region: "najran", link: "https://whc.unesco.org/en/list/1619", cat: "history", lat: 18.3761, lon: 44.4883, hours: 3, cost: 0, img: "hima",
+      name: ["منطقة حمى الثقافية", "Hima Cultural Area"],
+      where: ["نحو 100 كم شمال مدينة نجران", "About 100 km north of Najran city"],
+      costLabel: ["دون تذكرة", "No ticket"],
+      best: ["الصباح الباكر في الشتاء", "Early morning in winter"],
+      alt: ["رسوم صخرية قديمة على صخور منطقة حمى الثقافية قرب نجران", "Ancient petroglyphs on the rocks of the Hima Cultural Area near Najran"],
+      short: ["رسوم ونقوش تمتد سبعة آلاف عام، تراث عالمي.", "Rock art and inscriptions spanning 7,000 years, a World Heritage Site."],
+      text: ["على طريق قديم للقوافل شمال نجران، ترك المسافرون والجيوش على صخور حمى رسومًا للصيد والحيوانات ونقوشًا بخطوط المسند والثمودي والنبطي والعربي المبكر، في تتابع يمتد سبعة آلاف عام. وفيها آبار يزيد عمرها على 3,000 عام وما زالت تعطي ماءً عذبًا. أدرجتها اليونسكو في قائمة التراث العالمي عام 2021.", "On an ancient caravan route north of Najran, travellers and armies left hunting scenes, animals and inscriptions in Musnad, Thamudic, Nabataean and early Arabic scripts on Hima's rocks, a sequence spanning 7,000 years. Its wells are more than 3,000 years old and still give fresh water. UNESCO inscribed it on the World Heritage List in 2021."],
+      note: ["المواقع متفرقة وبعيدة عن الخدمات، فاحمل الماء والوقود، ولا تلمس النقوش.", "The sites are scattered and far from services, so carry water and fuel, and do not touch the engravings."]
+    },
+    {
+      id: "ukhdood", region: "najran", link: "https://visitsaudi.com/en/najran/attractions/alukhdud-archaeological-site-in-najran", cat: "history", lat: 17.4773, lon: 44.1793, hours: 2, cost: null, img: "ukhdood",
+      name: ["موقع الأخدود الأثري", "Al-Ukhdood Archaeological Site"],
+      where: ["جنوب شرق مدينة نجران، على ضفة وادي نجران", "South-east of Najran city, on the bank of Wadi Najran"],
+      costLabel: ["تحقق من مواعيد الزيارة قبل الذهاب", "Check visiting times before you go"],
+      best: ["الصباح أو العصر", "Morning or late afternoon"],
+      alt: ["أطلال موقع الأخدود الأثري في نجران", "The ruins of Al-Ukhdood in Najran"],
+      short: ["أطلال نجران القديمة على طريق البخور.", "The ruins of ancient Najran on the Incense Road."],
+      text: ["موقع مدينة نجران القديمة، وكانت محطة تجارية على طريق البخور منذ منتصف القرن الأول قبل الميلاد. يحيط بقلعتها سور يمتد نحو 235 مترًا طولًا و220 مترًا عرضًا، وتنتشر فيها أساسات حجرية ونقوش بخط المسند، ويرتبط اسمها بقصة أصحاب الأخدود الواردة في سورة البروج. وفيها مركز زوار أنشأته هيئة التراث يعرّف بتاريخ المكان.", "The site of ancient Najran, a trading stop on the Incense Road from the mid-1st century BCE. Its citadel is enclosed by a wall about 235 metres long and 220 metres wide, stone foundations and Musnad inscriptions lie all around, and its name is tied to the story of the People of the Ditch in Surat Al-Buruj. A visitor centre built by the Heritage Commission introduces its history."],
+      note: ["ابدأ بمركز الزوار ليتضح لك المكان قبل التجول بين الأطلال.", "Start at the visitor centre to make sense of the site before walking the ruins."]
+    },
+    {
+      id: "emara", region: "najran", link: "https://www.visitsaudi.com/en/najran/attractions/historical-amarah-palace-in-najran", cat: "history", lat: 17.49, lon: 44.1319, hours: 1, cost: 0, img: "emara",
+      name: ["قصر الإمارة التاريخي", "Historical Emara Palace"],
+      where: ["حي أبا السعود، وسط نجران القديمة", "Aba Al-Saud, the old centre of Najran"],
+      costLabel: ["مجانًا", "Free"],
+      best: ["العصر", "Late afternoon"],
+      alt: ["قصر الإمارة التاريخي في نجران بجدرانه الطينية وأبراجه", "Najran's Historical Emara Palace with its mud walls and towers"],
+      short: ["قصر طيني بأبراج دائرية، مقر إمارة نجران سابقًا.", "A towered mud palace, once the seat of the Najran emirate."],
+      text: ["قصر من الطين على أساس من الحجر في قلب حي أبا السعود، اكتمل بناؤه عام 1944 بأمر من الملك عبدالعزيز ليكون مقرًا لإمارة نجران، وبقي كذلك حتى عام 1958. يضم نحو ستين غرفة ومسجدًا وبئرًا، وتقوم في أركانه الأربعة أبراج دائرية للمراقبة.", "A mud palace on stone foundations in the heart of Aba Al-Saud, completed in 1944 on the orders of King Abdulaziz as the seat of the Najran emirate, a role it kept until 1958. It has about sixty rooms, a mosque and a well, with round watchtowers at its four corners."],
+      note: ["حوله أسواق شعبية للجنابي والحرف النجرانية، فاجمعهما في جولة واحدة.", "Traditional markets for jambiya daggers and Najrani crafts surround it, so combine them in one walk."]
+    },
+    {
+      id: "uruq", region: "najran", far: true, link: "https://whc.unesco.org/en/list/1699", cat: "nature", lat: 19.3639, lon: 45.5983, hours: 4, cost: 0, img: "uruq",
+      name: ["محمية عروق بني معارض", "'Uruq Bani Ma'arid"],
+      where: ["على الحافة الغربية للربع الخالي، شمال شرق نجران", "On the western edge of the Empty Quarter, north-east of Najran"],
+      costLabel: ["دون تذكرة، والدخول عبر المسارات المعتمدة", "No ticket; enter by the approved trails"],
+      best: ["الشتاء", "Winter"],
+      alt: ["كثبان رملية في الربع الخالي عند الغروب", "Sand dunes in the Empty Quarter at sunset"],
+      short: ["أول موقع طبيعي سعودي في قائمة التراث العالمي.", "Saudi Arabia's first natural World Heritage Site."],
+      text: ["محمية تتجاوز مساحتها 12,000 كم² في الطرف الغربي من الربع الخالي، حيث تلتقي الكثبان الرملية العالية بنهاية جبال طويق. أُعيد إليها المها العربي وظباء الريم والأدمي، وأُدرجت عام 2023 أول موقع طبيعي سعودي في قائمة التراث العالمي. وفي أبريل 2026 افتتح المركز الوطني لتنمية الحياة الفطرية فيها مسار كندة السياحي بطول 50 كيلومترًا.", "A reserve of more than 12,000 km² on the western rim of the Empty Quarter, where tall dunes meet the end of the Tuwaiq mountains. Arabian oryx and sand and mountain gazelles have been returned to it, and in 2023 it became Saudi Arabia's first natural World Heritage Site. In April 2026 the National Center for Wildlife opened the 50-kilometre Kinda tourist trail there."],
+      note: ["رحلة صحراوية بعيدة: التزم بالمسارات المعتمدة وتعليمات المحمية، واحمل ماءً ووقودًا كافيين، ولا تذهب بسيارة واحدة.", "A remote desert trip: keep to the approved trails and the reserve's rules, carry enough water and fuel, and never go with a single car."]
     }
   ];
 
@@ -858,18 +964,20 @@
     dir_w: ["غرب", "W"],
     dir_nw: ["شمال غرب", "NW"],
 
-    title_home: ["رحّال | دليل سياحي لسبع مناطق سعودية", "Rahhal | A travel guide to seven Saudi regions"],
-    desc_home: ["دليل سياحي تفاعلي لسبع مناطق في المملكة: معالم، ومخطط رحلات، وطقس وسماء حقيقيان.", "An interactive guide to seven Saudi regions: landmarks, a trip planner, and real weather and skies."],
+    title_home: ["رحّال | دليل سياحي لثماني مناطق سعودية", "Rahhal | A travel guide to eight Saudi regions"],
+    desc_home: ["دليل سياحي تفاعلي لثماني مناطق في المملكة: معالم، ومخطط رحلات، وطقس وسماء حقيقيان.", "An interactive guide to eight Saudi regions: landmarks, a trip planner, and real weather and skies."],
     home_place: ["المملكة العربية السعودية", "Kingdom of Saudi Arabia"],
     home_h1: ["اكتشف السعودية", "Discover Saudi"],
-    home_lead: ["سبع مناطق لكل منها هويتها، وتسعة وعشرون معلمًا بين الصحراء والجبال والبحر، وسماء حقيقية تتحرك فوقها الآن.", "Seven regions, each with its own identity, twenty-nine landmarks between desert, mountains and sea, and a real sky turning above them right now."],
+    home_lead: ["ثماني مناطق لكل منها هويتها، وأربعة وثلاثون معلمًا بين الصحراء والجبال والبحر، منها مواقع التراث العالمي السعودية الثمانية، وسماء حقيقية تتحرك فوقها الآن.", "Eight regions, each with its own identity, thirty-four landmarks between desert, mountains and sea, including all eight Saudi World Heritage Sites, and a real sky turning above them right now."],
     home_explore: ["استكشف المناطق", "Explore the regions"],
     home_plan: ["خطّط رحلتك", "Plan your trip"],
-    home_regions_title: ["سبع مناطق، سبع هويات", "Seven regions, seven identities"],
+    home_regions_title: ["ثماني مناطق، ثماني هويات", "Eight regions, eight identities"],
     home_regions_lead: ["لكل منطقة تصميمها الخاص المستوحى من عمارتها وألوانها، وطقسها الذي تراه الآن على صورها.", "Each region has its own design drawn from its architecture and colours, and the weather you see on its photos is happening now."],
     stat_regions: ["مناطق في الدليل", "regions in the guide"],
     stat_places: ["معلمًا بين التاريخ والطبيعة", "landmarks of history and nature"],
-    stat_unesco: ["مواقع تراث عالمي لليونسكو", "UNESCO World Heritage Sites"],
+    stat_unesco: ["مواقع سعودية في التراث العالمي، كلها في الدليل", "Saudi World Heritage Sites, all in the guide"],
+    auto_skip: ["لم يتسع الوقت لـ: {names}. زد عدد الأيام لتشملها.", "No time left for: {names}. Add days to include them."],
+    cost_open: ["بعض الأماكن سعرها متغير ولم يُحسب في المجموع", "Some places have variable prices that are not in the total"],
     stat_stars: ["نجمًا بموقعه الحقيقي في سماء الموقع", "stars at their true positions in our sky"],
     stats_title: ["الدليل في أرقام", "The guide in numbers"],
     stats_lead: ["كل ما في هذا الدليل مبني على بيانات حقيقية: مواقع المعالم، والطقس، وحتى النجوم.", "Everything here is built on real data: landmark locations, the weather and even the stars."],
@@ -928,9 +1036,9 @@
     in_region: ["في {name}", "in {name}"],
 
     title_places: ["الأماكن | رحّال", "Places | Rahhal"],
-    desc_places: ["خريطة تفاعلية لمعالم سبع مناطق في المملكة مع وصف كل مكان ومدة زيارته وتكلفته.", "An interactive map of landmarks across seven Saudi regions, with descriptions, visit times and costs."],
+    desc_places: ["خريطة تفاعلية لمعالم ثماني مناطق في المملكة مع وصف كل مكان ومدة زيارته وتكلفته.", "An interactive map of landmarks across eight Saudi regions, with descriptions, visit times and costs."],
     places_h1: ["أماكن السعودية", "Places in Saudi Arabia"],
-    places_lead: ["تسعة وعشرون معلمًا في سبع مناطق. اختر من الخريطة أو القائمة، واستمع للوصف، وأضف ما يعجبك إلى رحلتك.", "Twenty-nine landmarks across seven regions. Pick from the map or the list, listen to the description and add favourites to your trip."],
+    places_lead: ["أربعة وثلاثون معلمًا في ثماني مناطق. اختر من الخريطة أو القائمة، واستمع للوصف، وأضف ما يعجبك إلى رحلتك.", "Thirty-four landmarks across eight regions. Pick from the map or the list, listen to the description and add favourites to your trip."],
     explorer_title: ["مستكشف الأماكن", "Place explorer"],
     filter_region: ["تصفية حسب المنطقة", "Filter by region"],
     filter_type: ["تصفية حسب النوع", "Filter by type"],
@@ -2605,8 +2713,8 @@ gl_FragColor=acc;
   };
   const byId = Object.fromEntries(PLACES.map((p) => [p.id, p]));
   const regionById = Object.fromEntries(REGIONS.map((r) => [r.id, r]));
-  const COLORS = { alula: "#e0a85e", riyadh: "#d89150", jeddah: "#46b8b2", asir: "#e2573b", ahsa: "#9cc46a", tabuk: "#ef9473", hail: "#cfa94f" };
-  const HERO_PLACE = { alula: "elephant", riyadh: "turaif", jeddah: "balad", asir: "soudah", tabuk: "hisma", hail: "aarif" };
+  const COLORS = { alula: "#e0a85e", riyadh: "#d89150", jeddah: "#46b8b2", asir: "#e2573b", ahsa: "#9cc46a", tabuk: "#ef9473", hail: "#cfa94f", najran: "#c9a0dc" };
+  const HERO_PLACE = { alula: "elephant", riyadh: "turaif", jeddah: "balad", asir: "soudah", tabuk: "hisma", hail: "aarif", najran: "emara" };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const locale = isEn ? "en-GB" : "ar-SA-u-nu-latn";
 
@@ -3001,6 +3109,7 @@ gl_FragColor=acc;
 
   KIT.Weather.useProxy = () => API.mode().then((m) => m === "server");
 
+  const kmText = (k) => num(k, k < 10 ? 1 : 0);
   const tripKm = (tr) => (tr.km > 0 ? tr.km : tr.days.reduce((a, d) => a + pathKm(d), 0));
 
   const errorText = (err) => {
@@ -3613,7 +3722,7 @@ gl_FragColor=acc;
       p.sun = [Math.sin(((sunAz - 180) * Math.PI) / 180) * 0.8, KIT.clamp(sunAlt / 40, -0.5, 1)];
       p.dark = dark;
       p.horizon = this.horizon;
-      const city = this.region === "riyadh" || this.region === "jeddah" ? 0.55 : this.region === "ahsa" || this.region === "tabuk" || this.region === "hail" ? 0.22 : 0.12;
+      const city = this.region === "riyadh" || this.region === "jeddah" ? 0.55 : this.region === "ahsa" || this.region === "tabuk" || this.region === "hail" || this.region === "najran" ? 0.22 : 0.12;
       p.glow = [0.34 * city * (1 - dayK), 0.2 * city * (1 - dayK), 0.1 * city * (1 - dayK)];
       let fog = 0;
       let fogCol = [0.84, 0.86, 0.88].map((v) => v * KIT.lerp(0.18, 1, dayK));
@@ -3733,11 +3842,12 @@ gl_FragColor=acc;
           m.on("click", () => onPick(p.id));
           markers[p.id] = m;
         });
-        const bounds = Lf.latLngBounds(places.map((p) => [p.lat, p.lon]));
+        const core = (list) => (list.some((p) => !p.far) ? list.filter((p) => !p.far) : list);
+        const bounds = Lf.latLngBounds(core(places).map((p) => [p.lat, p.lon]));
         api.fit = (ids) => {
           const list = ids ? places.filter((p) => ids.has(p.id)) : places;
           if (!list.length) return;
-          const b = Lf.latLngBounds(list.map((p) => [p.lat, p.lon]));
+          const b = Lf.latLngBounds(core(list).map((p) => [p.lat, p.lon]));
           map.fitBounds(b.pad(0.25), { maxZoom: 12 });
         };
         map.fitBounds(bounds.pad(0.25), { maxZoom: 12 });
@@ -4030,7 +4140,7 @@ gl_FragColor=acc;
     if (grid) {
       grid.innerHTML = REGIONS.map((r, i) => {
         const count = PLACES.filter((p) => p.region === r.id).length;
-        return `<a class="region-card theme-${r.theme}${i === 0 ? " region-card-lg" : ""}" href="region.html?r=${r.id}" style="--c:${COLORS[r.id]}">
+        return `<a class="region-card theme-${r.theme}${i === 0 ? " region-card-lg" : ""}${i && i === REGIONS.length - 1 && (REGIONS.length + 3) % 4 === 3 ? " region-card-wide" : ""}" href="region.html?r=${r.id}" style="--c:${COLORS[r.id]}">
           ${imgTag(r.card, L(r.name), 960, 'loading="lazy"')}
           <span class="region-pattern" aria-hidden="true"></span>
           <span class="region-info">
@@ -4377,6 +4487,8 @@ gl_FragColor=acc;
     const used = () => new Set(state.days.flat());
     const dayHours = (d) => d.reduce((s, id) => s + byId[id].hours, 0);
     const dayCost = (d) => d.reduce((s, id) => s + (byId[id].cost || 0), 0);
+    const costOpen = (d) => d.some((id) => byId[id].cost == null);
+    const costText = (d) => (costOpen(d) ? (dayCost(d) ? `${num(dayCost(d))}+` : "—") : num(dayCost(d)));
 
     const place = (id, day, index) => {
       state.days = state.days.map((d) => d.filter((x) => x !== id));
@@ -4403,7 +4515,7 @@ gl_FragColor=acc;
           return `<section class="day${i === state.active ? " is-active" : ""}" data-day="${i}" aria-label="${esc(t("day_n", { n: i + 1 }))}">
             <div class="day-head">
               <button type="button" class="day-title" data-day-select="${i}" aria-pressed="${i === state.active}">${esc(t("day_n", { n: i + 1 }))}</button>
-              <span class="day-stats"><span>${esc(t("hours_short", { n: num(hrs, 1) }))}</span><span>${num(dayCost(d))} ${esc(t("sar"))}</span><span data-day-km="${i}"${km ? ` title="${esc(t("approx_line"))}"` : " hidden"}>≈ ${num(km)} ${esc(t("km"))}</span></span>
+              <span class="day-stats"><span>${esc(t("hours_short", { n: num(hrs, 1) }))}</span><span${costOpen(d) ? ` title="${esc(t("cost_open"))}"` : ""}>${costText(d)} ${esc(t("sar"))}</span><span data-day-km="${i}"${km ? ` title="${esc(t("approx_line"))}"` : " hidden"}>≈ ${kmText(km)} ${esc(t("km"))}</span></span>
             </div>
             <ol class="day-list" data-day="${i}">${d
               .map(
@@ -4428,7 +4540,7 @@ gl_FragColor=acc;
         const el = $(`[data-day-km="${i}"]`, board);
         if (!el || !r || !r.km) return;
         el.hidden = false;
-        el.textContent = r.road ? `${num(r.km)} ${t("km")} · ${durText(r.minutes)}` : `≈ ${num(r.km)} ${t("km")}`;
+        el.textContent = r.road ? `${kmText(r.km)} ${t("km")} · ${durText(r.minutes)}` : `≈ ${kmText(r.km)} ${t("km")}`;
         if (r.road) el.removeAttribute("title");
         else el.title = t("approx_line");
       });
@@ -4455,7 +4567,8 @@ gl_FragColor=acc;
       const all = state.days.flat();
       $("#sum-places").textContent = num(all.length);
       $("#sum-hours").textContent = num(state.days.reduce((s, d) => s + dayHours(d), 0), 1);
-      $("#sum-cost").textContent = num(state.days.reduce((s, d) => s + dayCost(d), 0));
+      $("#sum-cost").textContent = costText(state.days.flat());
+      $("#sum-cost").title = costOpen(state.days.flat()) ? t("cost_open") : "";
       $("#sum-km").textContent = `≈ ${num(state.days.reduce((s, d) => s + pathKm(d), 0))}`;
       updateRoads();
       dayCount.textContent = state.days.length;
@@ -4603,7 +4716,9 @@ gl_FragColor=acc;
     });
 
     const autoPlan = (rid, n) => {
-      const list = PLACES.filter((p) => p.region === rid);
+      let room = 9 * n;
+      const keep = new Set();
+      const list = PLACES.filter((p) => p.region === rid && !p.far).filter((p) => (p.hours <= room && (!p.part || keep.has(p.part)) ? ((room -= p.hours), keep.add(p.id), true) : false));
       const center = regionById[rid];
       const order = [];
       let cur = list.slice().sort((a, b) => distanceKm(center, a) - distanceKm(center, b))[0];
@@ -4634,12 +4749,14 @@ gl_FragColor=acc;
       const rid = autoRegion.value;
       const n = Math.max(1, Math.min(MAX_DAYS, Number(autoDays.value) || 2));
       state.days = autoPlan(rid, n);
+      const placed = new Set(state.days.flat());
+      const skipped = PLACES.filter((p) => p.region === rid && !p.far && !placed.has(p.id));
       state.active = 0;
       state.name = `${t("trip_default")} — ${L(regionById[rid].name)}`;
       filter = rid;
       poolRegion.value = rid;
       render();
-      toast(t("auto_done", { n, name: L(regionById[rid].name) }));
+      toast(skipped.length ? t("auto_skip", { names: skipped.map((p) => L(p.name)).join(isEn ? ", " : "، ") }) : t("auto_done", { n, name: L(regionById[rid].name) }));
     });
     $("#new-trip").addEventListener("click", () => {
       state = blank();
