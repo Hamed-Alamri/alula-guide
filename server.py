@@ -1,3 +1,5 @@
+import base64
+import gzip
 import hashlib
 import hmac
 import json
@@ -9,17 +11,36 @@ import sqlite3
 import sys
 import threading
 import time
+import urllib.error
+import urllib.request
 from http import HTTPStatus
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(ROOT, "data")
 DB_PATH = os.environ.get("GUIDE_DB", os.path.join(DATA_DIR, "guide.db"))
+ADMINS = {u.strip().lower() for u in os.environ.get("GUIDE_ADMIN", "").split(",") if u.strip()}
+TRUST_PROXY = os.environ.get("GUIDE_TRUST_PROXY", "") == "1"
+FORCE_SECURE = os.environ.get("GUIDE_SECURE", "") == "1"
+OSRM_URL = os.environ.get("GUIDE_OSRM", "https://router.project-osrm.org").rstrip("/")
 SESSION_DAYS = 30
+MAX_SESSIONS = 10
 MAX_BODY = 64 * 1024
 PBKDF2_ROUNDS = 240000
+GZIP_TYPES = {".html", ".css", ".js", ".json", ".svg", ".txt", ".webmanifest"}
+CSP = (
+    "default-src 'self'; "
+    "script-src 'self' https://cdnjs.cloudflare.com{hashes}; "
+    "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; "
+    "img-src 'self' data: blob: https://upload.wikimedia.org https://commons.wikimedia.org https://server.arcgisonline.com https://cdnjs.cloudflare.com; "
+    "connect-src 'self' https://api.open-meteo.com https://air-quality-api.open-meteo.com https://router.project-osrm.org; "
+    "frame-src https://www.youtube-nocookie.com https://www.google.com; "
+    "media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+)
+INLINE_SCRIPT_RE = re.compile(rb"<script>(.*?)</script>", re.S)
+KSA_BOX = (15.0, 33.5, 34.0, 56.5)
 STATIC_TYPES = {
     ".html": "text/html; charset=utf-8",
     ".css": "text/css; charset=utf-8",
@@ -87,6 +108,13 @@ CREATE TABLE IF NOT EXISTS messages (
   replied INTEGER NOT NULL DEFAULT 0,
   created INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS routes (
+  key TEXT PRIMARY KEY,
+  km REAL NOT NULL,
+  minutes REAL NOT NULL,
+  legs TEXT NOT NULL,
+  created INTEGER NOT NULL
+);
 CREATE INDEX IF NOT EXISTS idx_trips_user ON trips(user_id);
 CREATE INDEX IF NOT EXISTS idx_messages_user ON messages(user_id);
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
@@ -116,6 +144,9 @@ def init_db():
     with connect() as db:
         db.execute("PRAGMA journal_mode = WAL")
         db.executescript(SCHEMA)
+        cols = {r[1] for r in db.execute("PRAGMA table_info(trips)")}
+        if "km" not in cols:
+            db.execute("ALTER TABLE trips ADD COLUMN km REAL NOT NULL DEFAULT 0")
 
 
 def hash_password(password, salt_hex=None):
@@ -128,12 +159,16 @@ def token_hash(token):
     return hashlib.sha256(token.encode("utf-8")).hexdigest()
 
 
+def is_admin(row):
+    return bool(row["is_admin"]) or row["username"].lower() in ADMINS
+
+
 def user_json(row):
     return {
         "id": row["id"],
         "username": row["username"],
         "displayName": row["display_name"],
-        "isAdmin": bool(row["is_admin"]),
+        "isAdmin": is_admin(row),
         "created": row["created"],
     }
 
@@ -147,6 +182,7 @@ def trip_json(row):
         "status": row["status"],
         "rating": row["rating"],
         "note": row["note"],
+        "km": row["km"],
         "created": row["created"],
         "updated": row["updated"],
     }
@@ -217,7 +253,119 @@ def clean_trip(body, partial=False):
         out["rating"] = max(0, min(5, rating))
     if "note" in body:
         out["note"] = clean_text(body.get("note"), 500)
+    if "km" in body:
+        try:
+            out["km"] = round(max(0.0, min(20000.0, float(body.get("km") or 0))), 1)
+        except (TypeError, ValueError):
+            raise ApiError(HTTPStatus.BAD_REQUEST, "bad_km")
     return out
+
+
+def parse_float(value, lo, hi):
+    try:
+        v = float(value)
+    except (TypeError, ValueError):
+        return None
+    return v if lo <= v <= hi else None
+
+
+def fetch_json(url, timeout=8):
+    req = urllib.request.Request(url, headers={"User-Agent": "Rahhal/1.0", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        return json.loads(res.read().decode("utf-8"))
+
+
+weather_cache = {}
+weather_lock = threading.Lock()
+WX_FULL = "temperature_2m,relative_humidity_2m,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,wind_speed_10m,wind_direction_10m,visibility"
+WX_SMALL = "temperature_2m,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m"
+
+
+def get_weather(lat, lon):
+    key = "%.2f,%.2f" % (lat, lon)
+    stamp = time.time()
+    with weather_lock:
+        hit = weather_cache.get(key)
+        if hit and hit[1] is None and stamp - hit[0] < 60:
+            raise ApiError(HTTPStatus.BAD_GATEWAY, "weather_unavailable")
+        if hit and hit[1] is not None and stamp - hit[0] < 600:
+            return hit[1]
+    base = (
+        "https://api.open-meteo.com/v1/forecast?latitude=%.4f&longitude=%.4f&timezone=Asia%%2FRiyadh&forecast_days=16"
+        "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset" % (lat, lon)
+    )
+    forecast = None
+    for current in (WX_FULL, WX_SMALL):
+        try:
+            forecast = fetch_json(base + "&current=" + current)
+            if forecast.get("current"):
+                break
+        except (urllib.error.URLError, OSError, ValueError):
+            forecast = None
+    if not forecast or not forecast.get("current"):
+        with weather_lock:
+            weather_cache[key] = (stamp, None)
+        raise ApiError(HTTPStatus.BAD_GATEWAY, "weather_unavailable")
+    air = None
+    try:
+        air = fetch_json("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=%.4f&longitude=%.4f&current=dust,pm10" % (lat, lon))
+    except (urllib.error.URLError, OSError, ValueError):
+        air = None
+    payload = {"forecast": forecast, "air": air}
+    with weather_lock:
+        if len(weather_cache) > 500:
+            weather_cache.clear()
+        weather_cache[key] = (stamp, payload)
+    return payload
+
+
+def get_route(db, points):
+    key = ";".join("%.4f,%.4f" % p for p in points)
+    row = db.execute("SELECT * FROM routes WHERE key = ? AND created > ?", (key, now_ms() - 30 * 86400000)).fetchone()
+    if row:
+        return {"km": row["km"], "minutes": row["minutes"], "legs": json.loads(row["legs"]), "source": "road"}
+    url = "%s/route/v1/driving/%s?overview=false" % (OSRM_URL, quote(";".join("%.5f,%.5f" % (lon, lat) for lat, lon in points), safe=",;."))
+    try:
+        data = fetch_json(url, timeout=8)
+    except (urllib.error.URLError, OSError, ValueError):
+        raise ApiError(HTTPStatus.BAD_GATEWAY, "route_unavailable")
+    routes = data.get("routes") if isinstance(data, dict) else None
+    if data.get("code") != "Ok" or not routes:
+        raise ApiError(HTTPStatus.BAD_GATEWAY, "route_unavailable")
+    best = routes[0]
+    legs = [round(leg.get("distance", 0) / 1000, 1) for leg in best.get("legs", [])]
+    km = round(best.get("distance", 0) / 1000, 1)
+    minutes = round(best.get("duration", 0) / 60, 1)
+    db.execute(
+        "INSERT OR REPLACE INTO routes (key, km, minutes, legs, created) VALUES (?, ?, ?, ?, ?)",
+        (key, km, minutes, json.dumps(legs), now_ms()),
+    )
+    return {"km": km, "minutes": minutes, "legs": legs, "source": "road"}
+
+
+static_cache = {}
+
+
+def static_entry(full, ext):
+    st = os.stat(full)
+    sig = (st.st_mtime_ns, st.st_size)
+    hit = static_cache.get(full)
+    if hit and hit["sig"] == sig:
+        return hit
+    entry = {"sig": sig, "etag": '"%x-%x"' % sig, "size": st.st_size, "gz": None, "csp": None}
+    if ext in GZIP_TYPES:
+        with open(full, "rb") as fh:
+            raw = fh.read()
+        if len(raw) > 1024:
+            entry["gz"] = gzip.compress(raw, 6)
+        if ext == ".html":
+            hashes = "".join(
+                " 'sha256-%s'" % base64.b64encode(hashlib.sha256(m.group(1)).digest()).decode("ascii")
+                for m in INLINE_SCRIPT_RE.finditer(raw)
+            )
+            entry["csp"] = CSP.format(hashes=hashes)
+    static_cache[full] = entry
+    return entry
 
 
 class RateLimiter:
@@ -230,6 +378,8 @@ class RateLimiter:
     def allow(self, key):
         stamp = time.time()
         with self.lock:
+            if len(self.hits) > 5000:
+                self.hits = {k: v for k, v in self.hits.items() if v and stamp - v[-1] < self.window}
             recent = [t for t in self.hits.get(key, []) if stamp - t < self.window]
             if len(recent) >= self.limit:
                 self.hits[key] = recent
@@ -239,13 +389,17 @@ class RateLimiter:
             return True
 
 
-auth_limiter = RateLimiter(12, 600)
+auth_limiter = RateLimiter(20, 600)
+user_limiter = RateLimiter(8, 600)
 message_limiter = RateLimiter(8, 600)
+lookup_limiter = RateLimiter(120, 600)
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "SaudiGuide/1.0"
+    server_version = "Rahhal"
+    sys_version = ""
     protocol_version = "HTTP/1.1"
+    timeout = 30
 
     def log_message(self, fmt, *args):
         sys.stderr.write("%s  %s\n" % (self.log_date_time_string(), fmt % args))
@@ -274,10 +428,16 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self.send_json(HTTPStatus.METHOD_NOT_ALLOWED, {"error": "method"})
 
+    def is_secure(self):
+        return FORCE_SECURE or (TRUST_PROXY and self.headers.get("X-Forwarded-Proto", "") == "https")
+
     def common_headers(self):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         self.send_header("X-Frame-Options", "SAMEORIGIN")
+        self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=(self), payment=()")
+        if self.is_secure():
+            self.send_header("Strict-Transport-Security", "max-age=31536000")
 
     def send_json(self, status, payload, cookies=None):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -302,14 +462,40 @@ class Handler(BaseHTTPRequestHandler):
         if blocked or not full.startswith(ROOT + os.sep) or ext not in STATIC_TYPES or not os.path.isfile(full):
             self.send_error_page()
             return
-        size = os.path.getsize(full)
+        entry = static_entry(full, ext)
+        query = urlparse(self.path).query
+        if ext == ".html":
+            cache = "no-cache"
+        elif ext in (".js", ".css"):
+            cache = "public, max-age=31536000, immutable" if "v=" in query else "no-cache"
+        else:
+            cache = "public, max-age=2592000"
+        if self.headers.get("If-None-Match") == entry["etag"]:
+            self.send_response(HTTPStatus.NOT_MODIFIED)
+            self.send_header("ETag", entry["etag"])
+            self.send_header("Cache-Control", cache)
+            self.send_header("Content-Length", "0")
+            self.common_headers()
+            self.end_headers()
+            return
+        use_gz = entry["gz"] is not None and "gzip" in self.headers.get("Accept-Encoding", "")
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", STATIC_TYPES.get(ext) or mimetypes.guess_type(full)[0] or "application/octet-stream")
-        self.send_header("Content-Length", str(size))
-        self.send_header("Cache-Control", "no-cache" if ext in (".html", ".js", ".css") else "public, max-age=86400")
+        self.send_header("Content-Length", str(len(entry["gz"]) if use_gz else entry["size"]))
+        self.send_header("Cache-Control", cache)
+        self.send_header("ETag", entry["etag"])
+        if entry["gz"] is not None:
+            self.send_header("Vary", "Accept-Encoding")
+        if use_gz:
+            self.send_header("Content-Encoding", "gzip")
+        if entry["csp"]:
+            self.send_header("Content-Security-Policy", entry["csp"])
         self.common_headers()
         self.end_headers()
         if head_only:
+            return
+        if use_gz:
+            self.wfile.write(entry["gz"])
             return
         with open(full, "rb") as fh:
             while True:
@@ -328,8 +514,26 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def client_ip(self):
-        forwarded = self.headers.get("X-Forwarded-For", "")
-        return forwarded.split(",")[0].strip() if forwarded else self.client_address[0]
+        if TRUST_PROXY:
+            forwarded = self.headers.get("X-Forwarded-For", "")
+            if forwarded:
+                return forwarded.split(",")[-1].strip()
+        return self.client_address[0]
+
+    def check_request(self, method):
+        if method not in ("POST", "PUT", "DELETE"):
+            return
+        origin = self.headers.get("Origin")
+        if origin:
+            host = (self.headers.get("X-Forwarded-Host") if TRUST_PROXY else None) or self.headers.get("Host", "")
+            if urlparse(origin).netloc.lower() != host.lower():
+                raise ApiError(HTTPStatus.FORBIDDEN, "bad_origin")
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            length = 0
+        if length > 0 and not self.headers.get("Content-Type", "").startswith("application/json"):
+            raise ApiError(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, "bad_type")
 
     def read_body(self):
         try:
@@ -362,7 +566,7 @@ class Handler(BaseHTTPRequestHandler):
         return morsel.value if morsel else None
 
     def cookie_header(self, token, max_age):
-        secure = "; Secure" if self.headers.get("X-Forwarded-Proto", "") == "https" else ""
+        secure = "; Secure" if self.is_secure() else ""
         return "sid=%s; Path=/; HttpOnly; SameSite=Lax; Max-Age=%d%s" % (token, max_age, secure)
 
     def current_user(self, db):
@@ -389,11 +593,16 @@ class Handler(BaseHTTPRequestHandler):
             (token_hash(token), user_id, stamp, stamp + SESSION_DAYS * 86400000),
         )
         db.execute("DELETE FROM sessions WHERE expires < ?", (stamp,))
+        db.execute(
+            "DELETE FROM sessions WHERE user_id = ? AND token_hash NOT IN (SELECT token_hash FROM sessions WHERE user_id = ? ORDER BY created DESC LIMIT ?)",
+            (user_id, user_id, MAX_SESSIONS),
+        )
         return self.cookie_header(token, SESSION_DAYS * 86400)
 
     def handle_api(self, method, route):
         parts = route.split("/") if route else []
         try:
+            self.check_request(method)
             body = self.read_body() if method in ("POST", "PUT") else {}
             with connect() as db:
                 status, payload, cookies = self.route(db, method, parts, body)
@@ -402,6 +611,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(err.status, {"error": err.code})
         except sqlite3.Error:
             self.send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "db"})
+        except Exception:
+            self.send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "generic"})
 
     def route(self, db, method, parts, body):
         head = parts[0] if parts else ""
@@ -417,7 +628,7 @@ class Handler(BaseHTTPRequestHandler):
                 db.execute("DELETE FROM sessions WHERE token_hash = ?", (token_hash(token),))
             return HTTPStatus.OK, {"ok": True}, [self.cookie_header("", 0)]
         if head == "me":
-            return self.api_me(db, method, body)
+            return self.api_me(db, method, body, parts[1:])
         if head == "trips":
             return self.api_trips(db, method, parts[1:], body)
         if head == "favorites":
@@ -426,7 +637,42 @@ class Handler(BaseHTTPRequestHandler):
             return self.api_messages(db, method, body)
         if head == "admin":
             return self.api_admin(db, method, parts[1:], body)
+        if head == "weather" and method == "GET":
+            return self.api_weather()
+        if head == "route" and method == "GET":
+            return self.api_route(db)
         raise ApiError(HTTPStatus.NOT_FOUND, "not_found")
+
+    def query(self):
+        return parse_qs(urlparse(self.path).query)
+
+    def api_weather(self):
+        q = self.query()
+        lat = parse_float((q.get("lat") or [""])[0], KSA_BOX[0], KSA_BOX[1])
+        lon = parse_float((q.get("lon") or [""])[0], KSA_BOX[2], KSA_BOX[3])
+        if lat is None or lon is None:
+            raise ApiError(HTTPStatus.BAD_REQUEST, "bad_point")
+        if not lookup_limiter.allow("w:" + self.client_ip()):
+            raise ApiError(HTTPStatus.TOO_MANY_REQUESTS, "slow_down")
+        return HTTPStatus.OK, get_weather(lat, lon), None
+
+    def api_route(self, db):
+        raw = (self.query().get("p") or [""])[0]
+        points = []
+        for pair in raw.split(";"):
+            bits = pair.split(",")
+            if len(bits) != 2:
+                raise ApiError(HTTPStatus.BAD_REQUEST, "bad_point")
+            lat = parse_float(bits[0], KSA_BOX[0], KSA_BOX[1])
+            lon = parse_float(bits[1], KSA_BOX[2], KSA_BOX[3])
+            if lat is None or lon is None:
+                raise ApiError(HTTPStatus.BAD_REQUEST, "bad_point")
+            points.append((round(lat, 4), round(lon, 4)))
+        if not 2 <= len(points) <= 25:
+            raise ApiError(HTTPStatus.BAD_REQUEST, "bad_point")
+        if not lookup_limiter.allow("r:" + self.client_ip()):
+            raise ApiError(HTTPStatus.TOO_MANY_REQUESTS, "slow_down")
+        return HTTPStatus.OK, get_route(db, points), None
 
     def api_register(self, db, body):
         if not auth_limiter.allow(self.client_ip()):
@@ -441,11 +687,10 @@ class Handler(BaseHTTPRequestHandler):
         if db.execute("SELECT 1 FROM users WHERE username = ?", (username,)).fetchone():
             raise ApiError(HTTPStatus.CONFLICT, "username_taken")
         digest, salt = hash_password(password)
-        first = db.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0
         try:
             cur = db.execute(
                 "INSERT INTO users (username, display_name, pass_hash, salt, is_admin, created) VALUES (?, ?, ?, ?, ?, ?)",
-                (username, display, digest, salt, 1 if first else 0, now_ms()),
+                (username, display, digest, salt, 0, now_ms()),
             )
         except sqlite3.IntegrityError:
             raise ApiError(HTTPStatus.CONFLICT, "username_taken")
@@ -458,6 +703,8 @@ class Handler(BaseHTTPRequestHandler):
             raise ApiError(HTTPStatus.TOO_MANY_REQUESTS, "slow_down")
         username = clean_text(body.get("username"), 24)
         password = body.get("password") if isinstance(body.get("password"), str) else ""
+        if not user_limiter.allow(username.lower()):
+            raise ApiError(HTTPStatus.TOO_MANY_REQUESTS, "slow_down")
         user = db.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
         if not user:
             hash_password(password or "x")
@@ -468,7 +715,15 @@ class Handler(BaseHTTPRequestHandler):
         cookie = self.start_session(db, user["id"])
         return HTTPStatus.OK, {"user": user_json(user)}, [cookie]
 
-    def api_me(self, db, method, body):
+    def api_me(self, db, method, body, rest=None):
+        if rest == ["delete"] and method == "POST":
+            user = self.require_user(db)
+            password = body.get("password") if isinstance(body.get("password"), str) else ""
+            digest, _ = hash_password(password, user["salt"])
+            if not hmac.compare_digest(digest, user["pass_hash"]):
+                raise ApiError(HTTPStatus.UNAUTHORIZED, "bad_credentials")
+            db.execute("DELETE FROM users WHERE id = ?", (user["id"],))
+            return HTTPStatus.OK, {"ok": True}, [self.cookie_header("", 0)]
         if method == "GET":
             user = self.current_user(db)
             return HTTPStatus.OK, {"user": user_json(user) if user else None}, None
@@ -493,8 +748,8 @@ class Handler(BaseHTTPRequestHandler):
             data = clean_trip(body)
             stamp = now_ms()
             cur = db.execute(
-                "INSERT INTO trips (user_id, name, days, start_date, status, rating, note, created, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                (user["id"], data["name"], data["days"], data.get("start_date", ""), data.get("status", "planned"), data.get("rating", 0), data.get("note", ""), stamp, stamp),
+                "INSERT INTO trips (user_id, name, days, start_date, status, rating, note, km, created, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (user["id"], data["name"], data["days"], data.get("start_date", ""), data.get("status", "planned"), data.get("rating", 0), data.get("note", ""), data.get("km", 0), stamp, stamp),
             )
             row = db.execute("SELECT * FROM trips WHERE id = ?", (cur.lastrowid,)).fetchone()
             return HTTPStatus.CREATED, {"trip": trip_json(row)}, None
@@ -560,7 +815,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def api_admin(self, db, method, rest, body):
         user = self.require_user(db)
-        if not user["is_admin"]:
+        if not is_admin(user):
             raise ApiError(HTTPStatus.FORBIDDEN, "forbidden")
         if rest == ["messages"] and method == "GET":
             rows = db.execute("SELECT * FROM messages ORDER BY replied ASC, created DESC LIMIT 500").fetchall()

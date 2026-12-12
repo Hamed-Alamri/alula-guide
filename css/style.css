@@ -5143,3 +5143,37 @@ html[data-region="asir"] .band-r1.r-steps::before {
     background: #120d0b;
   }
 }
+
+.acc-delete {
+  margin-top: 28px;
+  color: var(--mute);
+  font-size: 0.92rem;
+}
+
+.acc-delete summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.acc-delete form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.acc-delete input {
+  flex: 1 1 220px;
+  max-width: 320px;
+}
+
+.btn-danger {
+  border: 1px solid rgba(230, 110, 96, 0.55);
+  background: rgba(230, 110, 96, 0.12);
+  color: #f2b2a8;
+}
+
+.btn-danger:hover {
+  background: rgba(230, 110, 96, 0.22);
+}

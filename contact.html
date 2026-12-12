@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#120d0b">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <script>(function(){try{if(localStorage.getItem("guide-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}})();</script>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=77c7a6504d">
 </head>
 <body class="page-contact" data-page="contact" data-title-key="title_contact" data-desc-key="desc_contact">
 <a class="skip-link" href="#main" data-i18n="skip">انتقل إلى المحتوى</a>
@@ -108,10 +108,10 @@
           <button type="button" class="btn btn-ghost" id="locate" data-i18n="use_location">استخدم موقعي</button>
         </div>
         <div class="distance-result" aria-live="polite">
-          <div><b id="d-km">--</b><span data-i18n="km_straight">كم بخط مستقيم</span></div>
-          <div><b id="d-drive">--</b><span data-i18n="drive_hours">ساعات قيادة تقريبًا</span></div>
+          <div><b id="d-km">--</b><span id="d-km-label" data-i18n="km_road">كم بالطريق</span></div>
+          <div><b id="d-drive">--</b><span id="d-drive-label" data-i18n="drive_road">مدة القيادة</span></div>
         </div>
-        <p class="fine" id="d-note" data-i18n="distance_hint">تقدير القيادة مبني على المسافة المستقيمة وسرعة متوسطة، والطريق الفعلي أطول.</p>
+        <p class="fine" id="d-note"></p>
       </div>
       <div class="panel map-embed">
         <iframe id="dest-map" src="https://www.google.com/maps?q=26.6086,37.9232&amp;z=11&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="خريطة الوجهة" data-i18n-attr="title:map_embed_title"></iframe>
@@ -167,6 +167,6 @@
   </div>
 </footer>
 
-<script src="js/script.js"></script>
+<script src="js/script.js?v=0149917ed9"></script>
 </body>
 </html>

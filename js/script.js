@@ -288,7 +288,7 @@
       climate: { hi: [18, 21, 25, 30, 34, 37, 38, 38, 36, 31, 24, 19], lo: [4, 6, 9, 13, 18, 21, 23, 23, 20, 15, 9, 5] },
       facts: [
         { v: 4, label: ["فصول واضحة، وشتاء بارد قد تنخفض فيه الحرارة إلى الصفر", "distinct seasons, with cold winters that can reach freezing"] },
-        { v: 200, prefix: "~", label: ["كم تقريبًا بين تبوك ووادي الديسة", "km, roughly, from Tabuk to Wadi Al-Disah"] }
+        { v: 260, prefix: "~", label: ["كم تقريبًا بين تبوك ووادي الديسة", "km, roughly, from Tabuk to Wadi Al-Disah"] }
       ],
       tips: [
         ["الشتاء بارد ليلًا، فاحمل ملابس دافئة.", "Winter nights are cold, so pack warm clothes."],
@@ -325,7 +325,7 @@
       climate: { hi: [17, 20, 25, 30, 35, 39, 40, 41, 38, 32, 24, 19], lo: [4, 6, 10, 15, 20, 23, 24, 24, 21, 16, 9, 5] },
       facts: [
         { v: 2015, year: true, label: ["إدراج الفن الصخري في حائل في قائمة اليونسكو", "Hail rock art joins the UNESCO list"] },
-        { v: 100, prefix: "~", label: ["كم تقريبًا من حائل إلى جبة", "km, roughly, from Ha'il to Jubbah"] }
+        { v: 90, prefix: "~", label: ["كم تقريبًا من حائل إلى جبة", "km, roughly, from Ha'il to Jubbah"] }
       ],
       tips: [
         ["خصص نصف يوم لجبة، فالطريق إليها طويل.", "Set aside half a day for Jubbah, as the drive is long."],
@@ -337,7 +337,7 @@
 
   const PLACES = [
     {
-      id: "hegra", region: "alula", cat: "history", lat: 26.7869, lon: 37.9542, hours: 3, cost: 95, img: "hegra",
+      id: "hegra", region: "alula", link: "https://www.experiencealula.com/en/things-to-do/experiences/hegra-tour", cat: "history", lat: 26.7869, lon: 37.9542, hours: 3, cost: 95, img: "hegra",
       name: ["الحِجر", "Hegra"],
       where: ["نحو 20 كم شمال العُلا", "About 20 km north of AlUla"],
       costLabel: ["من 95 ريالًا للشخص", "From SAR 95 per person"],
@@ -348,7 +348,7 @@
       note: ["الدخول بجولة مع مرشد فقط، والحجز مسبقًا من موقع Experience AlUla.", "Entry is by guided tour only; book ahead on Experience AlUla."]
     },
     {
-      id: "elephant", region: "alula", cat: "nature", lat: 26.6892, lon: 37.9816, hours: 1.5, cost: 0, img: "elephant",
+      id: "elephant", region: "alula", link: "https://www.experiencealula.com/en/places-to-go/elephant-rock", cat: "nature", lat: 26.6892, lon: 37.9816, hours: 1.5, cost: 0, img: "elephant",
       name: ["جبل الفيل", "Elephant Rock"],
       where: ["20 دقيقة بالسيارة من البلدة القديمة", "20 minutes' drive from the Old Town"],
       costLabel: ["دون تذكرة", "No ticket"],
@@ -359,29 +359,29 @@
       note: ["أجمل وقت للزيارة عند الغروب حين يتوهج لون الصخرة.", "Visit at sunset, when the rock glows."]
     },
     {
-      id: "maraya", region: "alula", cat: "experience", lat: 26.59, lon: 37.88, hours: 1, cost: 0, img: "maraya",
+      id: "maraya", region: "alula", link: "https://www.experiencealula.com/en/places-to-go/maraya", cat: "experience", lat: 26.59, lon: 37.88, hours: 1, cost: 95, img: "maraya",
       name: ["مرايا", "Maraya"],
       where: ["في وادي عشار", "In Ashar Valley"],
-      costLabel: ["حسب الفعالية", "Depends on the event"],
+      costLabel: ["جولة مرايا من 95 ريالًا، والحفلات بأسعار منفصلة", "Maraya tour from SAR 95; concerts priced separately"],
       best: ["العصر والمساء", "Afternoon and evening"],
       alt: ["واجهة مبنى مرايا تعكس الجبال المحيطة به", "Maraya's façade reflecting the surrounding mountains"],
       short: ["أكبر مبنى مكسو بالمرايا في العالم.", "The largest mirrored building in the world."],
       text: ["قاعة حفلات على هيئة مكعب في وادي عشار، تكسوها 9,740 مترًا مربعًا من المرايا، وتحمل رقم موسوعة غينيس لأكبر مبنى مكسو بالمرايا في العالم. اكتمل بناؤها عام 2019 وتتسع لنحو 500 شخص، ومن بعيد تكاد تختفي لأنها تعكس الصخور من حولها.", "A cube-shaped concert hall in Ashar Valley clad in 9,740 square metres of mirrors, holding the Guinness World Record for the largest mirrored building. Completed in 2019, it seats around 500 people and almost disappears from a distance as it reflects the rocks around it."],
-      note: ["الحفلات والمطعم بحجز مسبق، والتكلفة تختلف حسب الفعالية.", "Concerts and the restaurant need booking; prices vary by event."]
+      note: ["الدخول إلى المبنى بتذكرة: جولة إرشادية مدتها 45 دقيقة أو حفلة أو حجز في المطعم.", "Entry needs a ticket: a 45-minute guided tour, a concert or a restaurant booking."]
     },
     {
-      id: "oldtown", region: "alula", cat: "history", lat: 26.617, lon: 37.917, hours: 2, cost: 0, img: "oldtown",
+      id: "oldtown", region: "alula", link: "https://www.experiencealula.com/en/places-to-go/alula-old-town", cat: "history", lat: 26.617, lon: 37.917, hours: 2, cost: 0, img: "oldtown",
       name: ["البلدة القديمة", "AlUla Old Town"],
       where: ["في قلب العُلا", "In the heart of AlUla"],
       costLabel: ["مجانًا", "Free"],
       best: ["بعد العصر", "From late afternoon"],
       alt: ["بيوت البلدة القديمة الطينية في العُلا كما تبدو من القلعة", "The Old Town's mud-brick houses seen from the fort"],
       short: ["قرابة 900 بيت طيني وأزقة عمرها قرون.", "Some 900 mud-brick houses and centuries-old lanes."],
-      text: ["متاهة من الأزقة تضم قرابة 900 بيت من الطين و400 دكان وخمس ساحات. سكنها الناس منذ القرن الثاني عشر الميلادي حتى الثمانينات، وكانت محطة للحجاج على الطريق بين دمشق ومكة، وتطل عليها قلعة يبلغ ارتفاعها 45 مترًا.", "A maze of lanes with some 900 mud-brick houses, 400 shops and five squares. People lived here from the 12th century until the 1980s; it was a stop for pilgrims on the Damascus–Makkah road and is overlooked by a 45-metre-high fort."],
+      text: ["متاهة من الأزقة تضم قرابة 900 بيت من الطين ومئات الدكاكين وخمس ساحات. سكنها الناس منذ القرن الثاني عشر الميلادي حتى الثمانينات، وكانت محطة للحجاج على الطريق بين دمشق ومكة، وتطل عليها قلعة يبلغ ارتفاعها 45 مترًا.", "A maze of lanes with some 900 mud-brick houses, hundreds of shops and five squares. People lived here from the 12th century until the 1980s; it was a stop for pilgrims on the Damascus–Makkah road and is overlooked by a 45-metre-high fort."],
       note: ["الدخول مجاني، والبلدة تنبض بالحياة بعد العصر حتى آخر الليل.", "Entry is free, and the town comes alive from late afternoon until late at night."]
     },
     {
-      id: "dadan", region: "alula", cat: "history", lat: 26.6445, lon: 37.9265, hours: 2, cost: 60, img: "dadan",
+      id: "dadan", region: "alula", link: "https://www.experiencealula.com/en/things-to-do/experiences/dadan-and-jabal-ikmah-tour", cat: "history", lat: 26.6445, lon: 37.9265, hours: 2, cost: 60, img: "dadan",
       name: ["دادان", "Dadan"],
       where: ["شمال البلدة القديمة", "North of the Old Town"],
       costLabel: ["من 60 ريالًا للشخص", "From SAR 60 per person"],
@@ -392,7 +392,7 @@
       note: ["الجولة تشمل جبل عكمة وتستغرق نحو ساعتين، ولا يُسمح بالقيادة الذاتية داخل الموقع.", "The tour includes Jabal Ikmah and lasts about two hours; self-driving inside the site is not allowed."]
     },
     {
-      id: "ikmah", region: "alula", cat: "history", lat: 26.6595, lon: 37.917, hours: 1, cost: 0, img: "ikmah",
+      id: "ikmah", region: "alula", link: "https://www.experiencealula.com/en/things-to-do/experiences/dadan-and-jabal-ikmah-tour", cat: "history", lat: 26.6595, lon: 37.917, hours: 1, cost: 0, img: "ikmah",
       name: ["جبل عكمة", "Jabal Ikmah"],
       where: ["بجوار دادان", "Next to Dadan"],
       costLabel: ["ضمن جولة دادان", "Included in the Dadan tour"],
@@ -403,7 +403,7 @@
       note: ["الزيارة ضمن جولة دادان نفسها.", "Visited as part of the Dadan tour."]
     },
     {
-      id: "harrat", region: "alula", cat: "nature", lat: 26.605, lon: 37.865, hours: 1.5, cost: 0, img: "harrat",
+      id: "harrat", region: "alula", link: "https://experiencealula.com/en/places-to-go/harrat-viewpoint", cat: "nature", lat: 26.605, lon: 37.865, hours: 1.5, cost: 0, img: "harrat",
       name: ["مطل حرة عويرض", "Harrat Uwayrid Viewpoint"],
       where: ["30 دقيقة بالسيارة من البلدة القديمة", "30 minutes' drive from the Old Town"],
       costLabel: ["دون تذكرة", "No ticket"],
@@ -414,7 +414,7 @@
       note: ["يبعد نحو 30 دقيقة بالسيارة عن البلدة القديمة.", "About 30 minutes' drive from the Old Town."]
     },
     {
-      id: "turaif", region: "riyadh", cat: "history", lat: 24.7336, lon: 46.5753, hours: 3, cost: null, img: "turaif",
+      id: "turaif", region: "riyadh", link: "https://www.diriyah.sa/en/at-turaif", cat: "history", lat: 24.7336, lon: 46.5753, hours: 3, cost: null, img: "turaif",
       name: ["حي الطريف في الدرعية", "At-Turaif, Diriyah"],
       where: ["الدرعية، شمال غرب الرياض", "Diriyah, northwest of Riyadh"],
       costLabel: ["تذكرة دخول، تحقق من الموقع الرسمي", "Ticketed; check the official site"],
@@ -425,7 +425,7 @@
       note: ["تحقق من مواعيد الزيارة والتذاكر من موقع الدرعية الرسمي قبل الذهاب.", "Check visiting hours and tickets on Diriyah's official website before you go."]
     },
     {
-      id: "masmak", region: "riyadh", cat: "history", lat: 24.6311, lon: 46.7134, hours: 1.5, cost: 0, img: "masmak",
+      id: "masmak", region: "riyadh", link: "https://www.visitsaudi.com/en/riyadh/attractions/al-masmak-palace-in-riyadh", cat: "history", lat: 24.6311, lon: 46.7134, hours: 1.5, cost: 0, img: "masmak",
       name: ["قصر المصمك", "Masmak Fortress"],
       where: ["حي الديرة، وسط الرياض", "Al-Dirah, central Riyadh"],
       costLabel: ["دخول مجاني", "Free entry"],
@@ -436,7 +436,7 @@
       note: ["قريب منه سوق الزل وجامع الإمام تركي، فاجمعها في جولة واحدة.", "Souq Al-Zal and Imam Turki Mosque are nearby, so combine them in one walk."]
     },
     {
-      id: "edge", region: "riyadh", cat: "nature", lat: 24.9536, lon: 45.9921, hours: 4, cost: 0, img: "tuwaiq",
+      id: "edge", region: "riyadh", link: "https://www.visitsaudi.com/en/riyadh/attractions/edge-of-the-world", cat: "nature", lat: 24.9536, lon: 45.9921, hours: 4, cost: 0, img: "tuwaiq",
       name: ["حافة العالم", "Edge of the World"],
       where: ["نحو 90 كم شمال غرب الرياض", "About 90 km northwest of Riyadh"],
       costLabel: ["دون تذكرة", "No ticket"],
@@ -447,7 +447,7 @@
       note: ["الطريق الأخير ترابي، فيُفضّل سيارة دفع رباعي أو جولة منظمة، وابتعد عن الحافة في الأجواء العاصفة.", "The last stretch is unpaved, so a 4x4 or an organised tour is best; keep away from the edge in windy weather."]
     },
     {
-      id: "museum", region: "riyadh", cat: "history", lat: 24.6477, lon: 46.7107, hours: 2, cost: null, img: "museum",
+      id: "museum", region: "riyadh", link: "https://www.visitsaudi.com/en/riyadh/attractions/the-national-museum-of-saudi-arabia", cat: "history", lat: 24.6477, lon: 46.7107, hours: 2, cost: null, img: "museum",
       name: ["المتحف الوطني", "National Museum"],
       where: ["مركز الملك عبدالعزيز التاريخي", "King Abdulaziz Historical Center"],
       costLabel: ["تحقق من الموقع الرسمي", "Check the official site"],
@@ -458,18 +458,18 @@
       note: ["حول المتحف حدائق واسعة تصلح للمشي بعد الزيارة.", "Wide gardens surround the museum, good for a walk afterwards."]
     },
     {
-      id: "kingdom", region: "riyadh", cat: "experience", lat: 24.7113, lon: 46.6744, hours: 1.5, cost: null, img: "skyline",
+      id: "kingdom", region: "riyadh", link: "https://www.visitsaudi.com/en/riyadh/attractions/kingdom-centre", cat: "experience", lat: 24.7113, lon: 46.6744, hours: 1.5, cost: null, img: "skyline",
       name: ["برج المملكة", "Kingdom Centre"],
       where: ["طريق الملك فهد، العليا", "King Fahd Road, Al-Olaya"],
       costLabel: ["تذكرة للجسر المعلّق", "Ticket for the Sky Bridge"],
       best: ["الغروب", "Sunset"],
       alt: ["أفق مدينة الرياض وأبراجها", "The Riyadh skyline and its towers"],
       short: ["جسر زجاجي على ارتفاع 300 متر فوق الرياض.", "A glass bridge 300 metres above Riyadh."],
-      text: ["برج بارتفاع 302 متر افتُتح عام 2002، تعلوه فتحة مقوّسة يعبرها جسر معلّق على ارتفاع 300 متر تقريبًا، ومنه ترى الرياض تمتد إلى الأفق في كل اتجاه.", "A 302-metre tower opened in 2002, topped by an arched opening spanned by a sky bridge about 300 metres up, from which Riyadh stretches to the horizon in every direction."],
+      text: ["برج بارتفاع 302 متر من 99 طابقًا افتُتح عام 2003، تعلوه فتحة مقوّسة يعبرها جسر معلّق على ارتفاع 300 متر تقريبًا، ومنه ترى الرياض تمتد إلى الأفق في كل اتجاه.", "A 302-metre, 99-floor tower opened in 2003, topped by an arched opening spanned by a sky bridge about 300 metres up, from which Riyadh stretches to the horizon in every direction."],
       note: ["أجمل وقت للصعود قبيل الغروب لترى المدينة نهارًا ثم مضاءة.", "Go up just before sunset to see the city by day and then lit up."]
     },
     {
-      id: "balad", region: "jeddah", cat: "history", lat: 21.4858, lon: 39.1867, hours: 3, cost: 0, img: "balad",
+      id: "balad", region: "jeddah", link: "https://www.visitsaudi.com/en/jeddah/attractions/summer-night-adventures-in-al-balad", cat: "history", lat: 21.4858, lon: 39.1867, hours: 3, cost: 0, img: "balad",
       name: ["جدة التاريخية (البلد)", "Historic Jeddah (Al-Balad)"],
       where: ["وسط جدة", "Central Jeddah"],
       costLabel: ["مجانًا", "Free"],
@@ -480,7 +480,7 @@
       note: ["ارتدِ حذاءً مريحًا، فأجمل ما في البلد يُكتشف مشيًا.", "Wear comfortable shoes; Al-Balad is best discovered on foot."]
     },
     {
-      id: "alawi", region: "jeddah", cat: "experience", lat: 21.4836, lon: 39.1881, hours: 1.5, cost: 0, img: "alawi",
+      id: "alawi", region: "jeddah", link: "https://www.visitsaudi.com/en/jeddah/attractions/summer-night-adventures-in-al-balad", cat: "experience", lat: 21.4836, lon: 39.1881, hours: 1.5, cost: 0, img: "alawi",
       name: ["سوق العلوي", "Souq Al-Alawi"],
       where: ["داخل جدة التاريخية", "Inside Historic Jeddah"],
       costLabel: ["مجانًا", "Free"],
@@ -491,7 +491,7 @@
       note: ["المساومة جزء من متعة السوق.", "Bargaining is part of the fun."]
     },
     {
-      id: "fountain", region: "jeddah", cat: "experience", lat: 21.515, lon: 39.1442, hours: 1, cost: 0, img: "fountain",
+      id: "fountain", region: "jeddah", link: "https://www.visitsaudi.com/en/jeddah/attractions/visit-king-fahd-s-fountain", cat: "experience", lat: 21.515, lon: 39.1442, hours: 1, cost: 0, img: "fountain",
       name: ["نافورة الملك فهد", "King Fahd's Fountain"],
       where: ["الواجهة البحرية، جدة", "Jeddah waterfront"],
       costLabel: ["مجانًا", "Free"],
@@ -502,7 +502,7 @@
       note: ["تتوقف أحيانًا بسبب الرياح القوية.", "It sometimes stops in strong winds."]
     },
     {
-      id: "waterfront", region: "jeddah", cat: "nature", lat: 21.58, lon: 39.11, hours: 2, cost: 0, img: "waterfront",
+      id: "waterfront", region: "jeddah", link: "https://www.visitsaudi.com/en/jeddah/attractions/jeddah-corniche", cat: "nature", lat: 21.58, lon: 39.11, hours: 2, cost: 0, img: "waterfront",
       name: ["الواجهة البحرية", "Jeddah Waterfront"],
       where: ["كورنيش جدة", "Jeddah Corniche"],
       costLabel: ["مجانًا", "Free"],
@@ -513,7 +513,7 @@
       note: ["مناسب للعائلات، وتكثر حوله المطاعم والمقاهي.", "Family friendly, with plenty of restaurants and cafés nearby."]
     },
     {
-      id: "rijal", region: "asir", cat: "history", lat: 18.2126, lon: 42.2737, hours: 2.5, cost: null, img: "rijal",
+      id: "rijal", region: "asir", link: "https://www.visitsaudi.com/en/aseer/attractions/rijal-almaa-of-aseer", cat: "history", lat: 18.2126, lon: 42.2737, hours: 2.5, cost: null, img: "rijal",
       name: ["قرية رجال ألمع", "Rijal Almaa Village"],
       where: ["غرب أبها", "West of Abha"],
       costLabel: ["تذكرة للمتحف", "Museum ticket"],
@@ -524,7 +524,7 @@
       note: ["الطريق إليها عبر عقبة منحدرة، فقد بحذر.", "The road down is a steep mountain pass, so drive carefully."]
     },
     {
-      id: "rijalmuseum", region: "asir", cat: "experience", lat: 18.2103, lon: 42.2727, hours: 1, cost: null, img: "rijalMuseum",
+      id: "rijalmuseum", region: "asir", link: "https://www.visitsaudi.com/en/aseer/attractions/rijal-almaa-of-aseer", cat: "experience", lat: 18.2103, lon: 42.2727, hours: 1, cost: null, img: "rijalMuseum",
       name: ["متحف رجال ألمع", "Rijal Almaa Museum"],
       where: ["داخل قرية رجال ألمع", "Inside Rijal Almaa Village"],
       costLabel: ["تذكرة دخول", "Entry ticket"],
@@ -535,18 +535,18 @@
       note: ["التصوير مسموح في أغلب القاعات، فاسأل قبل أن تصور.", "Photography is allowed in most rooms, but ask first."]
     },
     {
-      id: "soudah", region: "asir", cat: "nature", lat: 18.27, lon: 42.37, hours: 3, cost: 0, img: "soudah",
+      id: "soudah", region: "asir", link: "https://www.visitsaudi.com/en/destinations/aseer", cat: "nature", lat: 18.27, lon: 42.37, hours: 3, cost: 0, img: "soudah",
       name: ["السودة", "Al-Soudah"],
       where: ["نحو 20 كم شمال غرب أبها", "About 20 km northwest of Abha"],
       costLabel: ["دون تذكرة، والتلفريك برسوم", "No ticket; the cable car is paid"],
       best: ["الصباح الباكر والصيف", "Early morning, and in summer"],
       alt: ["قمة السودة وغاباتها في منطقة عسير", "The peak of Al-Soudah and its forests in Asir"],
-      short: ["أعلى قمم المملكة بين الغابات والضباب.", "The Kingdom's highest peak, wrapped in forest and mist."],
-      text: ["أعلى قمم المملكة بارتفاع يقارب 3000 متر، تكسوها غابات العرعر ويغطيها الضباب أغلب أيام الصيف، فتبقى حرارتها معتدلة حين تشتد في بقية المناطق.", "The Kingdom's highest peak at close to 3,000 metres, covered in juniper forest and wrapped in mist on most summer days, so it stays mild while the rest of the country bakes."],
+      short: ["أعلى قمة رسميًا في المملكة، بين الغابات والضباب.", "Officially the Kingdom's highest peak, in forest and mist."],
+      text: ["القمة المعتمدة رسميًا أعلى قمة في المملكة، بارتفاع يقارب 3000 متر، تكسوها غابات العرعر ويغطيها الضباب أغلب أيام الصيف، فتبقى حرارتها معتدلة حين تشتد في بقية المناطق.", "Officially recognised as the Kingdom's highest peak at close to 3,000 metres, covered in juniper forest and wrapped in mist on most summer days, so it stays mild while the rest of the country bakes."],
       note: ["احمل سترة حتى في الصيف؛ الحرارة تنخفض سريعًا مع الضباب.", "Bring a jacket even in summer; the temperature drops quickly in the mist."]
     },
     {
-      id: "qarah", region: "ahsa", cat: "nature", lat: 25.4239, lon: 49.66, hours: 2, cost: null, img: "qarah",
+      id: "qarah", region: "ahsa", link: "https://www.visitsaudi.com/en/al-ahsa", cat: "nature", lat: 25.4239, lon: 49.66, hours: 2, cost: null, img: "qarah",
       name: ["جبل القارة", "Jabal Al-Qarah"],
       where: ["شرق الهفوف", "East of Hofuf"],
       costLabel: ["تذكرة لدخول الكهوف", "Ticket for the caves"],
@@ -557,7 +557,7 @@
       note: ["بعض الممرات ضيقة ومنخفضة، فانتبه لرأسك.", "Some passages are narrow and low, so mind your head."]
     },
     {
-      id: "jawatha", region: "ahsa", cat: "history", lat: 25.4721, lon: 49.6725, hours: 1, cost: 0, img: "jawatha",
+      id: "jawatha", region: "ahsa", link: "https://www.visitsaudi.com/en/stories/4-stunning-mosques-in-saudi-arabia", cat: "history", lat: 25.4721, lon: 49.6725, hours: 1, cost: 0, img: "jawatha",
       name: ["مسجد جواثا", "Jawatha Mosque"],
       where: ["شمال شرق الهفوف", "Northeast of Hofuf"],
       costLabel: ["مجانًا", "Free"],
@@ -568,29 +568,29 @@
       note: ["احترم المكان بوصفه مسجدًا، والتزم باللباس المحتشم.", "Respect it as a mosque and dress modestly."]
     },
     {
-      id: "ibrahim", region: "ahsa", cat: "history", lat: 25.3789, lon: 49.5868, hours: 1.5, cost: null, img: "ibrahim",
+      id: "ibrahim", region: "ahsa", link: "https://www.visitsaudi.com/en/destinations/al-ahsa/stories/24-hours-in-al-ahsa", cat: "history", lat: 25.3789, lon: 49.5868, hours: 1.5, cost: null, img: "ibrahim",
       name: ["قصر إبراهيم", "Ibrahim Palace"],
       where: ["وسط الهفوف", "Central Hofuf"],
       costLabel: ["تحقق من مواعيد الزيارة", "Check visiting hours"],
       best: ["الصباح", "Morning"],
       alt: ["أسوار قصر إبراهيم وقبة مسجده في الهفوف", "The walls of Ibrahim Palace and its domed mosque in Hofuf"],
       short: ["قلعة يتوسطها مسجد بقبة كبيرة.", "A fort with a great domed mosque at its centre."],
-      text: ["قلعة في قلب الهفوف تجمع بين العمارة العسكرية والدينية، يتوسطها مسجد بقبة كبيرة، ولهذا يُعرف أيضًا بقصر القبة. ارتبط بالحقبة العثمانية في الأحساء، وهو اليوم من أبرز معالمها.", "A fort in the heart of Hofuf that blends military and religious architecture, with a great domed mosque at its centre, which is why it is also called the Palace of the Dome. It is linked to the Ottoman period in Al-Ahsa and is now one of its landmarks."],
+      text: ["قلعة في قلب الهفوف تجمع بين العمارة العسكرية والدينية، يتوسطها مسجد بقبة كبيرة، ولهذا يُعرف أيضًا بقصر القبة. بُني في القرن السادس عشر الميلادي ثم صار قاعدة عسكرية عثمانية، وهو اليوم من أبرز معالم الأحساء.", "A fort in the heart of Hofuf that blends military and religious architecture, with a great domed mosque at its centre, which is why it is also called the Palace of the Dome. Built in the 16th century and later used as an Ottoman military base, it is now one of Al-Ahsa's landmarks."],
       note: ["يقع قرب سوق القيصرية، فاجمعهما في جولة واحدة.", "It is close to Al-Qaisariya Souq, so visit both together."]
     },
     {
-      id: "qaisariya", region: "ahsa", cat: "experience", lat: 25.3796, lon: 49.5878, hours: 1.5, cost: 0, img: "qaisariya",
+      id: "qaisariya", region: "ahsa", link: "https://www.visitsaudi.com/en/al-ahsa/stories/al-ahsa-activities-for-the-whole-family", cat: "experience", lat: 25.3796, lon: 49.5878, hours: 1.5, cost: 0, img: "qaisariya",
       name: ["سوق القيصرية", "Al-Qaisariya Souq"],
       where: ["وسط الهفوف", "Central Hofuf"],
       costLabel: ["مجانًا", "Free"],
       best: ["العصر والمساء", "Afternoon and evening"],
       alt: ["ممرات سوق القيصرية المسقوف في الهفوف", "The covered lanes of Al-Qaisariya Souq in Hofuf"],
       short: ["سوق مسقوف للبشوت والتمور والبهارات.", "A covered market of bishts, dates and spices."],
-      text: ["سوق شعبي مسقوف في وسط الهفوف يعود إلى العهد العثماني، تتجاور فيه دكاكين البشوت والتمور والبهارات والعطور، وهو جزء من موقع واحة الأحساء في قائمة التراث العالمي.", "A covered traditional market in central Hofuf dating from the Ottoman era, where shops selling bishts, dates, spices and perfumes stand side by side. It is part of the Al-Ahsa Oasis World Heritage Site."],
+      text: ["من أقدم أسواق المملكة، سوق مسقوف في وسط الهفوف فيه أكثر من 420 دكانًا تحت أقبية وممرات ضيقة، تتجاور فيها دكاكين البشوت والتمور والبهارات والعطور، وهو جزء من موقع واحة الأحساء في قائمة التراث العالمي.", "One of the oldest markets in the Kingdom: a covered souq in central Hofuf with more than 420 shops under vaulted roofs, where stalls selling bishts, dates, spices and perfumes stand side by side. It is part of the Al-Ahsa Oasis World Heritage Site."],
       note: ["البشت الحساوي من أشهر ما يُشترى هنا.", "The Hasawi bisht is one of the best-known buys here."]
     },
     {
-      id: "tabukcastle", region: "tabuk", cat: "history", lat: 28.3972, lon: 36.5789, hours: 1, cost: 0, img: "tabukCastle",
+      id: "tabukcastle", region: "tabuk", link: "https://www.visitsaudi.com/en/tabuk/attractions/islamic-archaeological-tabuk-castle", cat: "history", lat: 28.3972, lon: 36.5789, hours: 1, cost: 0, img: "tabukCastle",
       name: ["قلعة تبوك", "Tabuk Castle"],
       where: ["وسط مدينة تبوك", "Central Tabuk"],
       costLabel: ["مجانًا", "Free"],
@@ -601,7 +601,7 @@
       note: ["قريبة من سوق تبوك القديم.", "Close to Tabuk's old market."]
     },
     {
-      id: "disah", region: "tabuk", cat: "nature", lat: 27.6311, lon: 36.5494, hours: 5, cost: 0, img: "disah",
+      id: "disah", region: "tabuk", link: "https://www.visitsaudi.com/en/tabuk/stories/must-try-day-trips-in-tabuk", cat: "nature", lat: 27.6311, lon: 36.5494, hours: 5, cost: 0, img: "disah",
       name: ["وادي الديسة", "Wadi Al-Disah"],
       where: ["جنوب منطقة تبوك", "Southern Tabuk Province"],
       costLabel: ["دون تذكرة", "No ticket"],
@@ -612,7 +612,7 @@
       note: ["الطريق داخل الوادي يحتاج سيارة دفع رباعي، ولا تدخله وقت السيول.", "The track inside the valley needs a 4x4; stay out during flash floods."]
     },
     {
-      id: "hisma", region: "tabuk", cat: "nature", lat: 28.85, lon: 35.75, hours: 4, cost: 0, img: "tabukHero",
+      id: "hisma", region: "tabuk", link: "https://www.visitsaudi.com/en/tabuk", cat: "nature", lat: 28.85, lon: 35.75, hours: 4, cost: 0, img: "tabukHero",
       name: ["صحراء حسمى", "Hisma Desert"],
       where: ["شمال غرب تبوك", "Northwest of Tabuk"],
       costLabel: ["دون تذكرة", "No ticket"],
@@ -623,7 +623,7 @@
       note: ["لا تدخل الصحراء دون دليل أو سيارتين على الأقل.", "Do not go into the desert without a guide or at least two cars."]
     },
     {
-      id: "jubbah", region: "hail", cat: "history", lat: 28.02, lon: 40.93, hours: 3, cost: null, img: "jubbah",
+      id: "jubbah", region: "hail", link: "https://www.visitsaudi.com/en/hail/stories/hail-iconic-heritage-sites", cat: "history", lat: 28.02, lon: 40.93, hours: 3, cost: null, img: "jubbah",
       name: ["الرسوم الصخرية في جبة", "Jubbah Rock Art"],
       where: ["نحو 100 كم شمال غرب حائل", "About 100 km northwest of Ha'il"],
       costLabel: ["تحقق قبل الزيارة", "Check before visiting"],
@@ -634,7 +634,7 @@
       note: ["الطريق طويل، فخصص لجبة نصف يوم على الأقل.", "The drive is long, so set aside at least half a day."]
     },
     {
-      id: "nayif", region: "hail", cat: "experience", lat: 28.0236, lon: 40.9368, hours: 1, cost: null, img: "nayif",
+      id: "nayif", region: "hail", link: "https://www.visitsaudi.com/en/hail/stories/hail-iconic-heritage-sites", cat: "experience", lat: 28.0236, lon: 40.9368, hours: 1, cost: null, img: "nayif",
       name: ["متحف قصر النايف في جبة", "Al-Nayif Palace Museum, Jubbah"],
       where: ["بلدة جبة", "Jubbah town"],
       costLabel: ["تحقق قبل الزيارة", "Check before visiting"],
@@ -645,7 +645,7 @@
       note: ["مكمّل لزيارة موقع الرسوم الصخرية.", "A good companion to the rock art site."]
     },
     {
-      id: "aarif", region: "hail", cat: "history", lat: 27.5171, lon: 41.7033, hours: 1, cost: 0, img: "aarif",
+      id: "aarif", region: "hail", link: "https://www.visitsaudi.com/en/hail", cat: "history", lat: 27.5171, lon: 41.7033, hours: 1, cost: 0, img: "aarif",
       name: ["قلعة أعيرف", "A'arif Fort"],
       where: ["وسط مدينة حائل", "Central Ha'il"],
       costLabel: ["مجانًا", "Free"],
@@ -712,6 +712,7 @@
     place_1: ["مكان واحد", "1 place"],
     place_2: ["مكانان", "2 places"],
     places_n: ["{n} أماكن", "{n} places"],
+    places_many: ["{n} مكانًا", "{n} places"],
     day_n: ["اليوم {n}", "Day {n}"],
     day_1: ["يوم", "day"],
     days_n: ["أيام", "days"],
@@ -1087,6 +1088,17 @@
     use_location: ["استخدم موقعي", "Use my location"],
     locating: ["جارٍ تحديد موقعك", "Finding you"],
     km_straight: ["كم بخط مستقيم", "km in a straight line"],
+    km_road: ["كم بالطريق", "km by road"],
+    drive_road: ["مدة القيادة", "Driving time"],
+    road_note: ["حسب مسار الطريق من {from} إلى {to}.", "Following the road from {from} to {to}."],
+    approx_line: ["مسافة تقريبية بخط مستقيم", "Approximate straight-line distance"],
+    dur_hm: ["{h} س {m} د", "{h} h {m} min"],
+    dur_m: ["{m} د", "{m} min"],
+    d_official: ["الموقع الرسمي والحجز", "Official site & booking"],
+    acc_delete_title: ["حذف الحساب", "Delete account"],
+    acc_delete_btn: ["احذف حسابي", "Delete my account"],
+    acc_delete_confirm: ["اكتب كلمة المرور لتأكيد الحذف", "Enter your password to confirm"],
+    t_deleted: ["حُذف حسابك وكل بياناته", "Your account and its data were deleted"],
     drive_hours: ["ساعات قيادة تقريبًا", "hours' drive, roughly"],
     distance_note: ["المسافة من {from} إلى {to}. تقدير القيادة مبني على متوسط سرعة 95 كم/س، والطريق الفعلي أطول من الخط المستقيم.", "Distance from {from} to {to}. Driving time assumes 95 km/h, and real roads are longer than a straight line."],
     distance_hint: ["تقدير القيادة مبني على المسافة المستقيمة وسرعة متوسطة، والطريق الفعلي أطول.", "Driving estimates use straight-line distance and an average speed; real roads are longer."],
@@ -1417,8 +1429,9 @@
       const H = 180;
       const data = new Float32Array(W * H * 3);
       let row = 0;
+      const later = (fn) => (window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 120 }) : setTimeout(fn, 16));
       const step = () => {
-        const end = Math.min(H, row + 10);
+        const end = Math.min(H, row + 3);
         for (; row < end; row += 1) {
           const b = 45 - (row + 0.5) * 0.5;
           for (let col = 0; col < W; col += 1) {
@@ -1429,12 +1442,52 @@
             data[i + 2] = c[2];
           }
         }
-        if (row < H) setTimeout(step, 0);
-        else resolve({ W, H, data });
+        if (row < H) later(step);
+        else resolve({ W, H, data, grains: makeGrains(W, H, data) });
       };
-      setTimeout(step, 60);
+      later(step);
     });
     return galaxyJob;
+  };
+
+  const toVec = (ra, dec) => [Math.cos(dec) * Math.cos(ra), Math.cos(dec) * Math.sin(ra), Math.sin(dec)];
+
+  const makeGrains = (W, H, data) => {
+    const jd = Astro.jd(Date.now());
+    const rnd = mulberry(20261211);
+    const grains = [];
+    let guard = 0;
+    while (grains.length < 7000 && guard < 120000) {
+      guard += 1;
+      const col = Math.floor(rnd() * W);
+      const row = Math.floor(rnd() * H);
+      const g = data[(row * W + col) * 3 + 1];
+      if (rnd() > clamp((g + 0.03) * 1.5, 0, 1)) continue;
+      const l = -180 + (col + rnd()) * 0.5;
+      const b = 45 - (row + rnd()) * 0.5;
+      const [raH, decD] = Astro.galactic(l < 0 ? l + 360 : l, b);
+      const [ra, dec] = Astro.precess(raH, decD, jd);
+      const core = Math.exp(-((l / 30) ** 2));
+      grains.push({ v: toVec(ra, dec), a: 0.35 + rnd() * 0.65, warm: core * 0.6 + rnd() * 0.2 });
+    }
+    return grains;
+  };
+
+  let plane = null;
+  const buildPlane = () => {
+    if (plane) return plane;
+    const jd = Astro.jd(Date.now());
+    const weightL = (l) => {
+      const dl = Math.min(l, 360 - l);
+      return 0.22 + 0.6 * Math.exp(-((dl / 48) ** 2)) + 0.32 * Math.exp(-(((l - 78) / 16) ** 2)) + 0.26 * Math.exp(-(((l - 287) / 14) ** 2)) + 0.14 * Math.exp(-(((l - 27) / 8) ** 2)) + 0.08 * Math.exp(-(((l - 135) / 30) ** 2));
+    };
+    plane = [];
+    for (let l = 0; l < 360; l += 3) {
+      const [raH, decD] = Astro.galactic(l, 0);
+      const [ra, dec] = Astro.precess(raH, decD, jd);
+      plane.push({ l, ra, dec, v: toVec(ra, dec), w: weightL(l) });
+    }
+    return plane;
   };
 
   let catalog = null;
@@ -1442,7 +1495,6 @@
     if (catalog) return catalog;
     const data = window.GUIDE_DATA.SKY;
     const jd = Astro.jd(Date.now());
-    const toVec = (ra, dec) => [Math.cos(dec) * Math.cos(ra), Math.cos(dec) * Math.sin(ra), Math.sin(dec)];
     const idx = {};
     for (let i = 0; i < 64; i += 1) idx[B64[i]] = i;
     const stars = [];
@@ -1466,41 +1518,7 @@
       const [ra, dec] = Astro.precess(o[1], o[2], jd);
       return { v: toVec(ra, dec), mag: o[3] };
     });
-    const rnd = mulberry(20261211);
-    const gauss = () => {
-      let u = 0;
-      let w = 0;
-      while (u === 0) u = rnd();
-      while (w === 0) w = rnd();
-      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * w);
-    };
-    const weightL = (l) => {
-      const dl = Math.min(l, 360 - l);
-      return 0.22 + 0.6 * Math.exp(-((dl / 48) ** 2)) + 0.32 * Math.exp(-(((l - 78) / 16) ** 2)) + 0.26 * Math.exp(-(((l - 287) / 14) ** 2)) + 0.14 * Math.exp(-(((l - 27) / 8) ** 2)) + 0.08 * Math.exp(-(((l - 135) / 30) ** 2));
-    };
-    const grains = [];
-    let guard = 0;
-    while (grains.length < 7000 && guard < 90000) {
-      guard += 1;
-      const l = rnd() * 360;
-      if (rnd() > weightL(l) / 1.3) continue;
-      const dl = Math.min(l, 360 - l);
-      const sigma = 2.6 + 5.5 * Math.exp(-((dl / 22) ** 2)) + 1.2 * Math.exp(-(((l - 78) / 14) ** 2));
-      const b = gauss() * sigma;
-      const c = galaxyAt(l > 180 ? l - 360 : l, b);
-      if (rnd() > clamp((c[1] + 0.04) * 1.6, 0, 1)) continue;
-      const [raH, decD] = Astro.galactic(l, b);
-      const [ra, dec] = Astro.precess(raH, decD, jd);
-      const core = Math.exp(-((dl / 30) ** 2));
-      grains.push({ v: toVec(ra, dec), a: 0.35 + rnd() * 0.65, warm: core * 0.6 + rnd() * 0.2 });
-    }
-    const plane = [];
-    for (let l = 0; l < 360; l += 3) {
-      const [raH, decD] = Astro.galactic(l, 0);
-      const [ra, dec] = Astro.precess(raH, decD, jd);
-      plane.push({ l, ra, dec, v: toVec(ra, dec), w: weightL(l) });
-    }
-    catalog = { stars, bright: stars.filter((s) => s.mag <= 3.4), faint: stars.filter((s) => s.mag > 3.4), dso, grains, plane };
+    catalog = { stars, bright: stars.filter((s) => s.mag <= 3.4), faint: stars.filter((s) => s.mag > 3.4), dso };
     return catalog;
   };
 
@@ -1531,12 +1549,8 @@
       this.mwCanvas = document.createElement("canvas");
       this.mwKey = "";
       this.gal = null;
+      this.galWait = false;
       this.onState = opts.onState || null;
-      buildCatalog();
-      buildGalaxy().then((gal) => {
-        this.gal = gal;
-        this.mwKey = "";
-      });
       this.resize();
       this.autoHeading();
     }
@@ -1581,13 +1595,12 @@
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = this.canvas.clientWidth || 300;
       const h = this.canvas.clientHeight || 200;
+      if (w === this.w && h === this.h && dpr === this.dpr) return;
       this.w = w;
       this.h = h;
       this.dpr = dpr;
       this.canvas.width = Math.round(w * dpr);
       this.canvas.height = Math.round(h * dpr);
-      this.mwCanvas.width = Math.round(w * dpr);
-      this.mwCanvas.height = Math.round(h * dpr);
       this.mwKey = "";
       this.layout();
     }
@@ -1659,14 +1672,14 @@
     }
 
     autoHeading() {
-      const cat = buildCatalog();
+      const pl = buildPlane();
       const jd = Astro.jd(this.simNow());
       const lst = Astro.lst(jd, this.lon);
       let best = 180;
       let bestScore = -1;
       for (let a = 0; a < 360; a += 10) {
         let score = 0;
-        cat.plane.forEach((p) => {
+        pl.forEach((p) => {
           const [alt, az] = Astro.horizontal(p.ra, p.dec, lst, this.lat);
           if (alt < 6 || alt > 75) return;
           let da = Math.abs(az - a);
@@ -1688,7 +1701,7 @@
         this.autoHeading();
         return;
       }
-      const cat = buildCatalog();
+      const pl = buildPlane();
       const st = this.compute();
       let best = this.heading;
       let bestScore = -1;
@@ -1696,7 +1709,7 @@
         this.setHeading(a);
         const M = this.matrices(st);
         let score = 0;
-        cat.plane.forEach((p) => {
+        pl.forEach((p) => {
           const pt = this.place(M, p.v);
           if (!pt || pt[2] < 0.08) return;
           const i = Math.round(clamp(pt[0] / this.w, 0, 1) * (mask.length - 1));
@@ -1740,6 +1753,12 @@
       const key = `${Math.round(st.lst * 30)}|${this.heading.toFixed(2)}|${this.w}|${this.h}|${this.fov.toFixed(2)}|${Math.round(mw * 40)}|${Math.round(limit * 10)}|${Math.round(st.dark * 40)}|${this.gal ? 1 : 0}`;
       if (key === this.mwKey) return;
       this.mwKey = key;
+      const cw = Math.round(this.w * this.dpr);
+      const chh = Math.round(this.h * this.dpr);
+      if (this.mwCanvas.width !== cw || this.mwCanvas.height !== chh) {
+        this.mwCanvas.width = cw;
+        this.mwCanvas.height = chh;
+      }
       const g = this.mwCanvas.getContext("2d");
       const kx = this.mwCanvas.width / this.w;
       g.setTransform(1, 0, 0, 1, 0, 0);
@@ -1826,9 +1845,9 @@
       }
       g.setTransform(kx, 0, 0, kx, 0, 0);
       g.globalCompositeOperation = "lighter";
-      if (mw > 0.01) {
+      if (mw > 0.01 && this.gal) {
         const ga = 0.3 * mw;
-        cat.grains.forEach((p) => {
+        this.gal.grains.forEach((p) => {
           const pt = this.place(M, p.v);
           if (!pt) return;
           const ext = smooth(0, 0.2, pt[2]);
@@ -1900,6 +1919,13 @@
       ctx.clearRect(0, 0, this.w, this.h);
       this.paintSky(st);
       if (st.dark >= 0.03) {
+        if (!this.galWait) {
+          this.galWait = true;
+          buildGalaxy().then((gal) => {
+            this.gal = gal;
+            this.mwKey = "";
+          });
+        }
         const M = this.matrices(st);
         const ml = Math.min(st.moonLight * 1.5, 1);
         const limit = 1.4 + 4.9 * st.dark - 1.5 * ml;
@@ -2337,24 +2363,38 @@ gl_FragColor=acc;
       const small = "temperature_2m,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m";
       const base = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&timezone=Asia%2FRiyadh&forecast_days=16&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset`;
       let data = null;
-      for (const vars of [full, small]) {
+      let aq = null;
+      let proxied = false;
+      if (this.useProxy && (await this.useProxy())) {
         try {
-          const r = await fetch(`${base}&current=${vars}`);
+          const r = await fetch(`api/weather?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}`, { credentials: "same-origin" });
           if (r.ok) {
-            data = await r.json();
-            break;
+            const j = await r.json();
+            data = j.forecast;
+            aq = j.air;
+            proxied = true;
           }
         } catch {}
       }
-      if (!data || !data.current) throw new Error("weather");
-      let dust = 0;
-      try {
-        const r = await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&current=dust,pm10`);
-        if (r.ok) {
-          const aq = await r.json();
-          dust = (aq.current && (aq.current.dust || 0)) || 0;
+      if (!data || !data.current) {
+        for (const vars of [full, small]) {
+          try {
+            const r = await fetch(`${base}&current=${vars}`);
+            if (r.ok) {
+              data = await r.json();
+              break;
+            }
+          } catch {}
         }
-      } catch {}
+      }
+      if (!data || !data.current) throw new Error("weather");
+      if (!proxied) {
+        try {
+          const r = await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&current=dust,pm10`);
+          if (r.ok) aq = await r.json();
+        } catch {}
+      }
+      const dust = (aq && aq.current && (aq.current.dust || 0)) || 0;
       const c = data.current;
       const cover = (c.cloud_cover || 0) / 100;
       return {
@@ -2406,6 +2446,21 @@ gl_FragColor=acc;
   const skylineCache = new Map();
   const detectSkyline = (src) => {
     if (skylineCache.has(src)) return skylineCache.get(src);
+    const key = `sky2:${src}`;
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || "null");
+      if (saved) {
+        const hit = Promise.resolve(saved);
+        skylineCache.set(src, hit);
+        return hit;
+      }
+    } catch {}
+    const keep = (value) => {
+      try {
+        if (value) localStorage.setItem(key, JSON.stringify(value.values ? { ...value, values: value.values.map((v) => Math.round(v * 1000) / 1000) } : value));
+      } catch {}
+      return value;
+    };
     const job = new Promise((resolve) => {
       const img = new Image();
       img.crossOrigin = "anonymous";
@@ -2463,7 +2518,7 @@ gl_FragColor=acc;
             return win[Math.floor(win.length / 2)];
           });
           const mean = smoothed.reduce((s, v) => s + v, 0) / smoothed.length;
-          resolve(mean < 0.04 ? { none: true } : { values: smoothed, mean, max: Math.max(...smoothed), w: img.naturalWidth, h: img.naturalHeight });
+          resolve(keep(mean < 0.04 ? { none: true } : { values: smoothed, mean, max: Math.max(...smoothed), w: img.naturalWidth, h: img.naturalHeight }));
         } catch {
           resolve(null);
         }
@@ -2507,7 +2562,7 @@ gl_FragColor=acc;
   const num = (n, digits = 0) => Number(n).toLocaleString("en-US", { maximumFractionDigits: digits, minimumFractionDigits: 0 });
   const hoursText = (h) => (h === 1 ? t("hour_1") : h === 2 ? t("hour_2") : h === 1.5 ? t("hour_15") : t("hours_n", { n: num(h, 1) }));
   const daysText = (n) => (isEn ? `${n} ${n === 1 ? "day" : "days"}` : n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n <= 10 ? `${n} أيام` : `${n} يومًا`);
-  const placesText = (n) => (n === 1 ? t("place_1") : n === 2 ? t("place_2") : t("places_n", { n: num(n) }));
+  const placesText = (n) => (n === 1 ? t("place_1") : n === 2 ? t("place_2") : t(isEn || n <= 10 ? "places_n" : "places_many", { n: num(n) }));
   const dateText = (stamp) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(new Date(stamp));
   const todayISO = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Riyadh" }).format(new Date());
   const distanceKm = (a, b) => {
@@ -2684,9 +2739,10 @@ gl_FragColor=acc;
       if ("status" in body) out.status = body.status === "done" ? "done" : "planned";
       if ("rating" in body) out.rating = Math.max(0, Math.min(5, Number(body.rating) || 0));
       if ("note" in body) out.note = String(body.note || "").slice(0, 500);
+      if ("km" in body) out.km = Math.max(0, Math.min(20000, Number(body.km) || 0));
       return out;
     };
-    const tripJson = (tr) => ({ id: tr.id, name: tr.name, days: tr.days, start: tr.start || "", status: tr.status || "planned", rating: tr.rating || 0, note: tr.note || "", created: tr.created, updated: tr.updated });
+    const tripJson = (tr) => ({ id: tr.id, name: tr.name, days: tr.days, start: tr.start || "", status: tr.status || "planned", rating: tr.rating || 0, note: tr.note || "", km: tr.km || 0, created: tr.created, updated: tr.updated });
     const msgJson = (m, admin) => ({ id: m.id, topic: m.topic, message: m.message, reply: m.reply || "", replied: Boolean(m.replied), date: m.date, name: m.name, username: m.username || "", ...(admin ? { email: m.email || "" } : {}) });
 
     return async (method, path, body = {}) => {
@@ -2718,6 +2774,17 @@ gl_FragColor=acc;
         return { ok: true };
       }
       if (head === "me") {
+        if (parts[1] === "delete" && method === "POST") {
+          const user = await need();
+          const [digest] = await hash(String(body.password || ""), user.salt);
+          if (digest !== user.hash) throw fail("bad_credentials", 401);
+          for (const tr of await LocalDB.find("trips", "user", user.id)) await LocalDB.del("trips", tr.id);
+          for (const f of await LocalDB.find("favorites", "user", user.id)) await LocalDB.del("favorites", [user.id, f.place]);
+          for (const m of await LocalDB.find("messages", "user", user.id)) await LocalDB.del("messages", m.id);
+          await LocalDB.del("users", user.id);
+          store.remove("guide-session");
+          return { ok: true };
+        }
         if (method === "PUT") {
           const user = await need();
           user.displayName = String(body.displayName || "").trim().slice(0, 40) || user.displayName;
@@ -2831,6 +2898,56 @@ gl_FragColor=acc;
       }
     };
   })();
+
+  const Routes = (() => {
+    const cache = new Map();
+    const lineKm = (pts) => pts.reduce((sum, p, i) => (i ? sum + distanceKm(pts[i - 1], p) : 0), 0);
+    const direct = async (pts) => {
+      const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${pts.map((p) => `${p.lon.toFixed(5)},${p.lat.toFixed(5)}`).join(";")}?overview=false`);
+      const j = await r.json();
+      if (j.code !== "Ok" || !j.routes || !j.routes.length) throw new Error("route");
+      return { km: Math.round(j.routes[0].distance / 100) / 10, minutes: Math.round(j.routes[0].duration / 6) / 10 };
+    };
+    return {
+      lineKm,
+      get(pts) {
+        if (pts.length < 2) return Promise.resolve({ km: 0, minutes: 0, road: true });
+        const key = pts.map((p) => `${p.lat.toFixed(4)},${p.lon.toFixed(4)}`).join(";");
+        if (cache.has(key)) return cache.get(key);
+        let stored = null;
+        try {
+          stored = JSON.parse(sessionStorage.getItem(`rt:${key}`) || "null");
+        } catch {}
+        if (stored) {
+          const hit = Promise.resolve(stored);
+          cache.set(key, hit);
+          return hit;
+        }
+        const job = API.mode()
+          .then((m) => (m === "server" ? API.call("GET", `route?p=${encodeURIComponent(key)}`) : direct(pts)))
+          .then((r) => {
+            const v = { km: r.km, minutes: r.minutes, road: true };
+            try {
+              sessionStorage.setItem(`rt:${key}`, JSON.stringify(v));
+            } catch {}
+            return v;
+          })
+          .catch(() => ({ km: Math.round(lineKm(pts)), minutes: 0, road: false }));
+        cache.set(key, job);
+        return job;
+      }
+    };
+  })();
+
+  const durText = (minutes) => {
+    const h = Math.floor(minutes / 60);
+    const m = Math.round(minutes % 60);
+    return h ? t("dur_hm", { h: num(h), m: num(m) }) : t("dur_m", { m: num(Math.max(1, m)) });
+  };
+
+  KIT.Weather.useProxy = () => API.mode().then((m) => m === "server");
+
+  const tripKm = (tr) => (tr.km > 0 ? tr.km : tr.days.reduce((a, d) => a + pathKm(d), 0));
 
   const errorText = (err) => {
     const key = `err_${(err && err.code) || "generic"}`;
@@ -3017,7 +3134,13 @@ gl_FragColor=acc;
     if (!header) return;
     const toggle = $(".nav-toggle");
     const nav = $("#site-nav");
-    const onScroll = () => header.classList.toggle("is-solid", window.scrollY > 40);
+    let solid = null;
+    const onScroll = () => {
+      const now = window.scrollY > 40;
+      if (now === solid) return;
+      solid = now;
+      header.classList.toggle("is-solid", now);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     const setOpen = (open) => {
@@ -3247,7 +3370,7 @@ gl_FragColor=acc;
       }
       const src = this.img.currentSrc || this.img.src;
       if (!src) return;
-      const job = await KIT.detectSkyline(src.replace(/\/(960|1280)px-/, "/640px-"));
+      const job = await KIT.detectSkyline(src.replace(/\/(960|1280)px-/, "/500px-"));
       this.job = job;
       this.mapSkyline();
       this.apply(true);
@@ -3441,7 +3564,7 @@ gl_FragColor=acc;
     }
 
     frame(time) {
-      if (time - this.lastFrame < 33) return;
+      if (time - this.lastFrame < 50) return;
       this.lastFrame = time;
       if (time - this.lastApply > 1500) this.apply();
       if (!this.noSky) {
@@ -3652,6 +3775,7 @@ gl_FragColor=acc;
           <button type="button" class="btn btn-ghost fav-btn" data-fav aria-pressed="${fav}">${esc(t(fav ? "d_unfav" : "d_fav"))}</button>
           <button type="button" class="btn btn-ghost" data-speak aria-pressed="false">${esc(t("d_listen"))}</button>
           <a class="btn btn-ghost" href="${maps}" target="_blank" rel="noopener">${esc(t("d_maps"))}</a>
+          ${p.link ? `<a class="btn btn-ghost" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(t("d_official"))}</a>` : ""}
         </div>`;
     };
 
@@ -4204,7 +4328,7 @@ gl_FragColor=acc;
           return `<section class="day${i === state.active ? " is-active" : ""}" data-day="${i}" aria-label="${esc(t("day_n", { n: i + 1 }))}">
             <div class="day-head">
               <button type="button" class="day-title" data-day-select="${i}" aria-pressed="${i === state.active}">${esc(t("day_n", { n: i + 1 }))}</button>
-              <span class="day-stats"><span>${esc(t("hours_short", { n: num(hrs, 1) }))}</span><span>${num(dayCost(d))} ${esc(t("sar"))}</span>${km ? `<span>${num(km)} ${esc(t("km"))}</span>` : ""}</span>
+              <span class="day-stats"><span>${esc(t("hours_short", { n: num(hrs, 1) }))}</span><span>${num(dayCost(d))} ${esc(t("sar"))}</span><span data-day-km="${i}"${km ? ` title="${esc(t("approx_line"))}"` : " hidden"}>≈ ${num(km)} ${esc(t("km"))}</span></span>
             </div>
             <ol class="day-list" data-day="${i}">${d
               .map(
@@ -4222,12 +4346,43 @@ gl_FragColor=acc;
         })
         .join("");
     };
+    let roadToken = 0;
+    let roadKm = [];
+    const paintRoads = () => {
+      roadKm.forEach((r, i) => {
+        const el = $(`[data-day-km="${i}"]`, board);
+        if (!el || !r || !r.km) return;
+        el.hidden = false;
+        el.textContent = r.road ? `${num(r.km)} ${t("km")} · ${durText(r.minutes)}` : `≈ ${num(r.km)} ${t("km")}`;
+        if (r.road) el.removeAttribute("title");
+        else el.title = t("approx_line");
+      });
+      const done = roadKm.length === state.days.length && roadKm.every(Boolean);
+      if (!done) return;
+      const total = roadKm.reduce((s, r) => s + r.km, 0);
+      $("#sum-km").textContent = roadKm.every((r) => r.road) ? num(Math.round(total)) : `≈ ${num(Math.round(total))}`;
+    };
+    const updateRoads = () => {
+      const token = ++roadToken;
+      roadKm = state.days.map((d) => (d.length < 2 ? { km: 0, minutes: 0, road: true } : null));
+      state.days.forEach((d, i) => {
+        if (d.length < 2) return;
+        Routes.get(d.map((id) => byId[id])).then((r) => {
+          if (token !== roadToken) return;
+          roadKm[i] = r;
+          paintRoads();
+        });
+      });
+      paintRoads();
+    };
+    const currentKm = () => (roadKm.length === state.days.length && roadKm.every(Boolean) ? roadKm.reduce((s, r) => s + r.km, 0) : state.days.reduce((s, d) => s + pathKm(d), 0));
     const renderSummary = () => {
       const all = state.days.flat();
       $("#sum-places").textContent = num(all.length);
       $("#sum-hours").textContent = num(state.days.reduce((s, d) => s + dayHours(d), 0), 1);
       $("#sum-cost").textContent = num(state.days.reduce((s, d) => s + dayCost(d), 0));
-      $("#sum-km").textContent = num(state.days.reduce((s, d) => s + pathKm(d), 0));
+      $("#sum-km").textContent = `≈ ${num(state.days.reduce((s, d) => s + pathKm(d), 0))}`;
+      updateRoads();
       dayCount.textContent = state.days.length;
       $("#day-minus").disabled = state.days.length <= 1;
       $("#day-plus").disabled = state.days.length >= MAX_DAYS;
@@ -4431,7 +4586,7 @@ gl_FragColor=acc;
       }
       requireLogin(async () => {
         try {
-          const payload = { name, days: state.days, start: state.start || "" };
+          const payload = { name, days: state.days, start: state.start || "", km: Math.round(currentKm() * 10) / 10 };
           let r;
           if (state.id) {
             try {
@@ -4769,10 +4924,18 @@ gl_FragColor=acc;
         const frame = $("#dest-map");
         if (frame) frame.src = `https://www.google.com/maps?q=${r.lat},${r.lon}&z=${Math.min(r.zoom + 1, 12)}&output=embed`;
         if (!from) return;
-        const d = distanceKm(from, r);
-        $("#d-km").textContent = num(Math.round(d));
-        $("#d-drive").textContent = num((d * 1.3) / 95, 1);
-        $("#d-note").textContent = t("distance_note", { from: from.label, to: L(r.name) });
+        const ask = `${from.lat},${from.lon}>${r.id}`;
+        show.last = ask;
+        $("#d-km").textContent = "…";
+        $("#d-drive").textContent = "…";
+        Routes.get([from, r]).then((res) => {
+          if (show.last !== ask) return;
+          $("#d-km").textContent = num(Math.round(res.km));
+          $("#d-drive").textContent = res.road ? durText(res.minutes) : num((res.km * 1.3) / 95, 1);
+          $("#d-km-label").textContent = t(res.road ? "km_road" : "km_straight");
+          $("#d-drive-label").textContent = t(res.road ? "drive_road" : "drive_hours");
+          $("#d-note").textContent = t(res.road ? "road_note" : "distance_note", { from: from.label, to: L(r.name) });
+        });
       };
       city.addEventListener("change", () => {
         if (!city.value) return;
@@ -4853,7 +5016,7 @@ gl_FragColor=acc;
         })
       );
       const visitedPlaces = new Set(done.flatMap((tr) => tr.days.flat()));
-      const km = done.reduce((s, tr) => s + tr.days.reduce((a, d) => a + pathKm(d), 0), 0);
+      const km = done.reduce((s, tr) => s + tripKm(tr), 0);
       const upcoming = trips.filter((tr) => tr.status !== "done" && tr.start && tr.start >= today).sort((a, b) => a.start.localeCompare(b.start))[0];
       root.innerHTML = `
         <div class="acc-head">
@@ -4901,7 +5064,11 @@ gl_FragColor=acc;
             ${msgs.length ? `<ul class="sent-list">${msgs.map((m) => messageItem(m)).join("")}</ul>` : `<p class="empty">${esc(t("acc_msgs_empty"))}</p>`}
           </section>
         </div>
-        ${u.isAdmin ? `<section class="panel acc-admin" aria-labelledby="acc-admin-t"><div class="section-head"><h3 id="acc-admin-t">${esc(t("admin_title"))}</h3><span class="fine" id="admin-stats"></span></div><ul class="sent-list" id="admin-list"></ul></section>` : ""}`;
+        ${u.isAdmin ? `<section class="panel acc-admin" aria-labelledby="acc-admin-t"><div class="section-head"><h3 id="acc-admin-t">${esc(t("admin_title"))}</h3><span class="fine" id="admin-stats"></span></div><ul class="sent-list" id="admin-list"></ul></section>` : ""}
+        <details class="acc-delete">
+          <summary>${esc(t("acc_delete_title"))}</summary>
+          <form id="acc-delete-form"><label class="sr-only" for="acc-delete-pass">${esc(t("acc_delete_confirm"))}</label><input type="password" id="acc-delete-pass" autocomplete="current-password" placeholder="${esc(t("acc_delete_confirm"))}" required><button type="submit" class="btn btn-danger btn-sm">${esc(t("acc_delete_btn"))}</button></form>
+        </details>`;
 
       let hf = "all";
       const drawHistory = () => {
@@ -4919,7 +5086,7 @@ gl_FragColor=acc;
                     <span class="trip-status">${esc(t(state === "done" ? "status_done" : state === "upcoming" ? "status_upcoming" : "status_planned"))}</span>
                     <h4>${esc(tr.name)}</h4>
                     <span class="saved-regions">${regs.map((id) => `<i style="--c:${COLORS[id]}">${esc(L(regionById[id].name))}</i>`).join("")}</span>
-                    <span class="trip-meta">${esc(t("trip_meta", { d: daysText(tr.days.length), p: placesText(count) }))} · ${num(tr.days.reduce((a, d) => a + pathKm(d), 0))} ${esc(t("km"))}</span>
+                    <span class="trip-meta">${esc(t("trip_meta", { d: daysText(tr.days.length), p: placesText(count) }))} · ${num(Math.round(tripKm(tr)))} ${esc(t("km"))}</span>
                   </div>
                   <div class="trip-controls">
                     <label class="field-inline"><span>${esc(t("trip_date"))}</span><input type="date" value="${esc(tr.start || "")}" data-start></label>
@@ -5021,6 +5188,17 @@ gl_FragColor=acc;
           .catch(() => ($("#forecast").innerHTML = `<p class="fine">${esc(t("wx_failed"))}</p>`));
       }
       $("#logout").addEventListener("click", () => Auth.logout());
+      $("#acc-delete-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          await API.call("POST", "me/delete", { password: $("#acc-delete-pass").value });
+          Auth.set(null);
+          Favs.load();
+          toast(t("t_deleted"));
+        } catch (ex) {
+          toast(errorText(ex));
+        }
+      });
       $("#acc-name").addEventListener("submit", async (e) => {
         e.preventDefault();
         try {
