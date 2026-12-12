@@ -94,7 +94,7 @@
       extras: { film: "z8A0LpX7_yM", poster: "filmPoster", sound: "media/desert-wind.mp3" }
     },
     {
-      id: "riyadh",
+      id: "riyadh", film: { id: "BHemRvVSFIE", poster: "turaif", title: ["جولة مصوّرة في حي الطريف", "A filmed walk through At-Turaif"], text: ["مشاهد من حي الطريف في الدرعية، أول عاصمة للدولة السعودية وأحد مواقع التراث العالمي.", "Footage of At-Turaif in Diriyah, the first capital of the Saudi state and a World Heritage Site."] },
       theme: "riyadh",
       name: ["الرياض", "Riyadh"],
       province: ["منطقة الرياض", "Riyadh Province"],
@@ -140,7 +140,7 @@
       ]
     },
     {
-      id: "jeddah",
+      id: "jeddah", film: { id: "KJgYXgxx35A", poster: "alawi", title: ["نكهات جدة التاريخية", "The flavours of Historic Jeddah"], text: ["الشيف بسمة الخريجي تأخذك بين أزقة البلد وأسواقها لتتذوق نكهات عمرها قرون.", "Chef Basma Elkhereiji takes you through the lanes and markets of Al-Balad to taste centuries-old flavours."] },
       theme: "jeddah",
       name: ["جدة", "Jeddah"],
       province: ["منطقة مكة المكرمة", "Makkah Province"],
@@ -184,7 +184,7 @@
       ]
     },
     {
-      id: "asir",
+      id: "asir", film: { id: "GS5lcy5eCfY", poster: "soudah", title: ["أبها فوق الغيم", "Abha above the clouds"], text: ["مشاهد من أبها وجبال عسير التي تتجاوز ألفي متر فوق سطح البحر.", "Scenes from Abha and the Asir mountains, more than two thousand metres above sea level."] },
       theme: "asir",
       name: ["عسير", "Asir"],
       province: ["منطقة عسير", "Asir Province"],
@@ -222,7 +222,7 @@
       ]
     },
     {
-      id: "ahsa",
+      id: "ahsa", film: { id: "fr8L0MPM9dw", poster: "qarah", title: ["كنوز أكبر واحة في العالم", "Treasures of the world's largest oasis"], text: ["جولة في واحة الأحساء بنخيلها الذي يتجاوز مليونين ونصف المليون نخلة.", "A journey through Al-Ahsa Oasis and its more than 2.5 million palm trees."] },
       theme: "ahsa",
       name: ["الأحساء", "Al-Ahsa"],
       province: ["المنطقة الشرقية", "Eastern Province"],
@@ -260,7 +260,7 @@
       ]
     },
     {
-      id: "tabuk",
+      id: "tabuk", film: { id: "NGspW_QNcuM", poster: "disah", title: ["وادي الديسة", "Wadi Al-Disah"], text: ["مشاهد من وادي الديسة بين جباله الرملية وينابيعه ونخيله.", "Scenes from Wadi Al-Disah, between its sandstone mountains, springs and palms."] },
       theme: "tabuk",
       name: ["تبوك", "Tabuk"],
       province: ["منطقة تبوك", "Tabuk Province"],
@@ -297,7 +297,7 @@
       ]
     },
     {
-      id: "hail",
+      id: "hail", film: { id: "gyDrjxM-nJk", poster: "jubbah", title: ["الفن الصخري في جبة", "The rock art of Jubbah"], text: ["نقوش جبل أم سنمان في جبة، أشهر مواقع الفن الصخري في المملكة.", "The engravings of Jabal Umm Sinman in Jubbah, the Kingdom's best-known rock art site."] },
       theme: "hail",
       name: ["حائل", "Ha'il"],
       province: ["منطقة حائل", "Ha'il Province"],
@@ -896,6 +896,8 @@
     film_text: ["فيلم <i>مهندسو الجزيرة العربية القديمة</i> من إنتاج Discovery، يروي قصة الأنباط الذين نحتوا مدنهم في صخور العُلا.", "<i>Engineers of Ancient Arabia</i>, a Discovery documentary about the Nabataeans who carved their cities into AlUla's rocks."],
     film_open: ["افتح الفيلم في يوتيوب", "Open the film on YouTube"],
     film_play: ["شغّل الفيلم الوثائقي", "Play the documentary"],
+    film_play_clip: ["شغّل المقطع", "Play the video"],
+    film_open_clip: ["افتح المقطع في يوتيوب", "Open the video on YouTube"],
     sound_on: ["شغّل صوت الريح", "Play the desert wind"],
     sound_off: ["أوقف صوت الريح", "Stop the desert wind"],
     sound_text: ["صوت ريح هادئة يرافقك وأنت تتصفّح.", "A gentle wind to keep you company while you browse."],
@@ -1746,7 +1748,7 @@
 
     starLook(m, limit, sizeK) {
       const rel = limit - m;
-      return [clamp(0.5 + rel * 0.3, 0.5, 2.8) * sizeK, clamp((rel + 0.5) / 2.4, 0.2, 1)];
+      return [clamp(0.55 + rel * 0.3, 0.55, 2.9) * sizeK, clamp((rel + 0.7) / 2.3, 0.26, 1)];
     }
 
     layer(st, M, limit, mw) {
@@ -1779,7 +1781,7 @@
         const C = M.C;
         const { r, u, f } = this;
         const { W, H, data } = this.gal;
-        const gain = 255 * 0.95 * mw;
+        const gain = 255 * 1.18 * mw;
         for (let y = 0; y < gh; y += 1) {
           const sy = (this.h / 2 - y * cell) / this.scale;
           for (let x = 0; x < gw; x += 1) {
@@ -1846,7 +1848,7 @@
       g.setTransform(kx, 0, 0, kx, 0, 0);
       g.globalCompositeOperation = "lighter";
       if (mw > 0.01 && this.gal) {
-        const ga = 0.3 * mw;
+        const ga = 0.4 * mw;
         this.gal.grains.forEach((p) => {
           const pt = this.place(M, p.v);
           if (!pt) return;
@@ -1896,17 +1898,17 @@
         const day = 1 - st.dark;
         const sun = clamp((st.sunAlt + 12) / 18, 0, 1);
         const top = ctx.createLinearGradient(0, 0, 0, y);
-        top.addColorStop(0, `rgb(${Math.round(lerp(lerp(3, 10, ml), 46, day))},${Math.round(lerp(lerp(5, 16, ml), 108, day))},${Math.round(lerp(lerp(12, 34, ml), 178, day))})`);
-        top.addColorStop(1, `rgb(${Math.round(lerp(lerp(10, 22, ml), lerp(180, 150, 1 - sun), day))},${Math.round(lerp(lerp(15, 30, ml), lerp(120, 170, sun), day))},${Math.round(lerp(lerp(28, 54, ml), lerp(110, 205, sun), day))})`);
+        top.addColorStop(0, `rgb(${Math.round(lerp(lerp(1, 9, ml), 46, day))},${Math.round(lerp(lerp(2, 14, ml), 108, day))},${Math.round(lerp(lerp(7, 32, ml), 178, day))})`);
+        top.addColorStop(1, `rgb(${Math.round(lerp(lerp(6, 20, ml), lerp(180, 150, 1 - sun), day))},${Math.round(lerp(lerp(9, 28, ml), lerp(120, 170, sun), day))},${Math.round(lerp(lerp(18, 50, ml), lerp(110, 205, sun), day))})`);
         ctx.fillStyle = top;
         ctx.fillRect(0, 0, this.w, y + 4);
         return;
       }
-      const a = smooth(0.12, 0.8, st.dark) * 0.96;
+      const a = smooth(0.12, 0.8, st.dark) * 0.985;
       if (a < 0.01) return;
       const gr = ctx.createLinearGradient(0, 0, 0, Math.max(y, 40));
-      gr.addColorStop(0, `rgba(${Math.round(lerp(3, 10, ml))},${Math.round(lerp(5, 16, ml))},${Math.round(lerp(11, 32, ml))},${a.toFixed(3)})`);
-      gr.addColorStop(1, `rgba(${Math.round(lerp(12, 24, ml))},${Math.round(lerp(17, 32, ml))},${Math.round(lerp(30, 56, ml))},${a.toFixed(3)})`);
+      gr.addColorStop(0, `rgba(${Math.round(lerp(1, 9, ml))},${Math.round(lerp(2, 14, ml))},${Math.round(lerp(6, 30, ml))},${a.toFixed(3)})`);
+      gr.addColorStop(1, `rgba(${Math.round(lerp(6, 22, ml))},${Math.round(lerp(9, 30, ml))},${Math.round(lerp(18, 52, ml))},${a.toFixed(3)})`);
       ctx.fillStyle = gr;
       ctx.fillRect(0, 0, this.w, this.h);
     }
@@ -1928,7 +1930,7 @@
         }
         const M = this.matrices(st);
         const ml = Math.min(st.moonLight * 1.5, 1);
-        const limit = 1.4 + 4.9 * st.dark - 1.5 * ml;
+        const limit = 1.6 + 5.1 * st.dark - 1.5 * ml;
         const mw = st.astro * (1 - 0.85 * Math.min(st.moonLight * 2.2, 1));
         this.layer(st, M, limit, mw);
         ctx.globalCompositeOperation = "lighter";
@@ -2446,7 +2448,7 @@ gl_FragColor=acc;
   const skylineCache = new Map();
   const detectSkyline = (src) => {
     if (skylineCache.has(src)) return skylineCache.get(src);
-    const key = `sky2:${src}`;
+    const key = `sky3:${src}`;
     try {
       const saved = JSON.parse(localStorage.getItem(key) || "null");
       if (saved) {
@@ -2497,13 +2499,15 @@ gl_FragColor=acc;
             const tone = (b >= r - 10 && b >= gg - 25 && lum > 60) || (lum > 135 && sat < 0.3);
             return tone && grain(x, y) < 22;
           };
+          const sk = new Uint8Array(W * H);
+          for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) sk[y * W + x] = isSky(x, y) ? 1 : 0;
           const out = [];
           const gapMax = Math.max(3, Math.round(H * 0.14));
           for (let x = 0; x < W; x += 1) {
             let last = -1;
             let gap = 0;
             for (let y = 0; y < Math.round(H * 0.95); y += 1) {
-              if (isSky(x, y)) {
+              if (sk[y * W + x]) {
                 last = y;
                 gap = 0;
               } else {
@@ -2518,7 +2522,57 @@ gl_FragColor=acc;
             return win[Math.floor(win.length / 2)];
           });
           const mean = smoothed.reduce((s, v) => s + v, 0) / smoothed.length;
-          resolve(keep(mean < 0.04 ? { none: true } : { values: smoothed, mean, max: Math.max(...smoothed), w: img.naturalWidth, h: img.naturalHeight }));
+          if (mean < 0.04) {
+            resolve(keep({ none: true }));
+            return;
+          }
+          const mask = new Uint8Array(W * H);
+          smoothed.forEach((v, x) => {
+            const rows = Math.round(v * H);
+            for (let y = 0; y < rows; y += 1) mask[y * W + x] = 1;
+          });
+          const queue = [];
+          for (let x = 0; x < W; x += 1) if (sk[x]) queue.push(x);
+          const seen = new Uint8Array(W * H);
+          while (queue.length) {
+            const i = queue.pop();
+            if (seen[i] || !sk[i]) continue;
+            seen[i] = 1;
+            mask[i] = 1;
+            const x = i % W;
+            if (x > 0) queue.push(i - 1);
+            if (x + 1 < W) queue.push(i + 1);
+            if (i >= W) queue.push(i - W);
+            if (i + W < W * H) queue.push(i + W);
+          }
+          const blue = new Uint8Array(W * H);
+          for (let i = 0; i < W * H; i += 1) {
+            const r = px[i * 4];
+            const gg = px[i * 4 + 1];
+            const b = px[i * 4 + 2];
+            blue[i] = b > r + 25 && b > gg + 8 && lumAt[i] > 50 && grain(i % W, Math.floor(i / W)) < 16 ? 1 : 0;
+          }
+          for (let y = 1; y < H - 1; y += 1)
+            for (let x = 1; x < W - 1; x += 1) {
+              const i = y * W + x;
+              if (!blue[i] || mask[i]) continue;
+              let n = 0;
+              for (let dy = -1; dy <= 1; dy += 1) for (let dx = -1; dx <= 1; dx += 1) n += blue[i + dy * W + dx];
+              if (n >= 6) mask[i] = 1;
+            }
+          const grown = mask.slice();
+          for (let i = 0; i < W * H; i += 1) {
+            if (mask[i]) continue;
+            const x = i % W;
+            if ((x > 0 && mask[i - 1]) || (x + 1 < W && mask[i + 1]) || (i >= W && mask[i - W]) || (i + W < W * H && mask[i + W])) grown[i] = 1;
+          }
+          let bits = "";
+          for (let i = 0; i < W * H; i += 8) {
+            let byte = 0;
+            for (let k = 0; k < 8; k += 1) if (grown[i + k]) byte |= 1 << k;
+            bits += String.fromCharCode(byte);
+          }
+          resolve(keep({ values: smoothed, mean, max: Math.max(...smoothed), w: img.naturalWidth, h: img.naturalHeight, gw: W, gh: H, grid: btoa(bits) }));
         } catch {
           resolve(null);
         }
@@ -3399,6 +3453,7 @@ gl_FragColor=acc;
           vals.push(KIT.clamp((yImg * ih * s - offY) / Hh, 0, 1));
         }
         this.screenSky = vals;
+        this.gridMap = job.grid ? { x: -offX, y: -offY, w: iw * s, h: ih * s, job } : null;
         this.noSky = Math.max(...vals) < 0.05;
         this.horizon = KIT.clamp(Math.max(...vals) + 0.04, 0.2, 0.95);
         this.sky.horizon = this.horizon;
@@ -3419,7 +3474,8 @@ gl_FragColor=acc;
     maskStars() {
       const sky = this.sky;
       const ctx = sky.ctx;
-      const key = `${sky.w}|${sky.h}|${this.horizon}|${this.screenSky ? this.screenSky.join(",") : ""}`;
+      const gm = this.gridMap;
+      const key = `${sky.w}|${sky.h}|${this.horizon}|${this.screenSky ? this.screenSky.join(",") : ""}|${gm ? `${gm.x},${gm.y},${gm.w},${gm.h}` : ""}`;
       if (key !== this.maskKey) {
         this.maskKey = key;
         const m = this.mask || (this.mask = document.createElement("canvas"));
@@ -3429,7 +3485,25 @@ gl_FragColor=acc;
         const g = m.getContext("2d");
         g.setTransform(k, 0, 0, k, 0, 0);
         g.clearRect(0, 0, sky.w, sky.h);
-        if (this.screenSky) {
+        if (gm) {
+          const job = gm.job;
+          if (!this.gridCanvas || this.gridKey !== job.grid) {
+            const gc = document.createElement("canvas");
+            gc.width = job.gw;
+            gc.height = job.gh;
+            const gx = gc.getContext("2d");
+            const data = gx.createImageData(job.gw, job.gh);
+            const raw = atob(job.grid);
+            for (let i = 0; i < job.gw * job.gh; i += 1) if (raw.charCodeAt(i >> 3) & (1 << (i & 7))) data.data[i * 4 + 3] = 255;
+            gx.putImageData(data, 0, 0);
+            this.gridKey = job.grid;
+            this.gridCanvas = gc;
+          }
+          g.imageSmoothingEnabled = true;
+          g.imageSmoothingQuality = "high";
+          g.drawImage(this.gridCanvas, gm.x, gm.y, gm.w, gm.h);
+          if (gm.y > 0) g.fillRect(0, 0, sky.w, gm.y);
+        } else if (this.screenSky) {
           const v = this.screenSky;
           g.beginPath();
           g.moveTo(0, 0);
@@ -4007,6 +4081,7 @@ gl_FragColor=acc;
     if (meta) meta.setAttribute("content", L(r.lead));
     const places = PLACES.filter((p) => p.region === r.id);
     const name = L(r.name);
+    const film = r.film || (r.extras && r.extras.film ? { id: r.extras.film, poster: r.extras.poster } : null);
     const root = $("#region-root");
     const month = Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Riyadh", month: "numeric" }).format(new Date()));
     const maxT = 46;
@@ -4088,18 +4163,18 @@ gl_FragColor=acc;
         </div>
       </section>
 
-      ${r.extras ? `<section class="band band-deep" aria-labelledby="film-title">
+      ${film ? `<section class="band band-deep" aria-labelledby="film-title">
         <div class="wrap film-grid">
-          <div class="film-player"><button class="film-facade" type="button" id="film-play" data-video="${r.extras.film}">${imgTag(r.extras.poster, "", 960, 'loading="lazy"')}<span class="play-icon" aria-hidden="true"></span><span class="film-caption">${esc(t("film_play"))}</span></button></div>
+          <div class="film-player"><button class="film-facade" type="button" id="film-play" data-video="${film.id}">${imgTag(film.poster, "", 960, 'loading="lazy"')}<span class="play-icon" aria-hidden="true"></span><span class="film-caption">${esc(t(film.title ? "film_play_clip" : "film_play"))}</span></button></div>
           <div class="film-text">
-            <h2 id="film-title">${esc(t("film_title"))}</h2>
-            <p>${t("film_text")}</p>
-            <p><a class="link-ext" href="https://www.youtube.com/watch?v=${r.extras.film}" target="_blank" rel="noopener">${esc(t("film_open"))}</a></p>
-            <div class="sound-card">
+            <h2 id="film-title">${esc(film.title ? L(film.title) : t("film_title"))}</h2>
+            <p>${film.text ? esc(L(film.text)) : t("film_text")}</p>
+            <p><a class="link-ext" href="https://www.youtube.com/watch?v=${film.id}" target="_blank" rel="noopener">${esc(t(film.title ? "film_open_clip" : "film_open"))}</a></p>
+            ${r.extras && r.extras.sound ? `<div class="sound-card">
               <button class="sound-btn" type="button" id="sound-toggle" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sound-label">${esc(t("sound_on"))}</span></button>
               <p>${esc(t("sound_text"))}</p>
               <audio id="desert-audio" src="${r.extras.sound}" loop preload="none"></audio>
-            </div>
+            </div>` : ""}
           </div>
         </div>
       </section>` : ""}
@@ -4210,7 +4285,7 @@ gl_FragColor=acc;
       facade.addEventListener("click", () => {
         const frame = document.createElement("iframe");
         frame.src = `https://www.youtube-nocookie.com/embed/${facade.dataset.video}?autoplay=1&rel=0`;
-        frame.title = t("film_title");
+        frame.title = ($("#film-title") || {}).textContent || t("film_title");
         frame.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
         frame.allowFullscreen = true;
         facade.replaceWith(frame);

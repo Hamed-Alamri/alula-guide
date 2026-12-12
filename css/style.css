@@ -524,7 +524,8 @@ textarea {
 }
 
 .tint-night {
-  background: linear-gradient(180deg, rgba(4, 7, 28, 0.9) 0%, rgba(10, 14, 42, 0.72) 48%, rgba(8, 6, 12, 0.88) 100%);
+  background: linear-gradient(180deg, rgba(58, 78, 140, 0.55) 0%, rgba(72, 92, 150, 0.42) 52%, rgba(40, 44, 72, 0.5) 100%);
+  mix-blend-mode: multiply;
 }
 
 .hero-shade {
@@ -553,7 +554,7 @@ textarea {
 }
 
 .live[data-phase="night"] {
-  --img-filter: saturate(0.45) brightness(0.5) contrast(1.12);
+  --img-filter: saturate(0.6) brightness(0.82) contrast(1.06);
 }
 
 .hero-layout {
