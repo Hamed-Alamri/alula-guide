@@ -797,17 +797,21 @@ class Handler(BaseHTTPRequestHandler):
             rows = db.execute("SELECT * FROM messages WHERE user_id = ? ORDER BY created DESC", (user["id"],)).fetchall()
             return HTTPStatus.OK, {"messages": [message_json(r) for r in rows]}, None
         if method == "POST":
-            if not user:
-                raise ApiError(HTTPStatus.UNAUTHORIZED, "login_required")
             if not message_limiter.allow(self.client_ip()):
                 raise ApiError(HTTPStatus.TOO_MANY_REQUESTS, "slow_down")
             text = clean_text(body.get("message"), 1000)
             topic = clean_text(body.get("topic"), 60) or "-"
+            name = clean_text(body.get("name"), 60) or (user["display_name"] if user else "")
+            email = clean_text(body.get("email"), 120)
+            if len(name) < 2:
+                raise ApiError(HTTPStatus.BAD_REQUEST, "name")
+            if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]{2,}", email):
+                raise ApiError(HTTPStatus.BAD_REQUEST, "email_bad")
             if len(text) < 2:
                 raise ApiError(HTTPStatus.BAD_REQUEST, "bad_message")
             cur = db.execute(
                 "INSERT INTO messages (user_id, username, name, email, topic, message, created) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                (user["id"], user["username"], user["display_name"], "", topic, text, now_ms()),
+                (user["id"] if user else None, user["username"] if user else "", name, email, topic, text, now_ms()),
             )
             row = db.execute("SELECT * FROM messages WHERE id = ?", (cur.lastrowid,)).fetchone()
             return HTTPStatus.CREATED, {"message": message_json(row)}, None

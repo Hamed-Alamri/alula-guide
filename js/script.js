@@ -15,36 +15,35 @@
     bannerTips: { src: "media/banner-tips.jpg", by: "Richard Mortel", page: "https://commons.wikimedia.org/wiki/File:Ancient_site_of_Dadan_at_al-Ula%2C_1st_millenium_BCE%2C_Saudi_Arabia_36.jpg" },
     bannerContact: { src: "media/banner-contact.jpg", by: "Richard Mortel", page: "https://commons.wikimedia.org/wiki/File:Al-Ula_Old_Town_2021_Wikivoyage_banner.jpg" },
     filmPoster: { src: "media/film-poster.jpg", by: "Ahmad AlHasanat", page: "https://commons.wikimedia.org/wiki/File:Madain_Saleh_2017_02.jpg" },
-    cta: { src: "media/cta.jpg", by: "Sammy Six", page: "https://commons.wikimedia.org/wiki/File:Elephant_Rock_%286736020449%29.jpg" },
-    turaifHero: { file: "At-Turaif_District_in_ad-Dir'iyah_(5).jpg", h: "16", by: "Radosław Botev" },
+    cta: { src: "media/cta.jpg", cut: true, by: "Sammy Six", page: "https://commons.wikimedia.org/wiki/File:Elephant_Rock_%286736020449%29.jpg" },
+    turaifHero: { file: "At-Turaif_District_in_ad-Dir'iyah_(5).jpg", h: "16", sky: 0.16, by: "Radosław Botev" },
     turaif: { file: "At-Turaif_District_in_ad-Dir'iyah_(8).jpg", h: "64", by: "Radosław Botev" },
     masmak: { file: "Masmak_Fort_(12753717253).jpg", h: "81", by: "Francisco Anzola" },
     tuwaiq: { file: "Tuwaiq_Escarpment_(2981960802).jpg", h: "97", by: "Peter Dowley" },
     museum: { file: "National_Museum_Riyadh_(6781666263).jpg", h: "aa", by: "Sammy Six" },
     skyline: { file: "Riyadh_Skyline.jpg", h: "20", by: "B.alotaby" },
-    jeddahHero: { file: "Old_Jeddah_(Al_Balad)_architecture_3_Feb_2022.jpg", h: "db", by: "Francisco Anzola" },
+    jeddahHero: { file: "Old_Jeddah_(Al_Balad)_architecture_3_Feb_2022.jpg", h: "db", sky: 0, by: "Francisco Anzola" },
     balad: { file: "Traditional_architecture_in_old_Jeddah,_Saudi_Arabia_(34)_(50702710283).jpg", h: "8e", by: "Richard Mortel" },
     alawi: { file: "AlBalad_CoralHouses.JPG", h: "eb", by: "Jpatokal" },
     fountain: { file: "King_Fahd's_Fountain_Jeddah_Fountain_(5129797428).jpg", h: "00", by: "Basheer Olakara" },
     waterfront: { file: "Jeddah_Fountatain_1.jpg", h: "8f", by: "Mjakhro" },
-    asirHero: { file: "Al_Souda_Hill_top_02.jpg", h: "6e", by: "Wikimedia Commons" },
+    asirHero: { file: "Al_Souda_Hill_top_02.jpg", h: "6e", sky: 0, by: "Wikimedia Commons" },
     rijal: { file: "Rijal_Almaa_village_2021.jpg", h: "40", by: "Richard Mortel" },
     rijalMuseum: { file: "Rijal_Alma_village_from_the_inside,_2021.jpg", h: "d2", by: "Richard Mortel" },
     soudah: { file: "Al_Sawda_peak.jpg", h: "59", by: "Wikimedia Commons" },
-    ahsaHero: { file: "Al-ahsa-oasis.jpg", h: "65", by: "Ron Mader" },
-    qarah: { file: "Jabal_Qara,_al-Ahsa_(10)_(50619816548).jpg", h: "1f", by: "Richard Mortel" },
+    qarah: { file: "Jabal_Qara,_al-Ahsa_(10)_(50619816548).jpg", h: "1f", sky: 0.33, by: "Richard Mortel" },
     jawatha: { file: "Juwatha_Mosque,_ca._628._al-Ahsa_(9)_(50620580916).jpg", h: "f3", by: "Richard Mortel" },
     ibrahim: { file: "قصر_ابراهيم.jpg", h: "fc", by: "هيئة التراث" },
     qaisariya: { file: "سوق_القيصرية.jpg", h: "86", by: "Wikimedia Commons" },
-    tabukHero: { file: "Tabuk_desert.jpg", h: "81", by: "DanyelODACI" },
+    tabukHero: { file: "Tabuk_desert.jpg", h: "81", sky: 0.35, by: "DanyelODACI" },
     tabukCastle: { file: "قلعة_تبوك.jpg", h: "d5", by: "هيئة التراث" },
     disah: { file: "وادي_الديسة.jpg", h: "33", by: "Wikimedia Commons" },
-    hailHero: { file: "View_from_A'arif_Fort_(51207881939).jpg", h: "7d", by: "Chad Nagle" },
+    hailHero: { file: "View_from_A'arif_Fort_(51207881939).jpg", h: "7d", sky: 0.11, by: "Chad Nagle" },
     jubbah: { file: "Petroglyphs,_Jubbah_rock_art_site,_Saudi_Arabia_(1).jpg", h: "49", by: "Wikimedia Commons" },
     nayif: { file: "Example_of_ancient_Arabian_rock_art,_al-Nayif_Old_Palace_Museum,_Jubbah_(1).jpg", h: "f8", by: "Wikimedia Commons" },
     aarif: { file: "قلعة_عيرف.jpg", h: "d4", by: "هيئة التراث" },
     fawSite: { file: "موقع_الفاو_الأثري.jpg", h: "0f", by: "هيئة التراث" },
-    najranHero: { file: "1قصر_الامارة_نجران.jpg", h: "3c", by: "هيئة التراث" },
+    najranHero: { file: "1قصر_الامارة_نجران.jpg", h: "3c", sky: 0.15, by: "هيئة التراث" },
     emara: { file: "Najran_Fort,_Saudi_Arabia.jpg", h: "1e", by: "Irshadpp" },
     ukhdood: { file: "Ancient_site_of_al-Ukhdud,_Najran,_Saudi_Arabia_(63).jpg", h: "c5", by: "Richard Mortel" },
     hima: { file: "Ancient_petroglyphs_at_Hima_Cultural_Area,_near_Najran,_Saudi_Arabia_(41).jpg", h: "77", by: "Richard Mortel" },
@@ -235,7 +234,7 @@
       lat: 25.3833,
       lon: 49.5867,
       zoom: 10,
-      hero: "ahsaHero",
+      hero: "qarah",
       card: "qarah",
       tagline: ["أكبر واحة نخيل في العالم", "The world's largest palm oasis"],
       lead: [
@@ -1109,7 +1108,7 @@
     tips_h1: ["نصائح قبل أن تنطلق", "Tips before you set off"],
     tips_lead: ["متى تزور كل منطقة، وماذا تحمل في حقيبتك، وكيف تتنقل بين معالمها.", "When to visit each region, what to pack and how to get around."],
     climate_title: ["متى تزور؟", "When to visit?"],
-    climate_text: ["المملكة واسعة ومناخها متنوع: الشتاء معتدل في أغلب المناطق، والصيف حار جدًا في الوسط والشرق، بينما تبقى مرتفعات <b>عسير</b> لطيفة صيفًا. اختر المنطقة لترى متوسط حرارتها في كل شهر.", "The Kingdom is vast and its climate varies: winters are mild in most regions and summers are very hot in the centre and east, while the highlands of <b>Asir</b> stay pleasant in summer. Choose a region to see its monthly averages."],
+    climate_text: ["المملكة واسعة ومناخها متنوع: الشتاء معتدل في أغلب المناطق، والصيف حار جدًا في الوسط والشرق، بينما تبقى مرتفعات <b>عسير</b> لطيفة صيفًا. <em>اختر المنطقة لترى متوسط حرارتها في كل شهر.</em>", "The Kingdom is vast and its climate varies: winters are mild in most regions and summers are very hot in the centre and east, while the highlands of <b>Asir</b> stay pleasant in summer. <em>Choose a region to see its monthly averages.</em>"],
     climate_pick: ["اختر المنطقة", "Choose a region"],
     climate_now: ["الصف المميز هو الشهر الحالي.", "The highlighted row is the current month."],
     climate_caption: ["متوسط درجات الحرارة الشهرية في {name} بالدرجة المئوية (قيم تقريبية)", "Average monthly temperatures in {name}, °C (approximate)"],
@@ -2714,7 +2713,7 @@ gl_FragColor=acc;
   const byId = Object.fromEntries(PLACES.map((p) => [p.id, p]));
   const regionById = Object.fromEntries(REGIONS.map((r) => [r.id, r]));
   const COLORS = { alula: "#e0a85e", riyadh: "#d89150", jeddah: "#46b8b2", asir: "#e2573b", ahsa: "#9cc46a", tabuk: "#ef9473", hail: "#cfa94f", najran: "#c9a0dc" };
-  const HERO_PLACE = { alula: "elephant", riyadh: "turaif", jeddah: "balad", asir: "soudah", tabuk: "hisma", hail: "aarif", najran: "emara" };
+  const HERO_PLACE = { alula: "elephant", riyadh: "turaif", jeddah: "balad", asir: "soudah", ahsa: "qarah", tabuk: "hisma", hail: "aarif", najran: "emara" };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const locale = isEn ? "en-GB" : "ar-SA-u-nu-latn";
 
@@ -2784,6 +2783,17 @@ gl_FragColor=acc;
   const imgFallback = (key, width = 960) => {
     const im = IMAGES[key];
     return im && im.file ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(im.file)}?width=${width}` : "";
+  };
+  const imageMeta = (src) => {
+    let s = src || "";
+    try {
+      s = decodeURIComponent(s);
+    } catch {}
+    for (const key in IMAGES) {
+      const im = IMAGES[key];
+      if ((im.src && s.endsWith(im.src)) || (im.file && s.includes(`/${im.file}`))) return im;
+    }
+    return null;
   };
   const imgTag = (key, alt, width = 960, extra = "") => `<img src="${imgUrl(key, width)}" data-fallback="${esc(imgFallback(key, width))}" alt="${esc(alt)}" ${extra}>`;
   document.addEventListener(
@@ -3000,10 +3010,13 @@ gl_FragColor=acc;
           return { messages: (await LocalDB.find("messages", "user", user.id)).sort((a, b) => b.date - a.date).map((m) => msgJson(m)) };
         }
         if (method === "POST") {
-          if (!user) throw fail("login_required", 401);
           const text = String(body.message || "").trim().slice(0, 1000);
+          const name = String(body.name || "").trim().slice(0, 60) || (user ? user.displayName : "");
+          const email = String(body.email || "").trim().slice(0, 120);
+          if (name.length < 2) throw fail("name");
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw fail("email_bad");
           if (text.length < 2) throw fail("bad_message");
-          const msg = { user: user.id, username: user.username, name: user.displayName, email: "", topic: String(body.topic || "-").slice(0, 60), message: text, reply: "", replied: false, date: Date.now() };
+          const msg = { user: user ? user.id : null, username: user ? user.username : "", name, email, topic: String(body.topic || "-").slice(0, 60), message: text, reply: "", replied: false, date: Date.now() };
           msg.id = await LocalDB.put("messages", msg);
           return { message: msgJson(msg) };
         }
@@ -3533,10 +3546,31 @@ gl_FragColor=acc;
       }
       const src = this.img.currentSrc || this.img.src;
       if (!src) return;
-      const job = await KIT.detectSkyline(src.replace(/\/(960|1280)px-/, "/500px-"));
+      const attr = this.img.getAttribute("src");
+      const meta = imageMeta(src);
+      let job;
+      if (meta && typeof meta.sky === "number") {
+        if (!this.img.naturalWidth) await new Promise((r) => {
+          this.img.addEventListener("load", r, { once: true });
+          this.img.addEventListener("error", r, { once: true });
+        });
+        job = this.flatJob(meta.sky);
+      } else {
+        job = await KIT.detectSkyline(src.replace(/\/(960|1280)px-/, "/500px-"));
+        if (job && job.values && !(meta && meta.cut)) {
+          const sorted = job.values.slice().sort((a, b) => a - b);
+          job = this.flatJob(sorted[Math.floor(sorted.length * 0.1)] || 0);
+        }
+      }
+      if (this.img.getAttribute("src") !== attr) return;
       this.job = job;
       this.mapSkyline();
       this.apply(true);
+    }
+
+    flatJob(v) {
+      if (v < 0.04) return { none: true };
+      return { values: [v, v], mean: v, max: v, w: this.img.naturalWidth, h: this.img.naturalHeight };
     }
 
     mapSkyline() {
@@ -3613,14 +3647,13 @@ gl_FragColor=acc;
           g.drawImage(this.gridCanvas, gm.x, gm.y, gm.w, gm.h);
           if (gm.y > 0) g.fillRect(0, 0, sky.w, gm.y);
         } else if (this.screenSky) {
-          const v = this.screenSky;
-          g.beginPath();
-          g.moveTo(0, 0);
-          v.forEach((y, i) => g.lineTo((i / (v.length - 1)) * sky.w, Math.max(0, y * sky.h - 1)));
-          g.lineTo(sky.w, 0);
-          g.closePath();
-          g.fillStyle = "#000";
-          g.fill();
+          const y = Math.min(...this.screenSky) * sky.h;
+          const f = Math.min(sky.h * 0.12, Math.max(24, y * 0.5));
+          const gr = g.createLinearGradient(0, Math.max(0, y - f), 0, y + f * 0.3);
+          gr.addColorStop(0, "#000");
+          gr.addColorStop(1, "rgba(0,0,0,0)");
+          g.fillStyle = gr;
+          g.fillRect(0, 0, sky.w, sky.h);
         } else {
           const gr = g.createLinearGradient(0, 0, 0, sky.h);
           gr.addColorStop(0, "#000");
@@ -4283,7 +4316,6 @@ gl_FragColor=acc;
             ${r.extras && r.extras.sound ? `<div class="sound-card">
               <button class="sound-btn" type="button" id="sound-toggle" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sound-label">${esc(t("sound_on"))}</span></button>
               <p>${esc(t("sound_text"))}</p>
-              <audio id="desert-audio" src="${r.extras.sound}" loop preload="none"></audio>
             </div>` : ""}
           </div>
         </div>
@@ -5055,19 +5087,26 @@ gl_FragColor=acc;
   function initContact() {
     const form = $("#contact-form");
     if (form) {
-      const field = $("#c-message");
-      const errEl = $("#c-message-error");
+      const fields = { name: $("#c-name"), email: $("#c-email"), message: $("#c-message") };
       const sentBox = $("#sent-box");
       const sentList = $("#sent-list");
-      const check = () => {
-        const msg = field.value.trim().length < 2 ? t("err_message") : "";
-        errEl.textContent = msg;
-        field.closest(".field").classList.toggle("is-invalid", Boolean(msg));
-        field.setAttribute("aria-invalid", String(Boolean(msg)));
+      const rules = {
+        name: (v) => (v.trim().length < 2 ? t("err_name") : ""),
+        email: (v) => (!v.trim() ? t("err_email_empty") : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : t("err_email_bad")),
+        message: (v) => (v.trim().length < 2 ? t("err_message") : "")
+      };
+      const check = (key) => {
+        const input = fields[key];
+        const msg = rules[key](input.value);
+        $(`#${input.id}-error`).textContent = msg;
+        input.closest(".field").classList.toggle("is-invalid", Boolean(msg));
+        input.setAttribute("aria-invalid", String(Boolean(msg)));
         return !msg;
       };
-      field.addEventListener("input", () => {
-        if (field.closest(".field").classList.contains("is-invalid")) check();
+      Object.keys(fields).forEach((key) => {
+        fields[key].addEventListener("input", () => {
+          if (fields[key].closest(".field").classList.contains("is-invalid")) check(key);
+        });
       });
       const renderSent = async () => {
         if (!Auth.user) {
@@ -5081,14 +5120,19 @@ gl_FragColor=acc;
         sentBox.hidden = !msgs.length;
         sentList.innerHTML = msgs.map((m) => messageItem(m)).join("");
       };
-      Auth.on(() => renderSent());
+      Auth.on((u) => {
+        if (u && !fields.name.value.trim()) fields.name.value = u.displayName || "";
+        renderSent();
+      });
       const send = async () => {
         const btn = $("button[type=submit]", form);
         btn.disabled = true;
+        const sender = fields.name.value.trim();
         try {
-          await API.call("POST", "messages", { topic: $("#c-topic").selectedOptions[0].textContent, message: field.value.trim() });
+          await API.call("POST", "messages", { name: sender, email: fields.email.value.trim(), topic: $("#c-topic").selectedOptions[0].textContent, message: fields.message.value.trim() });
           form.reset();
-          toast(t("t_sent", { name: Auth.user.displayName }));
+          if (Auth.user) fields.name.value = Auth.user.displayName || "";
+          toast(t("t_sent", { name: sender }));
           renderSent();
         } catch (ex) {
           toast(errorText(ex));
@@ -5098,11 +5142,14 @@ gl_FragColor=acc;
       };
       form.addEventListener("submit", (e) => {
         e.preventDefault();
-        if (!check()) {
-          field.focus();
+        const keys = Object.keys(fields);
+        const results = keys.map(check);
+        if (results.includes(false)) {
+          fields[keys[results.indexOf(false)]].focus();
+          toast(t("t_check_fields"));
           return;
         }
-        requireLogin(() => send());
+        send();
       });
     }
     const city = $("#city");
